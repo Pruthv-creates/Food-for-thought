@@ -138,3 +138,25 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: team rule; every commit has a human author.
 - Affects: every prompt, AGENTS.md, CLAUDE.md, GEMINI.md
 - Approved by: Pruthvi
+
+### D-012 · D2 ordering simulator while shared services are pending
+- Date: 2026-12-14
+- Status: Proposed
+- Area: D2-Ordering
+- Changed by: Codex on behalf of Shreyas
+- Decision: Keep fixture cart, tracking and Dineout server functions inside logistics until P3.1 lands. Use the existing checkout, window, shelf, rider, pool and squad schemas. Include display fields alongside the shared response fields. GET /api/squads/:id supports the live group screen.
+- Alternatives considered: Adding temporary /api/swiggy or /api/economics handlers in other domains.
+- Why: Keep ordering independently testable and leave the gateway and engine paths free. Wallet redemption remains zero-only. Credits are recorded locally.
+- Affects: Shreyas's logistics routes, ordering components and tests. Coordinate gateway replacement with Pruthvi and wallet and economics with Arpita.
+- Approved by: pending review.
+
+### D-013 · D2 mock assumptions for the demo
+- Date: 2026-12-14
+- Status: Proposed
+- Area: D2-Ordering
+- Changed by: Codex on behalf of Shreyas
+- Decision: Use a cap of 20 orders per restaurant per window, 5% mock food tax, ₹0 separate delivery, and either ₹17.58 platform fee or ₹5 window fee. The economics estimate uses ₹76 per batch and shows the ₹150 rider guarantee separately. Pool thresholds give 5% and 10%. Late squad cancellation starts two hours before the slot.
+- Alternatives considered: Using ₹150 as the batch cost in the PRD example.
+- Why: Preserve the PRD economics example and show the simulator's actual guaranteed pay.
+- Affects: Mock bill, window cap, pool tiers and squad cancellation in src/lib/logistics.
+- Approved by: pending review.
