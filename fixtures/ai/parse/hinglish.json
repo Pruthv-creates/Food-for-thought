@@ -1,0 +1,136 @@
+{
+  "_note": "Recorded extractions for the concierge parser. `extraction` is what the AI should report (omitted fields are null/empty); `expect` is checked against the final card.",
+  "cases": [
+    {
+      "id": "demo",
+      "message": "₹500 mein 4 logon ke liye high-protein Jain dinner, 8 PM tak hostel gate pe",
+      "extraction": {
+        "people": 4,
+        "budgetRupees": 500,
+        "diet": [
+          "jain"
+        ],
+        "highProtein": true,
+        "deliverHour": 8,
+        "meridiem": "pm",
+        "deliverTo": "hostel_gate"
+      },
+      "expect": {
+        "people": 4,
+        "budgetTotalPaise": 50000,
+        "diet": [
+          "jain"
+        ],
+        "proteinPreference": "high",
+        "deliverBy": "20:00",
+        "deliverTo": "hostel_gate",
+        "missing": []
+      }
+    },
+    {
+      "id": "number-words",
+      "message": "paanch sau mein teen logon ka veg khana, college gate pe",
+      "extraction": {
+        "people": 3,
+        "budgetRupees": 500,
+        "diet": [
+          "veg"
+        ],
+        "deliverTo": "college_gate"
+      },
+      "expect": {
+        "people": 3,
+        "budgetTotalPaise": 50000,
+        "diet": [
+          "veg"
+        ],
+        "deliverTo": "college_gate",
+        "deliverBy": null,
+        "missing": [
+          "deliverBy"
+        ]
+      }
+    },
+    {
+      "id": "dhai-hazaar",
+      "message": "dhai hazaar mein 10 logon ki party, biryani chahiye, nonveg",
+      "extraction": {
+        "people": 10,
+        "budgetRupees": 2500,
+        "diet": [
+          "nonveg"
+        ],
+        "cuisines": [
+          "biryani"
+        ]
+      },
+      "expect": {
+        "people": 10,
+        "budgetTotalPaise": 250000,
+        "diet": [
+          "nonveg"
+        ],
+        "cuisineHints": [
+          "biryani"
+        ]
+      }
+    },
+    {
+      "id": "hum-char-log",
+      "message": "hum 4 log hain, 800 tak kuch south indian mangwa do",
+      "extraction": {
+        "people": 4,
+        "budgetRupees": 800,
+        "cuisines": [
+          "south indian"
+        ]
+      },
+      "expect": {
+        "people": 4,
+        "budgetTotalPaise": 80000,
+        "cuisineHints": [
+          "south indian"
+        ],
+        "diet": []
+      }
+    },
+    {
+      "id": "mere-liye",
+      "message": "bas mere liye, 150 ke andar, egg chalega par meat nahi",
+      "extraction": {
+        "people": 1,
+        "budgetRupees": 150,
+        "diet": [
+          "egg"
+        ]
+      },
+      "expect": {
+        "people": 1,
+        "budgetTotalPaise": 15000,
+        "diet": [
+          "egg"
+        ]
+      }
+    },
+    {
+      "id": "drop-point",
+      "message": "2 plate momos 300 mein, drop point pe rakhwa dena, hum do hain",
+      "extraction": {
+        "people": 2,
+        "budgetRupees": 300,
+        "cuisines": [
+          "momos"
+        ],
+        "deliverTo": "drop_point"
+      },
+      "expect": {
+        "people": 2,
+        "budgetTotalPaise": 30000,
+        "deliverTo": "drop_point",
+        "cuisineHints": [
+          "momos"
+        ]
+      }
+    }
+  ]
+}

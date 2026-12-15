@@ -1,0 +1,67 @@
+{
+  "_note": "Recorded extractions for the concierge parser. `extraction` is what the AI should report (omitted fields are null/empty); `expect` is checked against the final card.",
+  "cases": [
+    {
+      "id": "no-budget",
+      "message": "Jain dinner for 4 at the hostel gate",
+      "extraction": {
+        "people": 4,
+        "diet": [
+          "jain"
+        ],
+        "deliverTo": "hostel_gate"
+      },
+      "expect": {
+        "people": 4,
+        "budgetTotalPaise": null,
+        "deliverBy": null,
+        "missing": [
+          "budgetTotalPaise",
+          "deliverBy"
+        ]
+      }
+    },
+    {
+      "id": "no-people",
+      "message": "something healthy under 400",
+      "extraction": {
+        "budgetRupees": 400
+      },
+      "expect": {
+        "people": null,
+        "budgetTotalPaise": 40000,
+        "proteinPreference": "normal"
+      }
+    },
+    {
+      "id": "nothing",
+      "message": "bhookh lagi hai yaar",
+      "extraction": {},
+      "expect": {
+        "people": null,
+        "budgetTotalPaise": null,
+        "diet": [],
+        "deliverBy": null,
+        "missing": [
+          "people",
+          "budgetTotalPaise",
+          "diet",
+          "deliverBy",
+          "deliverTo"
+        ]
+      }
+    },
+    {
+      "id": "too-many-people",
+      "message": "lunch for 120 people, 20000 rupees",
+      "extraction": {
+        "people": 120,
+        "budgetRupees": 20000
+      },
+      "expect": {
+        "people": null,
+        "budgetTotalPaise": 2000000
+      }
+    }
+  ]
+}

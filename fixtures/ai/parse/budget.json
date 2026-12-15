@@ -1,0 +1,92 @@
+{
+  "_note": "Recorded extractions for the concierge parser. `extraction` is what the AI should report (omitted fields are null/empty); `expect` is checked against the final card.",
+  "cases": [
+    {
+      "id": "per-head",
+      "message": "₹150 per head, 6 of us, veg lunch",
+      "extraction": {
+        "people": 6,
+        "budgetRupees": 150,
+        "budgetBasis": "per_person",
+        "diet": [
+          "veg"
+        ]
+      },
+      "expect": {
+        "people": 6,
+        "budgetPerPersonPaise": 15000,
+        "budgetTotalPaise": 90000
+      }
+    },
+    {
+      "id": "har-ek",
+      "message": "har ek ka 200, hum paanch log, chinese",
+      "extraction": {
+        "people": 5,
+        "budgetRupees": 200,
+        "budgetBasis": "per_person",
+        "cuisines": [
+          "chinese"
+        ]
+      },
+      "expect": {
+        "people": 5,
+        "budgetPerPersonPaise": 20000,
+        "budgetTotalPaise": 100000
+      }
+    },
+    {
+      "id": "total-for-group",
+      "message": "1.5k total for 8 people, anything goes",
+      "extraction": {
+        "people": 8,
+        "budgetRupees": 1500
+      },
+      "expect": {
+        "people": 8,
+        "budgetPerPersonPaise": null,
+        "budgetTotalPaise": 150000
+      }
+    },
+    {
+      "id": "me-and-friends",
+      "message": "me and 3 friends, 120 each, vegan please",
+      "extraction": {
+        "people": 4,
+        "budgetRupees": 120,
+        "budgetBasis": "per_person",
+        "diet": [
+          "vegan"
+        ]
+      },
+      "expect": {
+        "people": 4,
+        "budgetTotalPaise": 48000,
+        "diet": [
+          "vegan"
+        ]
+      }
+    },
+    {
+      "id": "per-head-no-people",
+      "message": "180 per person, jain food for my group",
+      "extraction": {
+        "budgetRupees": 180,
+        "budgetBasis": "per_person",
+        "diet": [
+          "jain"
+        ]
+      },
+      "expect": {
+        "people": null,
+        "budgetPerPersonPaise": 18000,
+        "budgetTotalPaise": null,
+        "missing": [
+          "people",
+          "deliverBy",
+          "deliverTo"
+        ]
+      }
+    }
+  ]
+}
