@@ -12,6 +12,7 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 4. Never delete or rewrite old entries. Supersede them with a new entry that references the old ID.
 5. Keep entries short: one line per field.
 6. **Git is human-only.** AI tools never commit, push, merge, rebase, tag or create branches, and never appear as author, co-author or in a Co-Authored-By trailer. They list changed files and suggest a commit message; a human commits.
+7. **Only Pruthvi merges.** Team members raise PRs into `test`; nobody else merges a PR or pushes to `test`/`main`.
 
 ## Entry template
 
@@ -137,4 +138,14 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Decision: AI tools never commit, push, merge, rebase, tag or create branches, and never appear as author, co-author or in a Co-Authored-By trailer. Only team members commit and push.
 - Why: team rule; every commit has a human author.
 - Affects: every prompt, AGENTS.md, CLAUDE.md, GEMINI.md
+- Approved by: Pruthvi
+
+### D-014 · Only Pruthvi merges
+- Date: 2026-12-14
+- Status: Accepted
+- Area: Shared
+- Changed by: Pruthvi
+- Decision: Aayush, Shreyas and Arpita push only to their own feature branch and raise a pull request into `test`. Only Pruthvi reviews and merges PRs into `test`, and merges `test` into `main`. Nobody pushes directly to `test` or `main`.
+- Why: one integration owner avoids broken `test` and conflicting merges before the demo.
+- Affects: every prompt, README, PRD section 10, GitHub branch protection
 - Approved by: Pruthvi

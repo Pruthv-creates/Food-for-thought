@@ -1,8 +1,10 @@
 # PROMPTS.md: copy-paste prompts for Antigravity or Claude
 
-How to use: open your branch, paste **one step at a time** into your AI tool with the repo open, review the diff, run tests, then **you** commit and open a PR into `test`.
+How to use: open your branch, paste **one step at a time** into your AI tool with the repo open, review the diff, run tests, then **you** commit, push to your own branch and raise a PR into `test`. Pruthvi reviews and merges it.
 
-**Strict rule: only humans commit, push and merge.** No AI tool (Claude, Codex, Gemini, Antigravity, Copilot) may commit, push, merge, create branches or appear as author or co-author. Every prompt below repeats this rule. Each prompt is self-contained and already includes the shared rules. Do the steps in order. "On hold until" tells you what you are waiting for and how to mock it meanwhile.
+**Strict rule: only humans commit and push.** No AI tool (Claude, Codex, Gemini, Antigravity, Copilot) may commit, push, merge, create branches or appear as author or co-author.
+
+**Merge rule: only Pruthvi merges.** Everyone else pushes to their own branch and raises a PR into `test`. Nobody else merges a PR, merges into `test` or `main`, or pushes directly to them. Every prompt below repeats both rules. Each prompt is self-contained and already includes the shared rules. Do the steps in order. "On hold until" tells you what you are waiting for and how to mock it meanwhile.
 
 Branches: Aayush `feat/aayush-ui` · Shreyas `feat/shreyas-ordering` · Pruthvi `feat/pruthvi-ai-mcp` · Arpita `feat/arpita-engine`.
 
@@ -38,7 +40,7 @@ DECISIONS: if you deviate from PRD.md anywhere (for example a dependency version
 
 Finish with a short summary: files created, commands to run, anything the team must know.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P3.1 · Swiggy gateway in mock mode
@@ -66,7 +68,7 @@ ACCEPTANCE: `curl localhost:3000/api/swiggy/restaurants?query=biryani&lat=19.06&
 
 DECISIONS: log any change to contracts or paths in DECISIONS.md. Finish with a summary and the list of endpoints now live in mock mode, so I can post it in the team chat.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P3.2 · Live Swiggy MCP connection with safety guard
@@ -95,7 +97,7 @@ SECURITY: never send tokens to the browser; never commit .mcp-token.json; scrub 
 
 DECISIONS: log anything the real tool schemas forced you to change. Summarise what works live and what still falls back.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P3.3 · AI provider + Concierge step 1: sentence → constraint card
@@ -120,7 +122,7 @@ ACCEPTANCE: the example sentence produces people=4, budget=50000 paise, diet=['j
 
 DECISIONS: log model/provider choice and any schema change. Summarise and list the 5 hardest parse cases you saw.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P3.4 · Concierge step 2: grounded group cart with guardrails
@@ -152,7 +154,7 @@ ACCEPTANCE: PRD tests T9, T10, T11, T12 pass in mock mode; no code path can plac
 
 DECISIONS: log any rule you changed. Summarise the guardrails and paste one example proposal JSON.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P3.5 · Reel to Order matching
@@ -184,7 +186,7 @@ ACCEPTANCE: PRD T13 and T14 pass; response time under 6 s in mock mode with live
 
 DECISIONS: log thresholds you tuned. Summarise outcomes and share the ReelMatch JSON for each fixture so Aayush can build the UI.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P3.6 · Eval suite and scorecard
@@ -208,7 +210,7 @@ ACCEPTANCE: `npm run evals` completes, writes a report, `/evals` renders it; inv
 
 Summarise the scores and the 3 most common failure reasons.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P3.9 · Integration lead: merge, E2E and release
@@ -220,7 +222,7 @@ GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run
 ```text
 You are a senior software engineer (L4, 10+ years) acting as release lead for the hackathon PROTOTYPE "Swiggy Campus". Read PRD.md (10, 11, 12) and DECISIONS.md first.
 
-1. Tell the human the merge order into `test`: feat/pruthvi-ai-mcp → feat/arpita-engine → feat/shreyas-ordering → feat/aayush-ui. The human runs every merge; after each one, you run lint, typecheck, unit tests and build and report results. When the human has a merge in progress, help resolve conflicts in the working tree by respecting folder ownership in PRD 5.5; for shared files (contracts, globals.css, layout) prefer the version with a DECISIONS.md entry, and ask the owner if both have one.
+1. Tell the human the merge order into `test`: feat/pruthvi-ai-mcp → feat/arpita-engine → feat/shreyas-ordering → feat/aayush-ui. Pruthvi runs every merge; after each one, you run lint, typecheck, unit tests and build and report results. When the human has a merge in progress, help resolve conflicts in the working tree by respecting folder ownership in PRD 5.5; for shared files (contracts, globals.css, layout) prefer the version with a DECISIONS.md entry, and ask the owner if both have one.
 2. Write `tests/e2e/demo-flow.spec.ts` (Playwright, mobile viewport) for PRD 12.2 exactly, in mock mode, with data-testid selectors (ask owners to add any missing ones). Add a second spec `ops.spec.ts` for /ops/economics and /evals rendering.
 3. Run the full acceptance table PRD 12.1 manually on the Vercel preview of `test`; record pass/fail in `RELEASE_CHECKLIST.md`.
 4. Fix only integration bugs yourself; feature bugs go back to owners as GitHub issues with steps to reproduce.
@@ -228,7 +230,7 @@ You are a senior software engineer (L4, 10+ years) acting as release lead for th
 
 Summarise what passed, what's still P1/P2 open, and the exact demo script order that works.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ---
@@ -257,7 +259,7 @@ ACCEPTANCE: gallery looks polished on a 390px phone and in dark mode; no hard-co
 
 DECISIONS: log the final palette and any token additions. Summarise component names and a 5-line usage cheat-sheet for the team chat.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P1.2 · App shell, persona switcher and onboarding
@@ -280,7 +282,7 @@ ACCEPTANCE: PRD T1 passes; switching persona changes the top bar and data; works
 
 DECISIONS: log any route or nav change. Summarise and post the `apiGet` usage example for teammates.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P1.3 · Home screen
@@ -307,7 +309,7 @@ ACCEPTANCE: looks like a polished Swiggy-family app at 390px; total first paint 
 
 DECISIONS: log any section added/removed. Summarise and attach a screenshot description.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P1.4 · Swipe-to-plan deck
@@ -332,7 +334,7 @@ ACCEPTANCE: PRD T2 passes; 60 fps feel on a mid-range phone; respects reduced mo
 
 DECISIONS: log gesture mapping changes. Summarise.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P1.5 · Protein-per-₹ list with diet filters
@@ -356,7 +358,7 @@ ACCEPTANCE: PRD T3 passes; Jain filter never shows a dish without a confirmed ja
 
 DECISIONS: log any filter changes. Summarise.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P1.6 · Reel to Order screens
@@ -386,7 +388,7 @@ ACCEPTANCE: PRD T13/T14 visually clear; whole flow ≤ 3 taps to an orderable re
 
 DECISIONS: log copy/flow changes. Summarise.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P1.7 · Food Wrapped, milestones and polish pass
@@ -409,7 +411,7 @@ ACCEPTANCE: Wrapped feels like a delightful 15-second closing moment for the vid
 
 DECISIONS: log anything changed. Summarise with a checklist of polished screens.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ---
@@ -434,7 +436,7 @@ ACCEPTANCE: PRD T12 and the order part of 12.2 pass in mock mode.
 
 DECISIONS: log contract changes (CheckoutRequest lives in src/contracts/logistics.ts). Summarise the endpoint contract for Pruthvi and Arpita.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P2.2 · Drop-point shelf with OTP collection
@@ -454,7 +456,7 @@ You are a senior full-stack engineer (L4, 10+ years) on the hackathon PROTOTYPE 
 
 ACCEPTANCE: PRD T17 passes. DECISIONS: log rule changes. Summarise.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P2.3 · Drop Windows and rider slot-run simulator
@@ -477,7 +479,7 @@ ACCEPTANCE: PRD T15, T16 pass; ops board shows a 12-bag run moving to "dropped" 
 
 DECISIONS: log timing/rule changes. Summarise.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P2.4 · Hostel Pool (open group orders)
@@ -498,7 +500,7 @@ ACCEPTANCE: PRD T18, T19 pass; savings per person displayed matches the economic
 
 DECISIONS: log tier values and any rule change. Summarise.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P2.5 · Squad Table (Dineout group booking + bill split)
@@ -520,7 +522,7 @@ ACCEPTANCE: PRD T20 passes; a 6-person squad flows from forming to settled in mo
 
 DECISIONS: log rule changes. Summarise.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P2.6 · Club & Fest bulk orders (P2, only after P0/P1 are green)
@@ -536,7 +538,7 @@ Build a lean version: club with budget and treasurer; a member raises a bulk ord
 
 ACCEPTANCE: one approved fest order and its CSV export work in mock mode. Summarise.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ---
@@ -562,7 +564,7 @@ ACCEPTANCE: fresh Supabase project → `npm run db:reset` works; `DB_MODE=memory
 
 DECISIONS: log schema deviations. Post the repo interface list in team chat.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P4.2 · Personas, plans, subscriptions and weekly plan
@@ -582,7 +584,7 @@ You are a senior full-stack engineer (L4, 10+ years) on the hackathon PROTOTYPE 
 
 ACCEPTANCE: PRD T4 passes. DECISIONS: log rule changes. Summarise endpoints for the team.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P4.3 · Skip → credit, wallet ledger and redemption
@@ -603,7 +605,7 @@ You are a senior full-stack engineer (L4, 10+ years) on the hackathon PROTOTYPE 
 
 ACCEPTANCE: T5–T8 pass. DECISIONS: log rule changes. Summarise the redeem contract for Shreyas.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P4.4 · Protein-per-₹ ranking, Wrapped and milestones APIs
@@ -622,7 +624,7 @@ You are a senior backend engineer (L4, 10+ years) on the hackathon PROTOTYPE "Sw
 
 ACCEPTANCE: PRD T3 passes via API. DECISIONS: log scoring changes. Summarise response shapes for Aayush.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P4.5 · Unit economics engine and panel (the profit story)
@@ -644,7 +646,7 @@ ACCEPTANCE: T21 passes; page readable in a screen recording at 1080p.
 
 DECISIONS: log any constant change with its reason. Summarise the three headline numbers.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P4.6 · Ops dashboard, kitchens and admin campus report
@@ -665,7 +667,7 @@ ACCEPTANCE: /ops is a credible "city lead" screen for 10 seconds of the video.
 
 DECISIONS: log anything changed. Summarise.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
 ### P4.7 · Skip-the-Line swap (only if the survey picks it on 16 Dec)
@@ -681,5 +683,5 @@ Build canteen pre-order with pickup slots: canteen entity with menu (seed from s
 
 ACCEPTANCE: a student pre-orders for the 1:10 PM slot and collects with OTP in mock mode. Summarise.
 
-GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes.
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```

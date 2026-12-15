@@ -24,8 +24,8 @@ Checks before every PR: `npm run lint && npm run typecheck && npm test`
 
 | Branch | Owner | Purpose |
 | --- | --- | --- |
-| `main` | Pruthvi merges | Production |
-| `test` | everyone via PR | Integration |
+| `main` | Pruthvi only | Production |
+| `test` | PRs from everyone, merged by Pruthvi | Integration |
 | `feat/aayush-ui` | Aayush | Design system and student screens |
 | `feat/shreyas-ordering` | Shreyas | Ordering and campus logistics |
 | `feat/pruthvi-ai-mcp` | Pruthvi | AI and Swiggy MCP |
@@ -34,10 +34,11 @@ Checks before every PR: `npm run lint && npm run typecheck && npm test`
 ## Daily rules
 
 1. Every morning: `git pull origin test` into your branch.
-2. One prompt step = one PR into `test`, titled `[D1|D2|D3|D4] step: summary`.
-3. **Only humans commit and push.** AI tools never commit, push, merge or appear as author or co-author.
-4. Edit only your own folders. Contracts, `globals.css` and migrations change only with a `DECISIONS.md` entry.
-5. Never commit `.env.local` or `.mcp-token.json`.
+2. One prompt step = one PR from your branch into `test`, titled `[D1|D2|D3|D4] step: summary`.
+3. **Only Pruthvi merges.** Raise the PR and stop there: never merge a PR yourself, never push to `test` or `main`.
+4. **Only humans commit and push.** AI tools never commit, push, merge or appear as author or co-author.
+5. Edit only your own folders. Contracts, `globals.css` and migrations change only with a `DECISIONS.md` entry.
+6. Never commit `.env.local` or `.mcp-token.json`.
 
 ## Folder ownership
 
