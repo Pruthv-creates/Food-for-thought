@@ -1,0 +1,35 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "paymentOptions": [
+    {
+      "id": "upi",
+      "kind": "upi",
+      "label": "UPI",
+      "available": true
+    },
+    {
+      "id": "card",
+      "kind": "card",
+      "label": "Credit or debit card",
+      "available": true
+    },
+    {
+      "id": "cod",
+      "kind": "cod",
+      "label": "Cash on delivery",
+      "available": true
+    },
+    {
+      "id": "swiggy_money",
+      "kind": "wallet",
+      "label": "Swiggy Money (₹0 balance)",
+      "available": false
+    },
+    {
+      "id": "meal_card",
+      "kind": "other",
+      "label": "Meal card",
+      "available": false
+    }
+  ]
+}

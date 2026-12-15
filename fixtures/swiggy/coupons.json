@@ -1,0 +1,45 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "coupons": [
+    {
+      "code": "CAMPUS50",
+      "title": "Flat ₹50 off",
+      "description": "On orders above ₹199",
+      "kind": "flat",
+      "value": 5000,
+      "maxDiscountPaise": null,
+      "minOrderPaise": 19900,
+      "newUsersOnly": false
+    },
+    {
+      "code": "STUDY20",
+      "title": "20% off up to ₹80",
+      "description": "On orders above ₹249",
+      "kind": "percent",
+      "value": 20,
+      "maxDiscountPaise": 8000,
+      "minOrderPaise": 24900,
+      "newUsersOnly": false
+    },
+    {
+      "code": "SQUAD150",
+      "title": "₹150 off group orders",
+      "description": "On orders above ₹999",
+      "kind": "flat",
+      "value": 15000,
+      "maxDiscountPaise": null,
+      "minOrderPaise": 99900,
+      "newUsersOnly": false
+    },
+    {
+      "code": "FIRSTBITE",
+      "title": "60% off up to ₹120",
+      "description": "On your first order",
+      "kind": "percent",
+      "value": 60,
+      "maxDiscountPaise": 12000,
+      "minOrderPaise": 14900,
+      "newUsersOnly": true
+    }
+  ]
+}

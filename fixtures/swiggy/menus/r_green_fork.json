@@ -1,0 +1,236 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_green_fork",
+  "categories": [
+    {
+      "name": "Wraps",
+      "items": [
+        {
+          "id": "r_green_fork_i01",
+          "restaurantId": "r_green_fork",
+          "name": "Paneer Bhurji Wrap",
+          "description": null,
+          "category": "Wraps",
+          "pricePaise": 17900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 21,
+          "kcal": 480,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_green_fork_i02",
+          "restaurantId": "r_green_fork",
+          "name": "Chicken Tikka Wrap",
+          "description": null,
+          "category": "Wraps",
+          "pricePaise": 19900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": 27,
+          "kcal": 520,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_green_fork_i03",
+          "restaurantId": "r_green_fork",
+          "name": "Falafel Hummus Wrap",
+          "description": null,
+          "category": "Wraps",
+          "pricePaise": 16900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "vegan"
+          ],
+          "proteinG": 13,
+          "kcal": 510,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_green_fork_i04",
+          "restaurantId": "r_green_fork",
+          "name": "Egg White Wrap",
+          "description": null,
+          "category": "Wraps",
+          "pricePaise": 15900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": 20,
+          "kcal": 380,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_green_fork_i05",
+          "restaurantId": "r_green_fork",
+          "name": "Jain Paneer Wrap",
+          "description": null,
+          "category": "Wraps",
+          "pricePaise": 17900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": 20,
+          "kcal": 470,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 10
+        }
+      ]
+    },
+    {
+      "name": "Salads",
+      "items": [
+        {
+          "id": "r_green_fork_i06",
+          "restaurantId": "r_green_fork",
+          "name": "Chickpea Feta Salad",
+          "description": null,
+          "category": "Salads",
+          "pricePaise": 18900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 15,
+          "kcal": 390,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_green_fork_i07",
+          "restaurantId": "r_green_fork",
+          "name": "Grilled Chicken Caesar Salad",
+          "description": null,
+          "category": "Salads",
+          "pricePaise": 21900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": 31,
+          "kcal": 430,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_green_fork_i08",
+          "restaurantId": "r_green_fork",
+          "name": "Tofu Sesame Salad",
+          "description": null,
+          "category": "Salads",
+          "pricePaise": 19900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "vegan"
+          ],
+          "proteinG": 18,
+          "kcal": 360,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_green_fork_i09",
+          "restaurantId": "r_green_fork",
+          "name": "Jain Paneer Salad",
+          "description": null,
+          "category": "Salads",
+          "pricePaise": 17900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": 19,
+          "kcal": 330,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 8
+        }
+      ]
+    },
+    {
+      "name": "Snacks",
+      "items": [
+        {
+          "id": "r_green_fork_i10",
+          "restaurantId": "r_green_fork",
+          "name": "Sprouts Chaat",
+          "description": null,
+          "category": "Snacks",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 11,
+          "kcal": 240,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 5
+        },
+        {
+          "id": "r_green_fork_i11",
+          "restaurantId": "r_green_fork",
+          "name": "Hummus & Veg Sticks",
+          "description": null,
+          "category": "Snacks",
+          "pricePaise": 11900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "vegan"
+          ],
+          "proteinG": 7,
+          "kcal": 280,
+          "rating": 3.9,
+          "inStock": true,
+          "prepMinutes": 5
+        }
+      ]
+    },
+    {
+      "name": "Drinks",
+      "items": [
+        {
+          "id": "r_green_fork_i12",
+          "restaurantId": "r_green_fork",
+          "name": "Cold-pressed ABC Juice",
+          "description": null,
+          "category": "Drinks",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "vegan"
+          ],
+          "proteinG": 2,
+          "kcal": 140,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 3
+        }
+      ]
+    }
+  ]
+}

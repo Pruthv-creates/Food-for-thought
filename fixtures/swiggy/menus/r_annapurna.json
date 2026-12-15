@@ -1,0 +1,255 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_annapurna",
+  "categories": [
+    {
+      "name": "Thalis",
+      "items": [
+        {
+          "id": "r_annapurna_i01",
+          "restaurantId": "r_annapurna",
+          "name": "Gujarati Thali",
+          "description": "Dal, kadhi, 2 shaak, rotli, rice, farsan and sweet",
+          "category": "Thalis",
+          "pricePaise": 17900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 15,
+          "kcal": 850,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 15
+        },
+        {
+          "id": "r_annapurna_i02",
+          "restaurantId": "r_annapurna",
+          "name": "Jain Gujarati Thali",
+          "description": "No onion, no garlic, no root vegetables",
+          "category": "Thalis",
+          "pricePaise": 18900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": 16,
+          "kcal": 820,
+          "rating": 4.6,
+          "inStock": true,
+          "prepMinutes": 15
+        },
+        {
+          "id": "r_annapurna_i03",
+          "restaurantId": "r_annapurna",
+          "name": "Maharashtrian Veg Thali",
+          "description": null,
+          "category": "Thalis",
+          "pricePaise": 16900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 14,
+          "kcal": 790,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 15
+        },
+        {
+          "id": "r_annapurna_i04",
+          "restaurantId": "r_annapurna",
+          "name": "Mini Thali",
+          "description": null,
+          "category": "Thalis",
+          "pricePaise": 11900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 9,
+          "kcal": 560,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 12
+        }
+      ]
+    },
+    {
+      "name": "Comfort food",
+      "items": [
+        {
+          "id": "r_annapurna_i05",
+          "restaurantId": "r_annapurna",
+          "name": "Dal Khichdi with Kadhi",
+          "description": null,
+          "category": "Comfort food",
+          "pricePaise": 12900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 12,
+          "kcal": 520,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_annapurna_i06",
+          "restaurantId": "r_annapurna",
+          "name": "Jain Dal Khichdi",
+          "description": null,
+          "category": "Comfort food",
+          "pricePaise": 12900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": 12,
+          "kcal": 500,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_annapurna_i07",
+          "restaurantId": "r_annapurna",
+          "name": "Thepla with Curd (4 pcs)",
+          "description": null,
+          "category": "Comfort food",
+          "pricePaise": 8900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 8,
+          "kcal": 430,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_annapurna_i08",
+          "restaurantId": "r_annapurna",
+          "name": "Jain Thepla (4 pcs)",
+          "description": null,
+          "category": "Comfort food",
+          "pricePaise": 8900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": 8,
+          "kcal": 420,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 8
+        }
+      ]
+    },
+    {
+      "name": "Shaak",
+      "items": [
+        {
+          "id": "r_annapurna_i09",
+          "restaurantId": "r_annapurna",
+          "name": "Undhiyu",
+          "description": null,
+          "category": "Shaak",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 7,
+          "kcal": 410,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 10
+        }
+      ]
+    },
+    {
+      "name": "Desserts",
+      "items": [
+        {
+          "id": "r_annapurna_i10",
+          "restaurantId": "r_annapurna",
+          "name": "Puran Poli (2 pcs)",
+          "description": null,
+          "category": "Desserts",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 6,
+          "kcal": 480,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_annapurna_i12",
+          "restaurantId": "r_annapurna",
+          "name": "Shrikhand (100 g)",
+          "description": null,
+          "category": "Desserts",
+          "pricePaise": 6900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 5,
+          "kcal": 260,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 3
+        },
+        {
+          "id": "r_annapurna_i13",
+          "restaurantId": "r_annapurna",
+          "name": "Basundi",
+          "description": null,
+          "category": "Desserts",
+          "pricePaise": 7900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 6,
+          "kcal": 290,
+          "rating": 4,
+          "inStock": false,
+          "prepMinutes": 3
+        }
+      ]
+    },
+    {
+      "name": "Drinks",
+      "items": [
+        {
+          "id": "r_annapurna_i11",
+          "restaurantId": "r_annapurna",
+          "name": "Masala Chaas",
+          "description": null,
+          "category": "Drinks",
+          "pricePaise": 3900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 3,
+          "kcal": 60,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 3
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data. Slots are generated for today and the next 2 days from slotTimes (IST).",
+  "restaurants": [
+    {
+      "id": "d_rooftop_riff",
+      "name": "Rooftop Riff Café",
+      "cuisines": [
+        "Café",
+        "Continental"
+      ],
+      "rating": 4.3,
+      "lat": 19.0659,
+      "lng": 72.8392,
+      "costForTwoPaise": 120000,
+      "offers": [
+        "Flat 20% off on the total bill"
+      ],
+      "maxGuests": 12,
+      "slotTimes": [
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "15:30",
+        "16:00",
+        "16:30",
+        "17:00",
+        "17:30",
+        "19:00",
+        "20:00",
+        "21:00",
+        "22:00"
+      ]
+    },
+    {
+      "id": "d_konkan_coast",
+      "name": "Konkan Coast Kitchen",
+      "cuisines": [
+        "Seafood",
+        "Malvani"
+      ],
+      "rating": 4.4,
+      "lat": 19.0603,
+      "lng": 72.8351,
+      "costForTwoPaise": 140000,
+      "offers": [
+        "15% off on food"
+      ],
+      "maxGuests": 10,
+      "slotTimes": [
+        "12:30",
+        "13:30",
+        "15:00",
+        "16:00",
+        "17:00",
+        "19:30",
+        "20:30",
+        "21:30"
+      ]
+    },
+    {
+      "id": "d_grill_gully",
+      "name": "Grill Gully BBQ",
+      "cuisines": [
+        "Barbecue",
+        "North Indian"
+      ],
+      "rating": 4.2,
+      "lat": 19.0721,
+      "lng": 72.8366,
+      "costForTwoPaise": 160000,
+      "offers": [
+        "Unlimited starters",
+        "Student Rewards: extra 10% off"
+      ],
+      "maxGuests": 24,
+      "slotTimes": [
+        "12:00",
+        "13:00",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "19:00",
+        "20:00",
+        "21:00",
+        "22:00"
+      ]
+    },
+    {
+      "id": "d_forno_lane",
+      "name": "Forno Lane Pizzeria",
+      "cuisines": [
+        "Italian",
+        "Pizza"
+      ],
+      "rating": 4.1,
+      "lat": 19.0632,
+      "lng": 72.8431,
+      "costForTwoPaise": 110000,
+      "offers": [
+        "1+1 on pizzas, 3 to 6 PM"
+      ],
+      "maxGuests": 14,
+      "slotTimes": [
+        "12:00",
+        "13:00",
+        "15:00",
+        "15:30",
+        "16:30",
+        "17:30",
+        "19:00",
+        "20:00",
+        "21:00"
+      ]
+    },
+    {
+      "id": "d_swad_bhojanalay",
+      "name": "Swad Gujarati Bhojanalay",
+      "cuisines": [
+        "Gujarati",
+        "Thali",
+        "Jain"
+      ],
+      "rating": 4.5,
+      "lat": 19.0677,
+      "lng": 72.8318,
+      "costForTwoPaise": 80000,
+      "offers": [
+        "Jain thali available"
+      ],
+      "maxGuests": 16,
+      "slotTimes": [
+        "12:00",
+        "12:45",
+        "13:30",
+        "15:00",
+        "16:00",
+        "19:30",
+        "20:15",
+        "21:00"
+      ]
+    },
+    {
+      "id": "d_lantern_pan_asian",
+      "name": "Lantern Pan Asian",
+      "cuisines": [
+        "Asian",
+        "Sushi"
+      ],
+      "rating": 4,
+      "lat": 19.0588,
+      "lng": 72.8409,
+      "costForTwoPaise": 180000,
+      "offers": [
+        "25% off, 3 to 6 PM on weekdays"
+      ],
+      "maxGuests": 8,
+      "slotTimes": [
+        "12:30",
+        "14:00",
+        "15:00",
+        "16:00",
+        "17:00",
+        "19:30",
+        "21:00",
+        "22:30"
+      ]
+    }
+  ]
+}

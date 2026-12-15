@@ -1,0 +1,268 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_protein_bowl_lab",
+  "categories": [
+    {
+      "name": "Bowls",
+      "items": [
+        {
+          "id": "r_protein_bowl_lab_i01",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Paneer Tikka Power Bowl",
+          "description": "Paneer tikka, brown rice, rajma, salad, mint curd",
+          "category": "Bowls",
+          "pricePaise": 24900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 32,
+          "kcal": 610,
+          "rating": 4.6,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_protein_bowl_lab_i02",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Grilled Chicken Rice Bowl",
+          "description": null,
+          "category": "Bowls",
+          "pricePaise": 26900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": 38,
+          "kcal": 640,
+          "rating": 4.6,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_protein_bowl_lab_i03",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Soya Chunk Masala Bowl",
+          "description": null,
+          "category": "Bowls",
+          "pricePaise": 19900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 28,
+          "kcal": 520,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_protein_bowl_lab_i04",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Tofu Teriyaki Bowl",
+          "description": null,
+          "category": "Bowls",
+          "pricePaise": 23900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "vegan"
+          ],
+          "proteinG": 24,
+          "kcal": 540,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_protein_bowl_lab_i05",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Rajma Brown Rice Bowl",
+          "description": null,
+          "category": "Bowls",
+          "pricePaise": 18900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 18,
+          "kcal": 560,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_protein_bowl_lab_i06",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Chana Quinoa Bowl",
+          "description": null,
+          "category": "Bowls",
+          "pricePaise": 20900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "vegan"
+          ],
+          "proteinG": 17,
+          "kcal": 500,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_protein_bowl_lab_i07",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Egg Bhurji Millet Bowl",
+          "description": null,
+          "category": "Bowls",
+          "pricePaise": 19900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": 22,
+          "kcal": 480,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_protein_bowl_lab_i08",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Chicken Keema Bowl",
+          "description": null,
+          "category": "Bowls",
+          "pricePaise": 25900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": 34,
+          "kcal": 620,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_protein_bowl_lab_i09",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Jain Paneer Bowl",
+          "description": "No onion, no garlic, no root vegetables",
+          "category": "Bowls",
+          "pricePaise": 24900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": 30,
+          "kcal": 590,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_protein_bowl_lab_i10",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Jain Moong Sprout Bowl",
+          "description": null,
+          "category": "Bowls",
+          "pricePaise": 17900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": 16,
+          "kcal": 380,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 8
+        }
+      ]
+    },
+    {
+      "name": "Salads",
+      "items": [
+        {
+          "id": "r_protein_bowl_lab_i11",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Peri Peri Chicken Salad",
+          "description": null,
+          "category": "Salads",
+          "pricePaise": 22900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": 30,
+          "kcal": 410,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 10
+        }
+      ]
+    },
+    {
+      "name": "Snacks",
+      "items": [
+        {
+          "id": "r_protein_bowl_lab_i12",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Greek Yogurt Parfait",
+          "description": null,
+          "category": "Snacks",
+          "pricePaise": 12900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 15,
+          "kcal": 290,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 5
+        }
+      ]
+    },
+    {
+      "name": "Drinks",
+      "items": [
+        {
+          "id": "r_protein_bowl_lab_i13",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Whey Cold Coffee",
+          "description": null,
+          "category": "Drinks",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 25,
+          "kcal": 260,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 5
+        },
+        {
+          "id": "r_protein_bowl_lab_i14",
+          "restaurantId": "r_protein_bowl_lab",
+          "name": "Peanut Butter Banana Shake",
+          "description": null,
+          "category": "Drinks",
+          "pricePaise": 13900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 16,
+          "kcal": 420,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 5
+        }
+      ]
+    }
+  ]
+}

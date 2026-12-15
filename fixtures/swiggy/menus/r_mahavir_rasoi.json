@@ -1,0 +1,280 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_mahavir_rasoi",
+  "categories": [
+    {
+      "name": "Thalis",
+      "items": [
+        {
+          "id": "r_mahavir_rasoi_i01",
+          "restaurantId": "r_mahavir_rasoi",
+          "name": "Jain Thali",
+          "description": "No onion, no garlic, no root vegetables",
+          "category": "Thalis",
+          "pricePaise": 19900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.6,
+          "inStock": true,
+          "prepMinutes": 15
+        }
+      ]
+    },
+    {
+      "name": "Mains",
+      "items": [
+        {
+          "id": "r_mahavir_rasoi_i02",
+          "restaurantId": "r_mahavir_rasoi",
+          "name": "Jain Paneer Butter Masala",
+          "description": null,
+          "category": "Mains",
+          "pricePaise": 20900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 15
+        },
+        {
+          "id": "r_mahavir_rasoi_i03",
+          "restaurantId": "r_mahavir_rasoi",
+          "name": "Jain Dal Tadka",
+          "description": null,
+          "category": "Mains",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_mahavir_rasoi_i04",
+          "restaurantId": "r_mahavir_rasoi",
+          "name": "Jain Chole",
+          "description": null,
+          "category": "Mains",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 12
+        }
+      ]
+    },
+    {
+      "name": "Rice",
+      "items": [
+        {
+          "id": "r_mahavir_rasoi_i05",
+          "restaurantId": "r_mahavir_rasoi",
+          "name": "Jain Kadhi Chawal",
+          "description": null,
+          "category": "Rice",
+          "pricePaise": 13900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_mahavir_rasoi_i06",
+          "restaurantId": "r_mahavir_rasoi",
+          "name": "Jain Veg Pulao",
+          "description": null,
+          "category": "Rice",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_mahavir_rasoi_i07",
+          "restaurantId": "r_mahavir_rasoi",
+          "name": "Jain Masala Khichdi",
+          "description": null,
+          "category": "Rice",
+          "pricePaise": 12900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 12
+        }
+      ]
+    },
+    {
+      "name": "Street food",
+      "items": [
+        {
+          "id": "r_mahavir_rasoi_i08",
+          "restaurantId": "r_mahavir_rasoi",
+          "name": "Jain Pav Bhaji",
+          "description": "Made with raw banana instead of potato",
+          "category": "Street food",
+          "pricePaise": 13900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 12
+        }
+      ]
+    },
+    {
+      "name": "Starters",
+      "items": [
+        {
+          "id": "r_mahavir_rasoi_i09",
+          "restaurantId": "r_mahavir_rasoi",
+          "name": "Jain Paneer Tikka (6 pcs)",
+          "description": null,
+          "category": "Starters",
+          "pricePaise": 19900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 15
+        }
+      ]
+    },
+    {
+      "name": "Chinese",
+      "items": [
+        {
+          "id": "r_mahavir_rasoi_i10",
+          "restaurantId": "r_mahavir_rasoi",
+          "name": "Jain Hakka Noodles",
+          "description": null,
+          "category": "Chinese",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_mahavir_rasoi_i11",
+          "restaurantId": "r_mahavir_rasoi",
+          "name": "Jain Schezwan Fried Rice",
+          "description": null,
+          "category": "Chinese",
+          "pricePaise": 15900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 12
+        }
+      ]
+    },
+    {
+      "name": "Breads",
+      "items": [
+        {
+          "id": "r_mahavir_rasoi_i12",
+          "restaurantId": "r_mahavir_rasoi",
+          "name": "Jain Tawa Paratha (2 pcs)",
+          "description": null,
+          "category": "Breads",
+          "pricePaise": 6900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 8
+        }
+      ]
+    },
+    {
+      "name": "Desserts",
+      "items": [
+        {
+          "id": "r_mahavir_rasoi_i13",
+          "restaurantId": "r_mahavir_rasoi",
+          "name": "Jain Gulab Jamun (2 pcs)",
+          "description": null,
+          "category": "Desserts",
+          "pricePaise": 5900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 3
+        }
+      ]
+    }
+  ]
+}

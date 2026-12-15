@@ -1,0 +1,247 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_nawabi",
+  "categories": [
+    {
+      "name": "Biryani",
+      "items": [
+        {
+          "id": "r_nawabi_i01",
+          "restaurantId": "r_nawabi",
+          "name": "Chicken Dum Biryani",
+          "description": "Slow-cooked in a sealed handi",
+          "category": "Biryani",
+          "pricePaise": 22900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 20
+        },
+        {
+          "id": "r_nawabi_i02",
+          "restaurantId": "r_nawabi",
+          "name": "Mutton Dum Biryani",
+          "description": null,
+          "category": "Biryani",
+          "pricePaise": 31900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 25
+        },
+        {
+          "id": "r_nawabi_i03",
+          "restaurantId": "r_nawabi",
+          "name": "Egg Biryani",
+          "description": null,
+          "category": "Biryani",
+          "pricePaise": 17900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 18
+        },
+        {
+          "id": "r_nawabi_i04",
+          "restaurantId": "r_nawabi",
+          "name": "Veg Dum Biryani",
+          "description": null,
+          "category": "Biryani",
+          "pricePaise": 16900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 18
+        },
+        {
+          "id": "r_nawabi_i05",
+          "restaurantId": "r_nawabi",
+          "name": "Paneer Tikka Biryani",
+          "description": null,
+          "category": "Biryani",
+          "pricePaise": 20900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 20
+        },
+        {
+          "id": "r_nawabi_i06",
+          "restaurantId": "r_nawabi",
+          "name": "Chicken Biryani (Mini)",
+          "description": null,
+          "category": "Biryani",
+          "pricePaise": 14900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 15
+        }
+      ]
+    },
+    {
+      "name": "Kebabs",
+      "items": [
+        {
+          "id": "r_nawabi_i07",
+          "restaurantId": "r_nawabi",
+          "name": "Hyderabadi Chicken 65",
+          "description": null,
+          "category": "Kebabs",
+          "pricePaise": 19900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 15
+        },
+        {
+          "id": "r_nawabi_i08",
+          "restaurantId": "r_nawabi",
+          "name": "Chicken Seekh Kebab (4 pcs)",
+          "description": null,
+          "category": "Kebabs",
+          "pricePaise": 21900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 18
+        },
+        {
+          "id": "r_nawabi_i09",
+          "restaurantId": "r_nawabi",
+          "name": "Paneer Tikka (6 pcs)",
+          "description": null,
+          "category": "Kebabs",
+          "pricePaise": 19900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 15
+        }
+      ]
+    },
+    {
+      "name": "Sides",
+      "items": [
+        {
+          "id": "r_nawabi_i10",
+          "restaurantId": "r_nawabi",
+          "name": "Mirchi ka Salan",
+          "description": null,
+          "category": "Sides",
+          "pricePaise": 5900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 5
+        },
+        {
+          "id": "r_nawabi_i11",
+          "restaurantId": "r_nawabi",
+          "name": "Burani Raita",
+          "description": null,
+          "category": "Sides",
+          "pricePaise": 4900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 3
+        }
+      ]
+    },
+    {
+      "name": "Desserts",
+      "items": [
+        {
+          "id": "r_nawabi_i12",
+          "restaurantId": "r_nawabi",
+          "name": "Double ka Meetha",
+          "description": null,
+          "category": "Desserts",
+          "pricePaise": 8900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 3
+        },
+        {
+          "id": "r_nawabi_i13",
+          "restaurantId": "r_nawabi",
+          "name": "Phirni",
+          "description": null,
+          "category": "Desserts",
+          "pricePaise": 7900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 3
+        }
+      ]
+    }
+  ]
+}

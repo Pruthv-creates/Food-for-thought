@@ -1,0 +1,217 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_ninety_nine_box",
+  "categories": [
+    {
+      "name": "Meal boxes",
+      "items": [
+        {
+          "id": "r_ninety_nine_box_i01",
+          "restaurantId": "r_ninety_nine_box",
+          "name": "Rajma Chawal Box",
+          "description": null,
+          "category": "Meal boxes",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_ninety_nine_box_i02",
+          "restaurantId": "r_ninety_nine_box",
+          "name": "Chole Rice Box",
+          "description": null,
+          "category": "Meal boxes",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_ninety_nine_box_i03",
+          "restaurantId": "r_ninety_nine_box",
+          "name": "Dal Makhani Rice Box",
+          "description": null,
+          "category": "Meal boxes",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_ninety_nine_box_i04",
+          "restaurantId": "r_ninety_nine_box",
+          "name": "Paneer Butter Masala Rice Box",
+          "description": null,
+          "category": "Meal boxes",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_ninety_nine_box_i05",
+          "restaurantId": "r_ninety_nine_box",
+          "name": "Veg Fried Rice + Manchurian Box",
+          "description": null,
+          "category": "Meal boxes",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 3.9,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_ninety_nine_box_i06",
+          "restaurantId": "r_ninety_nine_box",
+          "name": "Hakka Noodles + Chilli Paneer Box",
+          "description": null,
+          "category": "Meal boxes",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 3.9,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_ninety_nine_box_i07",
+          "restaurantId": "r_ninety_nine_box",
+          "name": "Egg Curry Rice Box",
+          "description": null,
+          "category": "Meal boxes",
+          "pricePaise": 9900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_ninety_nine_box_i08",
+          "restaurantId": "r_ninety_nine_box",
+          "name": "Chicken Curry Rice Box",
+          "description": null,
+          "category": "Meal boxes",
+          "pricePaise": 9900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_ninety_nine_box_i09",
+          "restaurantId": "r_ninety_nine_box",
+          "name": "Butter Chicken Rice Box",
+          "description": null,
+          "category": "Meal boxes",
+          "pricePaise": 9900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_ninety_nine_box_i10",
+          "restaurantId": "r_ninety_nine_box",
+          "name": "Jain Dal Rice Box",
+          "description": null,
+          "category": "Meal boxes",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_ninety_nine_box_i11",
+          "restaurantId": "r_ninety_nine_box",
+          "name": "Jain Paneer Rice Box",
+          "description": null,
+          "category": "Meal boxes",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_ninety_nine_box_i12",
+          "restaurantId": "r_ninety_nine_box",
+          "name": "Aloo Paratha Combo (2 pcs)",
+          "description": null,
+          "category": "Meal boxes",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 10
+        }
+      ]
+    }
+  ]
+}

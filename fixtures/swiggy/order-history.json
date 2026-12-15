@@ -1,0 +1,707 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data. Past orders per persona; placedAt = now minus daysAgo, at time (IST).",
+  "orders": [
+    {
+      "id": "hist_riya_01",
+      "persona": "riya",
+      "daysAgo": 3,
+      "time": "21:31",
+      "items": [
+        {
+          "itemId": "r_mahavir_rasoi_i04",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_02",
+      "persona": "riya",
+      "daysAgo": 6,
+      "time": "21:21",
+      "items": [
+        {
+          "itemId": "r_annapurna_i02",
+          "restaurantId": "r_annapurna",
+          "quantity": 1
+        },
+        {
+          "itemId": "r_annapurna_i01",
+          "restaurantId": "r_annapurna",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_03",
+      "persona": "riya",
+      "daysAgo": 9,
+      "time": "20:16",
+      "items": [
+        {
+          "itemId": "r_protein_bowl_lab_i01",
+          "restaurantId": "r_protein_bowl_lab",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_04",
+      "persona": "riya",
+      "daysAgo": 13,
+      "time": "13:20",
+      "items": [
+        {
+          "itemId": "r_annapurna_i06",
+          "restaurantId": "r_annapurna",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_05",
+      "persona": "riya",
+      "daysAgo": 14,
+      "time": "20:00",
+      "items": [
+        {
+          "itemId": "r_annapurna_i07",
+          "restaurantId": "r_annapurna",
+          "quantity": 1
+        },
+        {
+          "itemId": "r_annapurna_i10",
+          "restaurantId": "r_annapurna",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_06",
+      "persona": "riya",
+      "daysAgo": 19,
+      "time": "22:13",
+      "items": [
+        {
+          "itemId": "r_mahavir_rasoi_i08",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_07",
+      "persona": "riya",
+      "daysAgo": 21,
+      "time": "13:29",
+      "items": [
+        {
+          "itemId": "r_green_fork_i03",
+          "restaurantId": "r_green_fork",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_green_fork_i11",
+          "restaurantId": "r_green_fork",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_08",
+      "persona": "riya",
+      "daysAgo": 25,
+      "time": "22:35",
+      "items": [
+        {
+          "itemId": "r_protein_bowl_lab_i03",
+          "restaurantId": "r_protein_bowl_lab",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_protein_bowl_lab_i05",
+          "restaurantId": "r_protein_bowl_lab",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_09",
+      "persona": "riya",
+      "daysAgo": 27,
+      "time": "23:58",
+      "items": [
+        {
+          "itemId": "r_chai_chapter_i01",
+          "restaurantId": "r_chai_chapter",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_chai_chapter_i04",
+          "restaurantId": "r_chai_chapter",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_10",
+      "persona": "riya",
+      "daysAgo": 30,
+      "time": "13:21",
+      "items": [
+        {
+          "itemId": "r_egg_station_i08",
+          "restaurantId": "r_egg_station",
+          "quantity": 1
+        },
+        {
+          "itemId": "r_egg_station_i09",
+          "restaurantId": "r_egg_station",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_11",
+      "persona": "riya",
+      "daysAgo": 35,
+      "time": "14:01",
+      "items": [
+        {
+          "itemId": "r_egg_station_i12",
+          "restaurantId": "r_egg_station",
+          "quantity": 1
+        },
+        {
+          "itemId": "r_egg_station_i08",
+          "restaurantId": "r_egg_station",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_12",
+      "persona": "riya",
+      "daysAgo": 38,
+      "time": "22:37",
+      "items": [
+        {
+          "itemId": "r_green_fork_i03",
+          "restaurantId": "r_green_fork",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_green_fork_i10",
+          "restaurantId": "r_green_fork",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_13",
+      "persona": "riya",
+      "daysAgo": 41,
+      "time": "14:59",
+      "items": [
+        {
+          "itemId": "r_protein_bowl_lab_i10",
+          "restaurantId": "r_protein_bowl_lab",
+          "quantity": 1
+        },
+        {
+          "itemId": "r_protein_bowl_lab_i04",
+          "restaurantId": "r_protein_bowl_lab",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_14",
+      "persona": "riya",
+      "daysAgo": 44,
+      "time": "21:07",
+      "items": [
+        {
+          "itemId": "r_mahavir_rasoi_i13",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_15",
+      "persona": "riya",
+      "daysAgo": 48,
+      "time": "23:20",
+      "items": [
+        {
+          "itemId": "r_egg_station_i08",
+          "restaurantId": "r_egg_station",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_egg_station_i11",
+          "restaurantId": "r_egg_station",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_16",
+      "persona": "riya",
+      "daysAgo": 50,
+      "time": "21:30",
+      "items": [
+        {
+          "itemId": "r_protein_bowl_lab_i12",
+          "restaurantId": "r_protein_bowl_lab",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_17",
+      "persona": "riya",
+      "daysAgo": 52,
+      "time": "23:56",
+      "items": [
+        {
+          "itemId": "r_annapurna_i02",
+          "restaurantId": "r_annapurna",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_annapurna_i01",
+          "restaurantId": "r_annapurna",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_riya_18",
+      "persona": "riya",
+      "daysAgo": 56,
+      "time": "13:05",
+      "items": [
+        {
+          "itemId": "r_chai_chapter_i03",
+          "restaurantId": "r_chai_chapter",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_chai_chapter_i06",
+          "restaurantId": "r_chai_chapter",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_01",
+      "persona": "kabir",
+      "daysAgo": 1,
+      "time": "21:17",
+      "items": [
+        {
+          "itemId": "r_protein_bowl_lab_i04",
+          "restaurantId": "r_protein_bowl_lab",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_02",
+      "persona": "kabir",
+      "daysAgo": 6,
+      "time": "22:38",
+      "items": [
+        {
+          "itemId": "r_amritsari_dhaba_i01",
+          "restaurantId": "r_amritsari_dhaba",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_amritsari_dhaba_i02",
+          "restaurantId": "r_amritsari_dhaba",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_03",
+      "persona": "kabir",
+      "daysAgo": 9,
+      "time": "13:14",
+      "items": [
+        {
+          "itemId": "r_udupi_tiffins_i02",
+          "restaurantId": "r_udupi_tiffins",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_04",
+      "persona": "kabir",
+      "daysAgo": 14,
+      "time": "13:11",
+      "items": [
+        {
+          "itemId": "r_momo_mountain_i05",
+          "restaurantId": "r_momo_mountain",
+          "quantity": 1
+        },
+        {
+          "itemId": "r_momo_mountain_i10",
+          "restaurantId": "r_momo_mountain",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_05",
+      "persona": "kabir",
+      "daysAgo": 17,
+      "time": "23:04",
+      "items": [
+        {
+          "itemId": "r_protein_bowl_lab_i06",
+          "restaurantId": "r_protein_bowl_lab",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_06",
+      "persona": "kabir",
+      "daysAgo": 22,
+      "time": "14:32",
+      "items": [
+        {
+          "itemId": "r_amritsari_dhaba_i01",
+          "restaurantId": "r_amritsari_dhaba",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_07",
+      "persona": "kabir",
+      "daysAgo": 27,
+      "time": "14:18",
+      "items": [
+        {
+          "itemId": "r_green_fork_i05",
+          "restaurantId": "r_green_fork",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_08",
+      "persona": "kabir",
+      "daysAgo": 31,
+      "time": "13:04",
+      "items": [
+        {
+          "itemId": "r_chai_chapter_i09",
+          "restaurantId": "r_chai_chapter",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_09",
+      "persona": "kabir",
+      "daysAgo": 36,
+      "time": "22:51",
+      "items": [
+        {
+          "itemId": "r_kathi_junction_i07",
+          "restaurantId": "r_kathi_junction",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_kathi_junction_i11",
+          "restaurantId": "r_kathi_junction",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_10",
+      "persona": "kabir",
+      "daysAgo": 39,
+      "time": "21:36",
+      "items": [
+        {
+          "itemId": "r_annapurna_i09",
+          "restaurantId": "r_annapurna",
+          "quantity": 1
+        },
+        {
+          "itemId": "r_annapurna_i01",
+          "restaurantId": "r_annapurna",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_11",
+      "persona": "kabir",
+      "daysAgo": 42,
+      "time": "22:33",
+      "items": [
+        {
+          "itemId": "r_wok_street_i11",
+          "restaurantId": "r_wok_street",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_12",
+      "persona": "kabir",
+      "daysAgo": 47,
+      "time": "21:04",
+      "items": [
+        {
+          "itemId": "r_udupi_tiffins_i13",
+          "restaurantId": "r_udupi_tiffins",
+          "quantity": 1
+        },
+        {
+          "itemId": "r_udupi_tiffins_i01",
+          "restaurantId": "r_udupi_tiffins",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_13",
+      "persona": "kabir",
+      "daysAgo": 50,
+      "time": "13:50",
+      "items": [
+        {
+          "itemId": "r_momo_mountain_i02",
+          "restaurantId": "r_momo_mountain",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_momo_mountain_i03",
+          "restaurantId": "r_momo_mountain",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_kabir_14",
+      "persona": "kabir",
+      "daysAgo": 56,
+      "time": "21:49",
+      "items": [
+        {
+          "itemId": "r_amritsari_dhaba_i08",
+          "restaurantId": "r_amritsari_dhaba",
+          "quantity": 1
+        },
+        {
+          "itemId": "r_amritsari_dhaba_i09",
+          "restaurantId": "r_amritsari_dhaba",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_meera_01",
+      "persona": "meera",
+      "daysAgo": 1,
+      "time": "14:31",
+      "items": [
+        {
+          "itemId": "r_mahavir_rasoi_i08",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 1
+        },
+        {
+          "itemId": "r_mahavir_rasoi_i01",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_meera_02",
+      "persona": "meera",
+      "daysAgo": 7,
+      "time": "13:16",
+      "items": [
+        {
+          "itemId": "r_udupi_tiffins_i05",
+          "restaurantId": "r_udupi_tiffins",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "hist_meera_03",
+      "persona": "meera",
+      "daysAgo": 13,
+      "time": "20:52",
+      "items": [
+        {
+          "itemId": "r_mahavir_rasoi_i01",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_mahavir_rasoi_i09",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_meera_04",
+      "persona": "meera",
+      "daysAgo": 17,
+      "time": "22:18",
+      "items": [
+        {
+          "itemId": "r_udupi_tiffins_i02",
+          "restaurantId": "r_udupi_tiffins",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_udupi_tiffins_i08",
+          "restaurantId": "r_udupi_tiffins",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_meera_05",
+      "persona": "meera",
+      "daysAgo": 20,
+      "time": "13:31",
+      "items": [
+        {
+          "itemId": "r_mahavir_rasoi_i06",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "hist_meera_06",
+      "persona": "meera",
+      "daysAgo": 25,
+      "time": "13:34",
+      "items": [
+        {
+          "itemId": "r_protein_bowl_lab_i10",
+          "restaurantId": "r_protein_bowl_lab",
+          "quantity": 1
+        },
+        {
+          "itemId": "r_protein_bowl_lab_i09",
+          "restaurantId": "r_protein_bowl_lab",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_meera_07",
+      "persona": "meera",
+      "daysAgo": 30,
+      "time": "21:43",
+      "items": [
+        {
+          "itemId": "r_mahavir_rasoi_i02",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 1
+        },
+        {
+          "itemId": "r_mahavir_rasoi_i07",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_meera_08",
+      "persona": "meera",
+      "daysAgo": 37,
+      "time": "22:39",
+      "items": [
+        {
+          "itemId": "r_mahavir_rasoi_i12",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_meera_09",
+      "persona": "meera",
+      "daysAgo": 41,
+      "time": "23:15",
+      "items": [
+        {
+          "itemId": "r_mahavir_rasoi_i01",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_meera_10",
+      "persona": "meera",
+      "daysAgo": 46,
+      "time": "21:03",
+      "items": [
+        {
+          "itemId": "r_mahavir_rasoi_i08",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_meera_11",
+      "persona": "meera",
+      "daysAgo": 51,
+      "time": "13:55",
+      "items": [
+        {
+          "itemId": "r_mahavir_rasoi_i07",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_mahavir_rasoi_i02",
+          "restaurantId": "r_mahavir_rasoi",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": "hist_meera_12",
+      "persona": "meera",
+      "daysAgo": 55,
+      "time": "13:11",
+      "items": [
+        {
+          "itemId": "r_protein_bowl_lab_i09",
+          "restaurantId": "r_protein_bowl_lab",
+          "quantity": 2
+        },
+        {
+          "itemId": "r_protein_bowl_lab_i10",
+          "restaurantId": "r_protein_bowl_lab",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

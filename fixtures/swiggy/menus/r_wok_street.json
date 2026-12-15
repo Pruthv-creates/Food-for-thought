@@ -1,0 +1,235 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_wok_street",
+  "categories": [
+    {
+      "name": "Noodles",
+      "items": [
+        {
+          "id": "r_wok_street_i01",
+          "restaurantId": "r_wok_street",
+          "name": "Veg Hakka Noodles",
+          "description": null,
+          "category": "Noodles",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_wok_street_i02",
+          "restaurantId": "r_wok_street",
+          "name": "Chicken Hakka Noodles",
+          "description": null,
+          "category": "Noodles",
+          "pricePaise": 17900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 10
+        }
+      ]
+    },
+    {
+      "name": "Rice",
+      "items": [
+        {
+          "id": "r_wok_street_i03",
+          "restaurantId": "r_wok_street",
+          "name": "Veg Schezwan Fried Rice",
+          "description": null,
+          "category": "Rice",
+          "pricePaise": 15900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_wok_street_i04",
+          "restaurantId": "r_wok_street",
+          "name": "Egg Fried Rice",
+          "description": null,
+          "category": "Rice",
+          "pricePaise": 15900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_wok_street_i05",
+          "restaurantId": "r_wok_street",
+          "name": "Chicken Fried Rice",
+          "description": null,
+          "category": "Rice",
+          "pricePaise": 17900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_wok_street_i06",
+          "restaurantId": "r_wok_street",
+          "name": "Triple Schezwan Rice (Veg)",
+          "description": null,
+          "category": "Rice",
+          "pricePaise": 21900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 12
+        }
+      ]
+    },
+    {
+      "name": "Mains",
+      "items": [
+        {
+          "id": "r_wok_street_i07",
+          "restaurantId": "r_wok_street",
+          "name": "Veg Manchurian Gravy",
+          "description": null,
+          "category": "Mains",
+          "pricePaise": 16900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 12
+        }
+      ]
+    },
+    {
+      "name": "Starters",
+      "items": [
+        {
+          "id": "r_wok_street_i08",
+          "restaurantId": "r_wok_street",
+          "name": "Chilli Paneer Dry",
+          "description": null,
+          "category": "Starters",
+          "pricePaise": 19900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_wok_street_i09",
+          "restaurantId": "r_wok_street",
+          "name": "Chilli Chicken Dry",
+          "description": null,
+          "category": "Starters",
+          "pricePaise": 21900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_wok_street_i10",
+          "restaurantId": "r_wok_street",
+          "name": "Honey Chilli Potato",
+          "description": null,
+          "category": "Starters",
+          "pricePaise": 15900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 10
+        }
+      ]
+    },
+    {
+      "name": "Soups",
+      "items": [
+        {
+          "id": "r_wok_street_i11",
+          "restaurantId": "r_wok_street",
+          "name": "Veg Manchow Soup",
+          "description": null,
+          "category": "Soups",
+          "pricePaise": 10900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 3.9,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_wok_street_i12",
+          "restaurantId": "r_wok_street",
+          "name": "Chicken Manchow Soup",
+          "description": null,
+          "category": "Soups",
+          "pricePaise": 12900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 8
+        }
+      ]
+    }
+  ]
+}
