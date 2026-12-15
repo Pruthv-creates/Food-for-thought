@@ -1,0 +1,101 @@
+{
+  "_note": "Recorded extractions for the concierge parser. `extraction` is what the AI should report (omitted fields are null/empty); `expect` is checked against the final card.",
+  "cases": [
+    {
+      "id": "jain-not-veg",
+      "message": "pure Jain thali for 2, 400 rupees",
+      "extraction": {
+        "people": 2,
+        "budgetRupees": 400,
+        "diet": [
+          "jain"
+        ],
+        "cuisines": [
+          "thali"
+        ]
+      },
+      "expect": {
+        "diet": [
+          "jain"
+        ],
+        "cuisineHints": [
+          "thali"
+        ]
+      }
+    },
+    {
+      "id": "mixed-group",
+      "message": "3 of us, one Jain, two eat chicken, 700 total",
+      "extraction": {
+        "people": 3,
+        "budgetRupees": 700,
+        "diet": [
+          "jain",
+          "nonveg"
+        ]
+      },
+      "expect": {
+        "people": 3,
+        "diet": [
+          "jain",
+          "nonveg"
+        ]
+      }
+    },
+    {
+      "id": "peanut-allergy",
+      "message": "veg food for 2 under 350, my friend is allergic to peanuts",
+      "extraction": {
+        "people": 2,
+        "budgetRupees": 350,
+        "diet": [
+          "veg"
+        ],
+        "avoid": [
+          "peanut"
+        ]
+      },
+      "expect": {
+        "diet": [
+          "veg"
+        ],
+        "allergies": [
+          "peanut"
+        ]
+      }
+    },
+    {
+      "id": "no-onion-garlic",
+      "message": "no onion no garlic khana for 2, 300 rupees",
+      "extraction": {
+        "people": 2,
+        "budgetRupees": 300,
+        "avoid": [
+          "onion",
+          "garlic"
+        ]
+      },
+      "expect": {
+        "diet": [],
+        "allergies": [
+          "onion",
+          "garlic"
+        ]
+      }
+    },
+    {
+      "id": "gym",
+      "message": "gym ke baad high protein chahiye, 250, akela hoon",
+      "extraction": {
+        "people": 1,
+        "budgetRupees": 250,
+        "highProtein": true
+      },
+      "expect": {
+        "people": 1,
+        "proteinPreference": "high",
+        "deliverBy": null
+      }
+    }
+  ]
+}

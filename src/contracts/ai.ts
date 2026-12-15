@@ -14,22 +14,26 @@ export const ClarifyingQuestion = z.object({
 export const ConstraintCard = z.object({
   people: z.number().int().min(1).max(40).nullable(),
   budgetTotalPaise: Paise.nullable(),
+  /** Set when the student gave a per-head budget ("₹150 each"). The total is then this × people (D-016). */
+  budgetPerPersonPaise: Paise.nullable().default(null),
   /** Always true: budgets include delivery, platform fee and taxes. */
   budgetIncludesFees: z.literal(true),
   diet: z.array(Diet),
   proteinPreference: z.enum(["high", "normal"]),
+  /** Allergies and ingredients to avoid ("no onion"). */
   allergies: z.array(z.string()),
-  deliverBy: z.string().nullable(), // "20:00" local time, or null
+  deliverBy: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).nullable(), // "20:00" IST, or null
   deliverTo: z.enum(["hostel_gate", "drop_point", "college_gate", "other"]),
   cuisineHints: z.array(z.string()),
+  /** Names of the fields above that the student did not give. */
   missing: z.array(z.string()),
   clarifyingQuestion: ClarifyingQuestion.optional(),
 });
 export type ConstraintCard = z.infer<typeof ConstraintCard>;
 
 export const ConciergeParseRequest = z.object({
-  message: z.string().min(1).max(500),
-  history: z.array(z.object({ role: z.enum(["user", "assistant"]), text: z.string() })).max(20).default([]),
+  message: z.string().trim().min(1).max(500),
+  history: z.array(z.object({ role: z.enum(["user", "assistant"]), text: z.string().max(500) })).max(20).default([]),
 });
 
 export const PersonShare = z.object({

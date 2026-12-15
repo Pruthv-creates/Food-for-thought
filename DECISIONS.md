@@ -160,3 +160,25 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: Every PRD 8.1 route needs a validated query or body. The Instamart recipe cart had no response shape. The checkout UI needs to remove a coupon.
 - Affects: src/contracts/swiggy.ts, src/lib/swiggy/**, src/app/api/swiggy/**, fixtures/swiggy/**. Shreyas (checkout: use `Cart`, `Order`, `OrderTrack` from the gateway), Aayush (home, swipe), Arpita (dish ranking, Wrapped history).
 - Approved by: Pruthvi
+
+### D-016 · AI provider, parser split and concierge contract additions
+- Date: 2026-12-15
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: Follows D-002: Gemini by default, Claude by env, model id only from `AI_MODEL`. Adds the official SDKs `@google/genai` (needs Node 22+) and `@anthropic-ai/sdk`. Adds `AI_PROVIDER=stub`, which replays recorded answers without a key. The LLM only extracts what was said; code does the budget maths, clock times, `missing` and the clarifying question. `ConstraintCard` gains `budgetPerPersonPaise` (nullable, default null). `deliverBy` stays "HH:MM" IST as the contract already had it, not a full ISO time as in the P3.3 prompt. History texts are capped at 500 characters. `temperature` is sent to Gemini only, because current Claude models reject it.
+- Alternatives considered: Letting the LLM fill the whole card (its arithmetic and "8 baje" handling would vary between runs and models); calling the provider HTTP APIs without SDKs.
+- Why: The same sentence gives the same card on either provider. A per-head budget must survive until the number of people is known.
+- Affects: src/lib/ai/**, src/contracts/ai.ts, package.json, .env.example. Everyone runs `npm install` after pulling.
+- Approved by: Pruthvi
+
+### D-017 · Groq as the backup AI
+- Date: 2026-12-15
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: With `GROQ_API_KEY` and `GROQ_MODEL` set, a Gemini call that is rate limited, unavailable or slower than 8 s is answered by Groq instead. `AI_PROVIDER=groq` uses Groq only. Adds the official SDK `groq-sdk`. Text goes to `GROQ_MODEL` (`openai/gpt-oss-120b`), images to `GROQ_VISION_MODEL` (`qwen/qwen3.8-27b`, a Groq preview model, so check it before the demo). Our Groq account allows 100 requests a day and 8,000 tokens a minute per model, so it is a backup, not the main AI.
+- Alternatives considered: `qwen/qwen3.8-27b` for text too (it misread budgets and often broke the schema); a second Gemini model (most of them were overloaded at the same time); longer retries (the student waits over a minute).
+- Why: On 15 Dec Gemini returned 503 for many requests across several models.
+- Affects: src/lib/ai/**, package.json, .env.example. When the backup answers, the student's sentence goes to Groq.
+- Approved by: Pruthvi
