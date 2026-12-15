@@ -182,3 +182,14 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: On 15 Dec Gemini returned 503 for many requests across several models.
 - Affects: src/lib/ai/**, package.json, .env.example. When the backup answers, the student's sentence goes to Groq.
 - Approved by: Pruthvi
+
+### D-018 · Concierge planning: contract additions and rules that differ from the P3.4 prompt
+- Date: 2026-12-15
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: `ConciergeProposal` gains `dishes`, `restaurants`, `notes` and `earliestBy`; `ConciergePlanRequest` gains an optional `swap` (additive, with defaults). Rules: (1) the model only returns dish ids and quantities; the explanation is written by code from the cart, because a sentence from the model could name a dish or price that does not exist. (2) If five swaps are not enough, the cheapest possible cart is tried before saying `over_budget`. (3) If the AI is unavailable, code picks from the same filtered dishes. (4) `confirmToken` is the gateway cart's own token (15 minutes, not 10), so there is one token for every checkout. (5) One full meal per person, no sides or drinks. (6) No diet given means veg, and the student is told. (7) Planning replaces the persona's current cart. (8) Onion, garlic and potato are avoided by choosing Jain dishes, because menus rarely list them. (9) Mock orders now arrive at the restaurant's listed ETA.
+- Alternatives considered: A separate concierge token; letting the model write the explanation; a deterministic-only planner.
+- Why: PRD tests T9 to T12 must hold whatever the model answers.
+- Affects: src/contracts/ai.ts, src/lib/ai/**, src/app/api/ai/concierge/**, src/components/ai/**, MockGateway tracking times. Shreyas: `/ask` shows its own order status until `/orders/[id]` exists.
+- Approved by: pending (Pruthvi)

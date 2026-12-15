@@ -52,6 +52,9 @@ export async function parseConstraints(
 
 const words = (xs: string[]) => [...new Set(xs.map((x) => x.trim().toLowerCase().slice(0, 40)).filter(Boolean))].slice(0, 10);
 
+/** Words models report as a cuisine although they name a meal, a diet or nothing at all. */
+const NOT_A_CUISINE = /^(breakfast|lunch|dinner|snacks?|meals?|food|khana|nashta|veg|vegetarian|non.?veg|jain|vegan|(high.?)?protein|healthy|cheap)( (food|meals?|khana|dinner|lunch))?$/;
+
 export function toCard(x: Extraction, now: number): ConstraintCard {
   const people = x.people !== null && x.people >= 1 && x.people <= MAX_PEOPLE ? x.people : null;
   const paise = x.budgetRupees !== null && x.budgetRupees > 0 && x.budgetRupees <= 100_000 ? Math.round(x.budgetRupees * 100) : null;
@@ -66,7 +69,7 @@ export function toCard(x: Extraction, now: number): ConstraintCard {
     allergies: words(x.avoid),
     deliverBy: clockTime(x, now),
     deliverTo: x.deliverTo ?? "other",
-    cuisineHints: words(x.cuisines),
+    cuisineHints: words(x.cuisines).filter((c) => !NOT_A_CUISINE.test(c)),
     missing: x.deliverTo === null ? ["deliverTo"] : [],
   });
 }

@@ -2,11 +2,14 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUp } from "lucide-react";
-import { z } from "zod";
-import { ConstraintCard as CardSchema, type ConstraintCard as Card } from "@/contracts/ai";
-import { apiResponse } from "@/contracts/common";
-import { describeCard } from "@/lib/ai/concierge/card";
+import { ConciergeProposal, ConstraintCard as CardSchema, type ConstraintCard as Card } from "@/contracts/ai";
+import type { Order } from "@/contracts/swiggy";
+import { describeCard, editCard } from "@/lib/ai/concierge/card";
+import { formatINR } from "@/lib/client/format";
+import { callApi, messageOf } from "./api";
+import { ConfirmSheet } from "./ConfirmSheet";
 import { ConstraintCard } from "./ConstraintCard";
+import { ProposalCard } from "./ProposalCard";
 
 const EXAMPLES = [
   "₹500 mein 4 logon ke liye high-protein Jain dinner, 8 PM tak hostel gate pe",
@@ -16,56 +19,99 @@ const EXAMPLES = [
 const MAX = 500;
 type History = { role: "user" | "assistant"; text: string }[];
 
-async function parseMessage(message: string, history: History): Promise<Card> {
-  const res = await fetch("/api/ai/concierge/parse", {
-    method: "POST",
-    headers: { "content-type": "application/json", "x-persona": localStorage.getItem("persona") ?? "riya" },
-    body: JSON.stringify({ message, history }),
-  });
-  const body = apiResponse(CardSchema).parse(await res.json());
-  if (!body.ok) throw new Error(body.error.message);
-  return body.data;
-}
-
-/** Campus Concierge, step 1: type a sentence, get an editable constraint card. */
+/** Campus Concierge: a sentence → editable constraints → a real cart → an explicit "Place order". */
 export function AskScreen() {
   const [messages, setMessages] = useState<string[]>([]);
   const [card, setCard] = useState<Card | null>(null);
   const [draft, setDraft] = useState("");
-  const [state, setState] = useState<"idle" | "loading" | "confirmed">("idle");
-  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState<"reading" | "planning" | null>(null);
+  const [error, setError] = useState<{ message: string; retry: () => void } | null>(null);
+  const [proposal, setProposal] = useState<ConciergeProposal | null>(null);
+  const [swapping, setSwapping] = useState<string | null>(null);
+  const [seen, setSeen] = useState<string[]>([]);
+  const [stuck, setStuck] = useState<string[]>([]);
+  const [reviewing, setReviewing] = useState(false);
+  const [order, setOrder] = useState<Order | null>(null);
   const end = useRef<HTMLDivElement>(null);
+  const result = useRef<HTMLDivElement>(null);
 
+  // A finished plan or order is shown from its top; everything else scrolls to the newest message.
+  const finished = proposal?.confirmToken ?? proposal?.explanation ?? null;
   useEffect(() => {
     if (!messages.length) return;
     const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    end.current?.scrollIntoView?.({ block: "end", behavior: calm ? "auto" : "smooth" });
-  }, [messages, state, error]);
+    const target = finished || order ? result : end;
+    target.current?.scrollIntoView?.({ block: target === result ? "start" : "end", behavior: calm ? "auto" : "smooth" });
+    // A swap changes the token but should not move the page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [messages, busy, error, order]);
+
+  function clearPlan() {
+    setProposal(null);
+    setSeen([]);
+    setStuck([]);
+    setReviewing(false);
+    setError(null);
+  }
 
   async function ask(text: string, shown: string[]) {
-    setState("loading");
-    setError(null);
+    clearPlan();
+    setOrder(null);
+    setBusy("reading");
     const history: History = card
       ? [...shown.slice(0, -1).slice(-3).map((t) => ({ role: "user" as const, text: t })), { role: "assistant", text: describeCard(card) }]
       : [];
     try {
-      setCard(await parseMessage(text, history));
+      setCard(await callApi("/api/ai/concierge/parse", CardSchema, { message: text, history }));
     } catch (e) {
-      // Network and malformed-response errors have no message worth showing.
-      const readable = e instanceof Error && !(e instanceof TypeError) && !(e instanceof SyntaxError) && !(e instanceof z.ZodError);
-      setError(readable ? e.message : "We couldn't reach the concierge. Check your connection and try again.");
+      setError({ message: messageOf(e), retry: () => void ask(text, shown) });
     } finally {
-      setState("idle");
+      setBusy(null);
+    }
+  }
+
+  async function plan(constraints: Card) {
+    clearPlan();
+    setCard(constraints);
+    setBusy("planning");
+    try {
+      setProposal(await callApi("/api/ai/concierge/plan", ConciergeProposal, { constraints }));
+    } catch (e) {
+      setError({ message: messageOf(e), retry: () => void plan(constraints) });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function swap(constraints: Card, itemId: string) {
+    setSwapping(itemId);
+    try {
+      const next = await callApi("/api/ai/concierge/plan", ConciergeProposal, { constraints, swap: { itemId, seen: seen.slice(-50) } });
+      setProposal(next);
+      if (next.cart?.items.some((i) => i.itemId === itemId)) setStuck([...stuck, itemId]);
+      else setSeen([...seen, itemId]);
+    } catch (e) {
+      setProposal(null);
+      setError({ message: messageOf(e), retry: () => void plan(constraints) });
+    } finally {
+      setSwapping(null);
     }
   }
 
   function send(text: string) {
     const message = text.trim();
-    if (!message || state === "loading") return;
+    if (!message || busy || swapping) return;
     const shown = [...messages, message];
     setMessages(shown);
     setDraft("");
     void ask(message, shown);
+  }
+
+  function startOver() {
+    clearPlan();
+    setOrder(null);
+    setCard(null);
+    setMessages([]);
   }
 
   const submit = (e: FormEvent) => {
@@ -80,7 +126,7 @@ export function AskScreen() {
           <h1 className="text-[28px] font-extrabold leading-tight">What are we eating?</h1>
         </header>
 
-        <div className="flex-1 space-y-4 px-5 py-4" aria-live="polite" aria-busy={state === "loading"}>
+        <div className="flex-1 space-y-4 px-5 py-4" aria-live="polite" aria-busy={busy !== null}>
           {!messages.length && (
             <>
               <p className="text-base leading-relaxed">
@@ -104,35 +150,37 @@ export function AskScreen() {
             </p>
           ))}
 
-          {state === "loading" ? (
-            <CardSkeleton />
-          ) : error ? (
-            <div role="alert" className="rounded-3xl bg-white p-5 dark:bg-[#1E1E1E]">
-              <p className="text-[15px] leading-relaxed">{error}</p>
-              <button type="button" onClick={() => void ask(messages.at(-1)!, messages)} className="mt-3 min-h-11 rounded-2xl border border-black/15 px-5 font-semibold dark:border-white/20">
-                Try again
-              </button>
+          {card && busy !== "reading" && !order && (
+            <div inert={busy !== null || swapping !== null}>
+              <ConstraintCard
+                card={card}
+                onChange={(c) => {
+                  clearPlan();
+                  setCard(c);
+                }}
+                onConfirm={() => void plan(card)}
+              />
             </div>
-          ) : (
-            card && (
-              <>
-                <ConstraintCard
-                  card={card}
-                  onChange={(c) => {
-                    setCard(c);
-                    setState("idle");
-                  }}
-                  onConfirm={() => setState("confirmed")}
-                />
-                {/* P3.4 replaces this with the grounded cart from /api/ai/concierge/plan. */}
-                {state === "confirmed" && (
-                  <p role="status" className="rounded-3xl bg-white p-5 text-[15px] leading-relaxed dark:bg-[#1E1E1E]">
-                    Your details are set. Picking dishes is coming in the next update.
-                  </p>
-                )}
-              </>
-            )
           )}
+
+          <div ref={result} className="scroll-mt-4">
+            {busy ? (
+              <CardSkeleton label={busy === "reading" ? "Reading your request" : "Checking menus, prices and delivery times"} />
+            ) : error ? (
+              <div role="alert" className="rounded-3xl bg-white p-5 dark:bg-[#1E1E1E]">
+                <p className="text-[15px] leading-relaxed">{error.message}</p>
+                <button type="button" onClick={error.retry} className="mt-3 min-h-11 rounded-2xl border border-black/15 px-5 font-semibold dark:border-white/20">
+                  Try again
+                </button>
+              </div>
+            ) : order ? (
+              <OrderCard order={order} onAgain={startOver} />
+            ) : (
+              card && proposal && (
+                <ProposalCard card={card} proposal={proposal} swapping={swapping} stuck={stuck} onSwap={(id) => void swap(card, id)} onReview={() => setReviewing(true)} onReplan={(c) => void plan(c)} />
+              )
+            )}
+          </div>
           <div ref={end} className="scroll-mb-28" />
         </div>
 
@@ -149,19 +197,57 @@ export function AskScreen() {
             }}
             className="field-sizing-content max-h-32 min-h-12 flex-1 resize-none rounded-2xl border border-black/15 bg-white px-4 py-3 text-base placeholder:text-[#686B78] dark:border-white/20 dark:bg-[#1E1E1E] dark:placeholder:text-[#A9ABB5]"
           />
-          <button type="submit" aria-label="Send" disabled={!draft.trim() || state === "loading"} className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#FC8019] text-[#1C1C1C] disabled:opacity-45">
+          <button type="submit" aria-label="Send" disabled={!draft.trim() || busy !== null || swapping !== null} className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#FC8019] text-[#1C1C1C] disabled:opacity-45">
             <ArrowUp size={22} />
           </button>
         </form>
       </main>
+      {reviewing && card && proposal?.cart && proposal.confirmToken && (
+        <ConfirmSheet
+          card={card}
+          cart={proposal.cart}
+          confirmToken={proposal.confirmToken}
+          onPlace={(deliverTo) => setCard(editCard(card, { deliverTo }))}
+          onClose={() => setReviewing(false)}
+          onPlaced={(o) => {
+            clearPlan();
+            setOrder(o);
+          }}
+        />
+      )}
     </div>
   );
 }
 
-function CardSkeleton() {
+/** Until Shreyas's /orders/[id] page exists (PRD 5.5), the order is confirmed here. */
+function OrderCard({ order, onAgain }: { order: Order; onAgain: () => void }) {
+  return (
+    <section aria-label="Order placed" role="status" className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#1E1E1E]">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-[20px] font-extrabold">Order placed</h2>
+        {order.isDemo && <span className="rounded-full bg-[#FFC043]/30 px-3 py-1 text-[14px] font-semibold text-[#6B4A00] dark:text-[#FFD98A]">Demo order</span>}
+      </div>
+      <p className="mt-2 text-[15px] leading-relaxed">
+        {order.etaMinutes !== null && `Arriving in about ${order.etaMinutes} min. `}
+        {order.isDemo && "No real order was sent to Swiggy and nothing was charged."}
+      </p>
+      <ul className="mt-3 text-[15px]">
+        {order.items.map((i) => (
+          <li key={i.itemId}>{i.quantity} × {i.name}</li>
+        ))}
+      </ul>
+      <p className="mt-2 font-semibold">Total {formatINR(order.totalPaise)}</p>
+      <button type="button" onClick={onAgain} className="mt-4 min-h-11 rounded-2xl border border-black/15 px-5 font-semibold dark:border-white/20">
+        Start a new order
+      </button>
+    </section>
+  );
+}
+
+function CardSkeleton({ label }: { label: string }) {
   return (
     <div role="status" className="rounded-3xl bg-white p-5 dark:bg-[#1E1E1E]">
-      <span className="sr-only">Reading your request</span>
+      <p className="mb-4 text-[15px]">{label}</p>
       <div aria-hidden className="space-y-4 motion-safe:animate-pulse">
         {["w-2/3", "w-full", "w-5/6", "w-1/2", "w-full"].map((w, i) => (
           <div key={i} className={`h-6 rounded-full bg-black/10 dark:bg-white/10 ${w}`} />

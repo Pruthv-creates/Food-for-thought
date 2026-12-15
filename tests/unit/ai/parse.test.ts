@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { ConstraintCard } from "@/contracts/ai";
-import { parseConstraints } from "@/lib/ai/concierge/parse";
+import { Extraction, parseConstraints, toCard } from "@/lib/ai/concierge/parse";
 import { parseCases, stubClient } from "@/lib/ai/providers/stub";
 
 const at = (now: string) => Date.parse(now);
@@ -33,4 +33,9 @@ describe.skipIf(!process.env.RUN_LIVE_AI)("concierge parse (live model)", () => 
     const card = await parseConstraints({ message: c.message, history: [] }, { now: at(c.now) });
     expect(card).toMatchObject(c.expect);
   });
+});
+
+it("does not treat meal words as a craving", async () => {
+  const extraction = { ...parseCases[0].extraction, people: 2, budgetRupees: 300, budgetBasis: "total", diet: [], highProtein: false, avoid: [], deliverHour: null, deliverMinute: null, meridiem: "unspecified", deliverInMinutes: null, deliverTo: null, cuisines: ["dinner", "jain food", "Biryani", "high protein"] };
+  expect(toCard(Extraction.parse(extraction), 0).cuisineHints).toEqual(["biryani"]);
 });

@@ -460,8 +460,9 @@ export class MockGateway implements SwiggyGateway {
   private timeline(items: CartItem[], restaurantIds: string[]): Step[] {
     const fx = fixtures();
     const prep = Math.max(...items.map((i) => fx.items.get(i.itemId)?.prepMinutes ?? 10));
-    const km = Math.max(...restaurantIds.map((id) => distanceKm(fx.restaurants.find((r) => r.id === id)!, campus())));
-    const travel = Math.max(6, Math.round(km * 5));
+    // Delivered when the restaurant's listed ETA says, so tracking agrees with what the student was told.
+    const eta = Math.max(...restaurantIds.map((id) => fx.restaurants.find((r) => r.id === id)!.etaMinutes ?? 30));
+    const travel = Math.max(6, eta - 1 - prep);
     return [
       { status: "PLACED", offsetMin: 0 },
       { status: "PREPARING", offsetMin: 1 },

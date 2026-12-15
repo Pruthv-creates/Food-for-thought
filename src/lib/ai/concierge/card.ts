@@ -68,6 +68,12 @@ export const PLACE_LABELS: Record<ConstraintCard["deliverTo"], string> = {
   other: "Somewhere else",
 };
 
+/** "20:15" → "8:15 PM" */
+export function time12(hhmm: string) {
+  const [h, m] = hhmm.split(":").map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+}
+
 /** One line that carries the card, including edits, into the next message's history. */
 export function describeCard(c: ConstraintCard): string {
   const budget =

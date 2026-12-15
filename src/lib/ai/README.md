@@ -9,6 +9,11 @@ Everything that talks to an LLM. Server-only, except `concierge/card.ts`.
 | `provider.ts` | `generateJSON()` and `generateWithImage()`: ask, validate with zod, retry once with the validation error, then throw `AIParseError` |
 | `providers/` | One small adapter each for Gemini, Claude, Groq and the stub |
 | `concierge/parse.ts` | One sentence → `ConstraintCard` |
+| `concierge/plan.ts` | Card → a priced cart within budget, or an honest reason why not. Also swaps one dish |
+| `concierge/candidates.ts` | Finds dishes through the gateway and filters them by diet, allergies and meal size |
+| `concierge/pick.ts` | The model chooses among filtered dishes by id; code checks every pick |
+| `concierge/shares.ts` | Who pays what, shared with the `/ask` screen |
+| `guardrails/` | Pure checks: grounding, diet, budget, ETA, menu-text cleaning, medical questions |
 | `concierge/card.ts` | Pure rules for editing a card, shared with the `/ask` screen |
 | `rateLimit.ts` | In-memory limiter (10 requests a minute per persona) |
 
@@ -30,6 +35,16 @@ If `/ask` still says the AI is not responding, the model is probably overloaded 
 The model only reports what the student said: "150, per person, 6 people, 8 o'clock". Code does the rest: multiplying the budget, turning "8 baje" into 20:00, listing what is missing and choosing the question to ask. Edits and tapped answers on the card don't call the AI.
 
 Logs contain the provider, time and token counts, never what the student typed.
+
+## How planning works
+
+1. Search open restaurants near campus and read their menus through `getGateway()`.
+2. Filter in code: diet tags (and names that contradict them), things to avoid, full meals only, arrives in time.
+3. The model picks ids from that list. Invented ids are dropped, logged as `grounding_drop`, and it is asked once more. If the AI is down, code picks instead.
+4. The gateway prices the cart with the best coupon. Over budget, the dearest dish is swapped for the cheapest, up to five times; then the cheapest possible cart is tried.
+5. Every guardrail runs again on the final cart. Only then is there a `confirmToken`.
+
+The API never places an order. `ConfirmSheet.tsx` does, when the student taps "Place order". Planning replaces whatever was in that persona's cart.
 
 ## Tests
 
