@@ -1,0 +1,233 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_kathi_junction",
+  "categories": [
+    {
+      "name": "Rolls",
+      "items": [
+        {
+          "id": "r_kathi_junction_i01",
+          "restaurantId": "r_kathi_junction",
+          "name": "Paneer Tikka Roll",
+          "description": null,
+          "category": "Rolls",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_kathi_junction_i02",
+          "restaurantId": "r_kathi_junction",
+          "name": "Aloo Masala Roll",
+          "description": null,
+          "category": "Rolls",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_kathi_junction_i03",
+          "restaurantId": "r_kathi_junction",
+          "name": "Veg Seekh Roll",
+          "description": null,
+          "category": "Rolls",
+          "pricePaise": 12900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_kathi_junction_i04",
+          "restaurantId": "r_kathi_junction",
+          "name": "Mushroom Cheese Roll",
+          "description": null,
+          "category": "Rolls",
+          "pricePaise": 13900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_kathi_junction_i05",
+          "restaurantId": "r_kathi_junction",
+          "name": "Jain Paneer Roll",
+          "description": null,
+          "category": "Rolls",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_kathi_junction_i06",
+          "restaurantId": "r_kathi_junction",
+          "name": "Egg Roll",
+          "description": null,
+          "category": "Rolls",
+          "pricePaise": 9900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 7
+        },
+        {
+          "id": "r_kathi_junction_i07",
+          "restaurantId": "r_kathi_junction",
+          "name": "Double Egg Chicken Roll",
+          "description": null,
+          "category": "Rolls",
+          "pricePaise": 16900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 9
+        },
+        {
+          "id": "r_kathi_junction_i08",
+          "restaurantId": "r_kathi_junction",
+          "name": "Chicken Tikka Roll",
+          "description": null,
+          "category": "Rolls",
+          "pricePaise": 15900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 9
+        },
+        {
+          "id": "r_kathi_junction_i09",
+          "restaurantId": "r_kathi_junction",
+          "name": "Mutton Seekh Roll",
+          "description": null,
+          "category": "Rolls",
+          "pricePaise": 19900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 10
+        }
+      ]
+    },
+    {
+      "name": "Bowls",
+      "items": [
+        {
+          "id": "r_kathi_junction_i10",
+          "restaurantId": "r_kathi_junction",
+          "name": "Chicken Tikka Rice Bowl",
+          "description": null,
+          "category": "Bowls",
+          "pricePaise": 18900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 10
+        }
+      ]
+    },
+    {
+      "name": "Sides",
+      "items": [
+        {
+          "id": "r_kathi_junction_i11",
+          "restaurantId": "r_kathi_junction",
+          "name": "Masala Fries",
+          "description": null,
+          "category": "Sides",
+          "pricePaise": 8900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "vegan"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 6
+        }
+      ]
+    },
+    {
+      "name": "Drinks",
+      "items": [
+        {
+          "id": "r_kathi_junction_i12",
+          "restaurantId": "r_kathi_junction",
+          "name": "Mint Lime Soda",
+          "description": null,
+          "category": "Drinks",
+          "pricePaise": 5900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "vegan"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 3
+        }
+      ]
+    }
+  ]
+}

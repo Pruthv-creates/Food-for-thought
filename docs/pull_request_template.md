@@ -15,3 +15,4 @@
 - [ ] Contracts, globals.css or migrations changed → `DECISIONS.md` entry added
 - [ ] Commits are authored by a team member only; no AI author or `Co-Authored-By` trailer
 - [ ] Screenshots attached for UI changes
+- [ ] I did NOT merge this PR myself (only Pruthvi merges)

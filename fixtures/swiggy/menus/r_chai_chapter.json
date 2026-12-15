@@ -1,0 +1,235 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_chai_chapter",
+  "categories": [
+    {
+      "name": "Chai",
+      "items": [
+        {
+          "id": "r_chai_chapter_i01",
+          "restaurantId": "r_chai_chapter",
+          "name": "Cutting Chai",
+          "description": null,
+          "category": "Chai",
+          "pricePaise": 2500,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 3
+        },
+        {
+          "id": "r_chai_chapter_i02",
+          "restaurantId": "r_chai_chapter",
+          "name": "Masala Chai Kettle (4 cups)",
+          "description": null,
+          "category": "Chai",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 5
+        }
+      ]
+    },
+    {
+      "name": "Coffee",
+      "items": [
+        {
+          "id": "r_chai_chapter_i03",
+          "restaurantId": "r_chai_chapter",
+          "name": "Cold Coffee",
+          "description": null,
+          "category": "Coffee",
+          "pricePaise": 11900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 5
+        },
+        {
+          "id": "r_chai_chapter_i04",
+          "restaurantId": "r_chai_chapter",
+          "name": "Hazelnut Latte",
+          "description": null,
+          "category": "Coffee",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 5
+        }
+      ]
+    },
+    {
+      "name": "Snacks",
+      "items": [
+        {
+          "id": "r_chai_chapter_i05",
+          "restaurantId": "r_chai_chapter",
+          "name": "Bun Maska",
+          "description": null,
+          "category": "Snacks",
+          "pricePaise": 4900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 4
+        },
+        {
+          "id": "r_chai_chapter_i06",
+          "restaurantId": "r_chai_chapter",
+          "name": "Vada Pav (2 pcs)",
+          "description": null,
+          "category": "Snacks",
+          "pricePaise": 5900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 6
+        },
+        {
+          "id": "r_chai_chapter_i07",
+          "restaurantId": "r_chai_chapter",
+          "name": "Cheese Chilli Toast",
+          "description": null,
+          "category": "Snacks",
+          "pricePaise": 10900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_chai_chapter_i11",
+          "restaurantId": "r_chai_chapter",
+          "name": "Masala Maggi",
+          "description": null,
+          "category": "Snacks",
+          "pricePaise": 7900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 7
+        }
+      ]
+    },
+    {
+      "name": "Sandwiches",
+      "items": [
+        {
+          "id": "r_chai_chapter_i08",
+          "restaurantId": "r_chai_chapter",
+          "name": "Bombay Masala Sandwich",
+          "description": null,
+          "category": "Sandwiches",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_chai_chapter_i09",
+          "restaurantId": "r_chai_chapter",
+          "name": "Egg Mayo Sandwich",
+          "description": null,
+          "category": "Sandwiches",
+          "pricePaise": 11900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_chai_chapter_i10",
+          "restaurantId": "r_chai_chapter",
+          "name": "Chicken Club Sandwich",
+          "description": null,
+          "category": "Sandwiches",
+          "pricePaise": 16900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 10
+        }
+      ]
+    },
+    {
+      "name": "Desserts",
+      "items": [
+        {
+          "id": "r_chai_chapter_i12",
+          "restaurantId": "r_chai_chapter",
+          "name": "Chocolate Brownie",
+          "description": null,
+          "category": "Desserts",
+          "pricePaise": 8900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 3
+        }
+      ]
+    }
+  ]
+}

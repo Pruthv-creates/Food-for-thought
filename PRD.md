@@ -7,6 +7,8 @@
 > **Rule zero.** This PRD is the source of truth. If anyone (human or AI) finds a better way to do something, they may change it **only** after adding an entry to `DECISIONS.md` in the same commit. No silent changes to contracts, endpoints, folder ownership or the data model.
 >
 > **Rule one. Git is human-only.** AI tools (Claude, Codex, Gemini, Antigravity, Copilot) never commit, push, merge, rebase, tag or create branches, and never appear as author, co-author or in a Co-Authored-By trailer. They list changed files and suggest a commit message; a team member commits and pushes.
+>
+> **Rule two. Only Pruthvi merges.** Everyone pushes to their own feature branch and raises a PR into `test`. Nobody else merges PRs or pushes to `test` or `main`.
 
 ---
 
@@ -330,14 +332,14 @@ All endpoints return `{ ok: true, data }` or `{ ok: false, error: { code, messag
 
 | Branch | Purpose | Who pushes |
 | --- | --- | --- |
-| `main` | Production (Vercel prod). Only from `test` after the E2E checklist passes | Pruthvi merges |
-| `test` | Integration (Vercel preview). All PRs land here | PRs from feature branches |
+| `main` | Production (Vercel prod). Only from `test` after the E2E checklist passes | Pruthvi only |
+| `test` | Integration (Vercel preview). All PRs land here | PRs from feature branches; Pruthvi merges |
 | `feat/aayush-ui` | Domain 1 | Aayush |
 | `feat/shreyas-ordering` | Domain 2 | Shreyas |
 | `feat/pruthvi-ai-mcp` | Domain 3 (+ day-0 bootstrap) | Pruthvi |
 | `feat/arpita-engine` | Domain 4 | Arpita |
 
-Rules: only humans commit, push and merge (AI tools are never authors or co-authors); pull `test` into your branch every morning; small PRs (one step = one PR); PR title `[D1|D2|D3|D4] step: summary`; at least one teammate reviews; never push directly to `test` or `main`; `contracts/` and `globals.css` changes need a `DECISIONS.md` entry.
+Rules: only humans commit and push (AI tools are never authors or co-authors); **only Pruthvi merges** — everyone else raises a PR into `test` and never merges it themselves or pushes to `test`/`main`; pull `test` into your branch every morning; small PRs (one step = one PR); PR title `[D1|D2|D3|D4] step: summary`; at least one teammate reviews; never push directly to `test` or `main`; `contracts/` and `globals.css` changes need a `DECISIONS.md` entry.
 
 ## 11. Timeline and dependencies
 

@@ -8,6 +8,10 @@ These rules apply to every AI tool: Claude, Codex, Gemini, Antigravity, Copilot,
 - Never add yourself or any AI as author, co-author, or a `Co-Authored-By:` trailer.
 - When you finish, list the files you changed and suggest a commit message. A team member reviews, commits and pushes.
 
+## 1b. Only Pruthvi merges
+- Team members push to their own feature branch and raise a pull request into `test`. Nobody except Pruthvi merges a PR or pushes to `test` or `main`.
+- Never suggest merging a PR, and never offer merge or push commands for `test` or `main` to anyone except Pruthvi.
+
 ## 2. Read before you write
 - Read `PRD.md` (source of truth) and `DECISIONS.md` before writing code.
 - This project uses Next.js 16 and Tailwind CSS v4. Read the relevant guide in `node_modules/next/dist/docs/` before using Next.js APIs; they differ from older versions.

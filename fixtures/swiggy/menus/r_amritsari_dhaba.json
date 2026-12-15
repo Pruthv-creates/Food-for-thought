@@ -1,0 +1,235 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_amritsari_dhaba",
+  "categories": [
+    {
+      "name": "Mains",
+      "items": [
+        {
+          "id": "r_amritsari_dhaba_i01",
+          "restaurantId": "r_amritsari_dhaba",
+          "name": "Amritsari Chole Kulche",
+          "description": null,
+          "category": "Mains",
+          "pricePaise": 15900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_amritsari_dhaba_i02",
+          "restaurantId": "r_amritsari_dhaba",
+          "name": "Dal Makhani",
+          "description": null,
+          "category": "Mains",
+          "pricePaise": 18900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_amritsari_dhaba_i03",
+          "restaurantId": "r_amritsari_dhaba",
+          "name": "Paneer Butter Masala",
+          "description": null,
+          "category": "Mains",
+          "pricePaise": 22900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 15
+        },
+        {
+          "id": "r_amritsari_dhaba_i04",
+          "restaurantId": "r_amritsari_dhaba",
+          "name": "Kadai Paneer",
+          "description": null,
+          "category": "Mains",
+          "pricePaise": 23900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 15
+        },
+        {
+          "id": "r_amritsari_dhaba_i05",
+          "restaurantId": "r_amritsari_dhaba",
+          "name": "Butter Chicken",
+          "description": null,
+          "category": "Mains",
+          "pricePaise": 27900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.6,
+          "inStock": true,
+          "prepMinutes": 18
+        },
+        {
+          "id": "r_amritsari_dhaba_i06",
+          "restaurantId": "r_amritsari_dhaba",
+          "name": "Chicken Tikka Masala",
+          "description": null,
+          "category": "Mains",
+          "pricePaise": 28900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 18
+        },
+        {
+          "id": "r_amritsari_dhaba_i08",
+          "restaurantId": "r_amritsari_dhaba",
+          "name": "Sarson da Saag + Makki Roti",
+          "description": null,
+          "category": "Mains",
+          "pricePaise": 19900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 15
+        }
+      ]
+    },
+    {
+      "name": "Tandoor",
+      "items": [
+        {
+          "id": "r_amritsari_dhaba_i07",
+          "restaurantId": "r_amritsari_dhaba",
+          "name": "Tandoori Chicken (Half)",
+          "description": null,
+          "category": "Tandoor",
+          "pricePaise": 25900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 20
+        }
+      ]
+    },
+    {
+      "name": "Breads",
+      "items": [
+        {
+          "id": "r_amritsari_dhaba_i09",
+          "restaurantId": "r_amritsari_dhaba",
+          "name": "Butter Naan",
+          "description": null,
+          "category": "Breads",
+          "pricePaise": 4900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 6
+        },
+        {
+          "id": "r_amritsari_dhaba_i10",
+          "restaurantId": "r_amritsari_dhaba",
+          "name": "Tandoori Roti",
+          "description": null,
+          "category": "Breads",
+          "pricePaise": 2900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 5
+        }
+      ]
+    },
+    {
+      "name": "Rice",
+      "items": [
+        {
+          "id": "r_amritsari_dhaba_i11",
+          "restaurantId": "r_amritsari_dhaba",
+          "name": "Jeera Rice",
+          "description": null,
+          "category": "Rice",
+          "pricePaise": 12900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 8
+        }
+      ]
+    },
+    {
+      "name": "Drinks",
+      "items": [
+        {
+          "id": "r_amritsari_dhaba_i12",
+          "restaurantId": "r_amritsari_dhaba",
+          "name": "Sweet Lassi",
+          "description": null,
+          "category": "Drinks",
+          "pricePaise": 7900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 3
+        }
+      ]
+    }
+  ]
+}

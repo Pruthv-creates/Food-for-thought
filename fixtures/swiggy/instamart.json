@@ -1,0 +1,285 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "products": [
+    {
+      "id": "im_01",
+      "name": "Amul Taaza Toned Milk",
+      "pricePaise": 2800,
+      "quantityLabel": "500 ml",
+      "inStock": true
+    },
+    {
+      "id": "im_02",
+      "name": "Farm Eggs (6 pcs)",
+      "pricePaise": 5400,
+      "quantityLabel": "6 pcs",
+      "inStock": true
+    },
+    {
+      "id": "im_03",
+      "name": "Brown Eggs (12 pcs)",
+      "pricePaise": 12900,
+      "quantityLabel": "12 pcs",
+      "inStock": true
+    },
+    {
+      "id": "im_04",
+      "name": "Malai Paneer",
+      "pricePaise": 9500,
+      "quantityLabel": "200 g",
+      "inStock": true
+    },
+    {
+      "id": "im_05",
+      "name": "Firm Tofu",
+      "pricePaise": 12000,
+      "quantityLabel": "200 g",
+      "inStock": true
+    },
+    {
+      "id": "im_06",
+      "name": "Soya Chunks",
+      "pricePaise": 5500,
+      "quantityLabel": "200 g",
+      "inStock": true
+    },
+    {
+      "id": "im_07",
+      "name": "Rolled Oats",
+      "pricePaise": 9900,
+      "quantityLabel": "500 g",
+      "inStock": true
+    },
+    {
+      "id": "im_08",
+      "name": "Whole Wheat Bread",
+      "pricePaise": 5000,
+      "quantityLabel": "400 g",
+      "inStock": true
+    },
+    {
+      "id": "im_09",
+      "name": "Multigrain Bread",
+      "pricePaise": 6500,
+      "quantityLabel": "400 g",
+      "inStock": true
+    },
+    {
+      "id": "im_10",
+      "name": "Peanut Butter (Crunchy)",
+      "pricePaise": 19900,
+      "quantityLabel": "340 g",
+      "inStock": true
+    },
+    {
+      "id": "im_11",
+      "name": "Greek Yogurt (Plain)",
+      "pricePaise": 6000,
+      "quantityLabel": "100 g",
+      "inStock": true
+    },
+    {
+      "id": "im_12",
+      "name": "Fresh Curd",
+      "pricePaise": 3500,
+      "quantityLabel": "400 g",
+      "inStock": true
+    },
+    {
+      "id": "im_13",
+      "name": "Kabuli Chana",
+      "pricePaise": 8900,
+      "quantityLabel": "500 g",
+      "inStock": true
+    },
+    {
+      "id": "im_14",
+      "name": "Rajma (Red Kidney Beans)",
+      "pricePaise": 9900,
+      "quantityLabel": "500 g",
+      "inStock": true
+    },
+    {
+      "id": "im_15",
+      "name": "Moong Dal",
+      "pricePaise": 8500,
+      "quantityLabel": "500 g",
+      "inStock": true
+    },
+    {
+      "id": "im_16",
+      "name": "Toor Dal",
+      "pricePaise": 9500,
+      "quantityLabel": "500 g",
+      "inStock": true
+    },
+    {
+      "id": "im_17",
+      "name": "Masoor Dal",
+      "pricePaise": 7500,
+      "quantityLabel": "500 g",
+      "inStock": true
+    },
+    {
+      "id": "im_18",
+      "name": "Basmati Rice",
+      "pricePaise": 11900,
+      "quantityLabel": "1 kg",
+      "inStock": true
+    },
+    {
+      "id": "im_19",
+      "name": "Brown Rice",
+      "pricePaise": 12900,
+      "quantityLabel": "1 kg",
+      "inStock": true
+    },
+    {
+      "id": "im_20",
+      "name": "Quinoa",
+      "pricePaise": 24900,
+      "quantityLabel": "500 g",
+      "inStock": false
+    },
+    {
+      "id": "im_21",
+      "name": "Sprouted Moong",
+      "pricePaise": 4500,
+      "quantityLabel": "200 g",
+      "inStock": true
+    },
+    {
+      "id": "im_22",
+      "name": "Bananas",
+      "pricePaise": 4900,
+      "quantityLabel": "6 pcs",
+      "inStock": true
+    },
+    {
+      "id": "im_23",
+      "name": "Apples (Shimla)",
+      "pricePaise": 12900,
+      "quantityLabel": "4 pcs",
+      "inStock": true
+    },
+    {
+      "id": "im_24",
+      "name": "Tomatoes",
+      "pricePaise": 3200,
+      "quantityLabel": "500 g",
+      "inStock": true
+    },
+    {
+      "id": "im_25",
+      "name": "Onions",
+      "pricePaise": 3500,
+      "quantityLabel": "1 kg",
+      "inStock": true
+    },
+    {
+      "id": "im_26",
+      "name": "Potatoes",
+      "pricePaise": 3800,
+      "quantityLabel": "1 kg",
+      "inStock": true
+    },
+    {
+      "id": "im_27",
+      "name": "Capsicum (Green)",
+      "pricePaise": 3000,
+      "quantityLabel": "250 g",
+      "inStock": true
+    },
+    {
+      "id": "im_28",
+      "name": "Spinach (Palak)",
+      "pricePaise": 2500,
+      "quantityLabel": "250 g",
+      "inStock": true
+    },
+    {
+      "id": "im_29",
+      "name": "Cucumber",
+      "pricePaise": 2800,
+      "quantityLabel": "500 g",
+      "inStock": true
+    },
+    {
+      "id": "im_30",
+      "name": "Lemons",
+      "pricePaise": 2000,
+      "quantityLabel": "4 pcs",
+      "inStock": true
+    },
+    {
+      "id": "im_31",
+      "name": "Coriander",
+      "pricePaise": 1500,
+      "quantityLabel": "100 g",
+      "inStock": true
+    },
+    {
+      "id": "im_32",
+      "name": "Ginger",
+      "pricePaise": 2000,
+      "quantityLabel": "100 g",
+      "inStock": true
+    },
+    {
+      "id": "im_33",
+      "name": "Chicken Breast (Boneless)",
+      "pricePaise": 24900,
+      "quantityLabel": "450 g",
+      "inStock": true
+    },
+    {
+      "id": "im_34",
+      "name": "Chicken Curry Cut",
+      "pricePaise": 19900,
+      "quantityLabel": "500 g",
+      "inStock": true
+    },
+    {
+      "id": "im_35",
+      "name": "Whey Protein Sachet (Chocolate)",
+      "pricePaise": 9900,
+      "quantityLabel": "33 g",
+      "inStock": true
+    },
+    {
+      "id": "im_36",
+      "name": "Roasted Chana",
+      "pricePaise": 6000,
+      "quantityLabel": "200 g",
+      "inStock": true
+    },
+    {
+      "id": "im_37",
+      "name": "Almonds",
+      "pricePaise": 24900,
+      "quantityLabel": "200 g",
+      "inStock": true
+    },
+    {
+      "id": "im_38",
+      "name": "Cold-pressed Groundnut Oil",
+      "pricePaise": 19900,
+      "quantityLabel": "1 L",
+      "inStock": true
+    },
+    {
+      "id": "im_39",
+      "name": "Garam Masala",
+      "pricePaise": 7000,
+      "quantityLabel": "100 g",
+      "inStock": true
+    },
+    {
+      "id": "im_40",
+      "name": "Instant Noodles (Masala)",
+      "pricePaise": 5600,
+      "quantityLabel": "4 pack",
+      "inStock": true
+    }
+  ]
+}

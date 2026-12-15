@@ -3,7 +3,7 @@
  * Owner: Pruthvi (D3). Changes need a DECISIONS.md entry.
  */
 import { z } from "zod";
-import { Diet, IsoDateTime, LatLngQuery, Paise } from "./common";
+import { Diet, IsoDate, IsoDateTime, LatLngQuery, Paise } from "./common";
 
 export const SwiggyMode = z.enum(["mock", "live"]);
 export type SwiggyMode = z.infer<typeof SwiggyMode>;
@@ -101,6 +101,9 @@ export type PaymentOption = z.infer<typeof PaymentOption>;
 export const OrderStatus = z.enum(["PLACED", "PREPARING", "PICKED_UP", "ARRIVING", "DELIVERED", "CANCELLED"]);
 export type OrderStatus = z.infer<typeof OrderStatus>;
 
+/** GET /api/swiggy/orders?limit (D-015) */
+export const OrderListQuery = z.object({ limit: z.coerce.number().int().min(1).max(50).default(20) });
+
 export const PlaceOrderRequest = z.object({ confirmToken: z.string().min(8), paymentMethodId: z.string() });
 export type PlaceOrderRequest = z.infer<typeof PlaceOrderRequest>;
 
@@ -146,6 +149,14 @@ export const DineoutSlot = z.object({
 });
 export type DineoutSlot = z.infer<typeof DineoutSlot>;
 
+/** GET /api/swiggy/dineout/restaurants?query&lat&lng (D-015) */
+export const DineoutSearchQuery = RestaurantSearchQuery;
+/** GET /api/swiggy/dineout/restaurants/:id/slots?date&guests (D-015) */
+export const DineoutSlotsQuery = z.object({
+  date: IsoDate,
+  guests: z.coerce.number().int().min(1).max(40),
+});
+
 export const DineoutBookRequest = z.object({
   restaurantId: z.string(),
   slotId: z.string(),
@@ -168,6 +179,24 @@ export const InstamartProduct = z.object({
   inStock: z.boolean(),
 });
 export type InstamartProduct = z.infer<typeof InstamartProduct>;
+
+/** GET /api/swiggy/instamart/search?query (D-015) */
+export const InstamartSearchQuery = z.object({ query: z.string().max(100).default("") });
+
+/** POST /api/swiggy/instamart/cart (D-015): a priced quote for a recipe cart. */
+export const InstamartCartRequest = z.object({
+  items: z.array(z.object({ productId: z.string(), quantity: z.number().int().min(1).max(20) })).min(1).max(40),
+});
+export type InstamartCartRequest = z.infer<typeof InstamartCartRequest>;
+
+export const InstamartCart = z.object({
+  items: z.array(z.object({ product: InstamartProduct, quantity: z.number().int(), totalPaise: Paise })),
+  itemTotalPaise: Paise,
+  deliveryFeePaise: Paise,
+  totalPaise: Paise,
+  isDemo: z.boolean(),
+});
+export type InstamartCart = z.infer<typeof InstamartCart>;
 
 export const SwiggyStatus = z.object({
   mode: SwiggyMode,

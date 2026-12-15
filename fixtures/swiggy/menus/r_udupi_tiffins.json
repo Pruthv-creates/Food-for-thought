@@ -1,0 +1,250 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_udupi_tiffins",
+  "categories": [
+    {
+      "name": "Idli & Vada",
+      "items": [
+        {
+          "id": "r_udupi_tiffins_i01",
+          "restaurantId": "r_udupi_tiffins",
+          "name": "Idli Sambar (3 pcs)",
+          "description": null,
+          "category": "Idli & Vada",
+          "pricePaise": 6900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 6
+        },
+        {
+          "id": "r_udupi_tiffins_i02",
+          "restaurantId": "r_udupi_tiffins",
+          "name": "Jain Idli Sambar (3 pcs)",
+          "description": "Sambar without onion, garlic or root vegetables",
+          "category": "Idli & Vada",
+          "pricePaise": 7500,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 6
+        },
+        {
+          "id": "r_udupi_tiffins_i03",
+          "restaurantId": "r_udupi_tiffins",
+          "name": "Medu Vada (2 pcs)",
+          "description": null,
+          "category": "Idli & Vada",
+          "pricePaise": 6900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 8
+        }
+      ]
+    },
+    {
+      "name": "Dosa",
+      "items": [
+        {
+          "id": "r_udupi_tiffins_i04",
+          "restaurantId": "r_udupi_tiffins",
+          "name": "Masala Dosa",
+          "description": null,
+          "category": "Dosa",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.6,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_udupi_tiffins_i05",
+          "restaurantId": "r_udupi_tiffins",
+          "name": "Jain Plain Dosa",
+          "description": null,
+          "category": "Dosa",
+          "pricePaise": 8900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_udupi_tiffins_i06",
+          "restaurantId": "r_udupi_tiffins",
+          "name": "Mysore Masala Dosa",
+          "description": null,
+          "category": "Dosa",
+          "pricePaise": 11900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_udupi_tiffins_i07",
+          "restaurantId": "r_udupi_tiffins",
+          "name": "Rava Onion Dosa",
+          "description": null,
+          "category": "Dosa",
+          "pricePaise": 11900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_udupi_tiffins_i08",
+          "restaurantId": "r_udupi_tiffins",
+          "name": "Jain Rava Dosa",
+          "description": null,
+          "category": "Dosa",
+          "pricePaise": 10900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_udupi_tiffins_i09",
+          "restaurantId": "r_udupi_tiffins",
+          "name": "Tomato Uttapam",
+          "description": null,
+          "category": "Dosa",
+          "pricePaise": 10900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_udupi_tiffins_i10",
+          "restaurantId": "r_udupi_tiffins",
+          "name": "Pesarattu (Moong Dosa)",
+          "description": null,
+          "category": "Dosa",
+          "pricePaise": 11900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 12
+        }
+      ]
+    },
+    {
+      "name": "Rice",
+      "items": [
+        {
+          "id": "r_udupi_tiffins_i11",
+          "restaurantId": "r_udupi_tiffins",
+          "name": "Curd Rice",
+          "description": null,
+          "category": "Rice",
+          "pricePaise": 8900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 5
+        },
+        {
+          "id": "r_udupi_tiffins_i12",
+          "restaurantId": "r_udupi_tiffins",
+          "name": "Lemon Rice",
+          "description": null,
+          "category": "Rice",
+          "pricePaise": 8900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 5
+        }
+      ]
+    },
+    {
+      "name": "Drinks",
+      "items": [
+        {
+          "id": "r_udupi_tiffins_i13",
+          "restaurantId": "r_udupi_tiffins",
+          "name": "Filter Coffee",
+          "description": null,
+          "category": "Drinks",
+          "pricePaise": 3900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.7,
+          "inStock": true,
+          "prepMinutes": 3
+        }
+      ]
+    }
+  ]
+}
