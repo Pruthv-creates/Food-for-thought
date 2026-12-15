@@ -55,10 +55,22 @@ export const ConciergeProposal = z.object({
   confirmToken: z.string().nullable(),
   bestUnderBudget: Cart.nullable().default(null),
   cheapestThatFits: Cart.nullable().default(null),
+  /** Details the cart does not carry (diet tags, protein) for every dish in the carts above (D-018). */
+  dishes: z.array(MenuItem).default([]),
+  restaurants: z.array(Restaurant).default([]),
+  /** Things the student should know: an assumed diet, unlisted protein, allergy advice. */
+  notes: z.array(z.string()).default([]),
+  /** too_late only: the earliest "HH:MM" IST we can deliver by. */
+  earliestBy: z.string().nullable().default(null),
 });
 export type ConciergeProposal = z.infer<typeof ConciergeProposal>;
 
-export const ConciergePlanRequest = z.object({ constraints: ConstraintCard });
+export const ConciergePlanRequest = z.object({
+  constraints: ConstraintCard,
+  /** Replace one dish in the current cart instead of planning again. `seen`: dishes already offered (D-018). */
+  swap: z.object({ itemId: z.string().min(1).max(80), seen: z.array(z.string().max(80)).max(50).default([]) }).optional(),
+});
+export type ConciergePlanRequest = z.infer<typeof ConciergePlanRequest>;
 
 export const ReelOutcome = z.enum(["same_restaurant", "nearby_match", "dineout", "recipe", "no_food", "unsure"]);
 export type ReelOutcome = z.infer<typeof ReelOutcome>;
