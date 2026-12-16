@@ -25,7 +25,7 @@ export function SavingsBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-xl bg-fresh-soft px-2.5 py-1 text-[12px] font-semibold text-fresh tnum",
+        "inline-flex items-center gap-1.5 rounded-xl bg-fresh-soft px-2.5 py-1 text-[12px] font-semibold text-fresh-text tnum",
         className,
       )}
     >

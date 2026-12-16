@@ -17,9 +17,9 @@ export interface AvatarStackProps {
 }
 
 const toneClasses: Record<AvatarTone, string> = {
-  brand: "bg-brand-soft text-brand",
-  fresh: "bg-fresh-soft text-fresh",
-  blush: "bg-blush-soft text-blush",
+  brand: "bg-brand-soft text-brand-text",
+  fresh: "bg-fresh-soft text-fresh-text",
+  blush: "bg-blush-soft text-blush-text",
 };
 
 const defaultTones: AvatarTone[] = ["brand", "fresh", "blush"];

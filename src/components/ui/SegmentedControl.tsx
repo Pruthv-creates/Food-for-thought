@@ -48,7 +48,7 @@ export function SegmentedControl<T extends string = string>({
             aria-checked={selected}
             onClick={() => onChange(option.value)}
             className={cn(
-              "inline-flex min-h-[40px] items-center justify-center rounded-sm px-3.5 py-1.5 text-[13px] font-semibold transition-all cursor-pointer",
+              "inline-flex min-h-[44px] items-center justify-center rounded-sm px-3.5 py-1.5 text-[13px] font-semibold transition-all cursor-pointer",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
               fullWidth && "flex-1",
               selected

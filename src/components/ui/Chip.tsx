@@ -90,7 +90,7 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(function Chip(
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface",
         "disabled:opacity-50 disabled:pointer-events-none",
         selected
-          ? "bg-brand-soft text-brand border border-brand"
+          ? "bg-brand-soft text-brand-text border border-brand"
           : "bg-surface text-ink border border-border-strong hover:border-brand/60",
         className,
       )}

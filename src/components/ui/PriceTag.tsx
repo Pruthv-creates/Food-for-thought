@@ -47,7 +47,7 @@ export function PriceTag({
         </span>
       )}
       {showSavings && computedSavings > 0 && (
-        <span className="text-[12px] font-semibold text-fresh">
+        <span className="text-[12px] font-semibold text-fresh-text">
           Save {formatINR(computedSavings)}
         </span>
       )}

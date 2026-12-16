@@ -64,7 +64,7 @@ export function Tabs({ tabs, value, onChange, className }: TabsProps) {
               "relative inline-flex min-h-[44px] shrink-0 items-center gap-1.5 px-3.5 py-2 text-[14px] font-semibold transition-colors cursor-pointer",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-inset rounded-t-sm",
               "disabled:opacity-40 disabled:pointer-events-none",
-              isActive ? "text-brand" : "text-muted hover:text-ink",
+              isActive ? "text-brand-text" : "text-muted hover:text-ink",
             )}
           >
             <span>{tab.label}</span>
@@ -73,7 +73,7 @@ export function Tabs({ tabs, value, onChange, className }: TabsProps) {
                 className={cn(
                   "rounded-xl px-1.5 py-0.5 text-[11px] font-bold tnum",
                   isActive
-                    ? "bg-brand-soft text-brand"
+                    ? "bg-brand-soft text-brand-text"
                     : "bg-border/70 text-muted",
                 )}
               >

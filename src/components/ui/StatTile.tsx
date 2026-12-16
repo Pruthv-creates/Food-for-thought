@@ -36,17 +36,17 @@ export function StatTile({
         {icon && <span className="text-brand">{icon}</span>}
       </div>
 
-      <div className="mt-2 flex items-baseline gap-2">
-        <span className="text-[24px] font-extrabold leading-none tracking-tight text-ink tnum">
+      <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <span className="whitespace-nowrap text-[24px] font-extrabold leading-none tracking-tight text-ink tnum">
           {value}
         </span>
         {delta && (
           <span
             className={cn(
               "inline-flex items-center gap-0.5 rounded-sm px-1.5 py-0.5 text-[12px] font-bold tnum",
-              deltaTone === "positive" && "bg-fresh-soft text-fresh",
+              deltaTone === "positive" && "bg-fresh-soft text-fresh-text",
               deltaTone === "negative" && "bg-danger-soft text-danger",
-              deltaTone === "neutral" && "bg-brand-soft text-brand",
+              deltaTone === "neutral" && "bg-brand-soft text-brand-text",
             )}
           >
             {deltaTone === "positive" && (

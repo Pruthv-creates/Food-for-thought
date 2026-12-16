@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Clock } from "lucide-react";
 import { cn } from "./cn";
 
@@ -21,34 +21,59 @@ function formatMMSS(totalSeconds: number): string {
 }
 
 /**
- * Countdown timer (mm:ss) that shifts to blush pink under 2 minutes.
+ * Countdown timer (mm:ss) anchored to Date.now() so it stays accurate in background tabs,
+ * fires onExpire once per countdown, and shifts to blush pink under 2 minutes.
  */
 export function Timer({ seconds, label, onExpire, className }: TimerProps) {
   const normalized = Math.max(0, Math.floor(seconds));
-  const [prevSeconds, setPrevSeconds] = useState(normalized);
   const [remaining, setRemaining] = useState(normalized);
 
-  if (normalized !== prevSeconds) {
-    setPrevSeconds(normalized);
-    setRemaining(normalized);
-  }
+  const onExpireRef = useRef(onExpire);
+  useEffect(() => {
+    onExpireRef.current = onExpire;
+  }, [onExpire]);
+
+  const endTimeRef = useRef<number>(0);
+  const hasExpiredRef = useRef(false);
 
   useEffect(() => {
-    if (remaining <= 0) {
-      onExpire?.();
+    endTimeRef.current = Date.now() + normalized * 1000;
+    hasExpiredRef.current = false;
+
+    const sync = () => {
+      const next = Math.max(0, Math.ceil((endTimeRef.current - Date.now()) / 1000));
+      setRemaining(next);
+      if (next === 0 && !hasExpiredRef.current) {
+        hasExpiredRef.current = true;
+        onExpireRef.current?.();
+      }
+      return next;
+    };
+
+    if (sync() === 0) {
       return;
     }
+
     const id = setInterval(() => {
-      setRemaining((prev) => {
-        if (prev <= 1) {
+      if (sync() === 0) {
+        clearInterval(id);
+      }
+    }, 250);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        if (sync() === 0) {
           clearInterval(id);
-          return 0;
         }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(id);
-  }, [remaining, onExpire]);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, [normalized]);
 
   const isUrgent = remaining > 0 && remaining < 120;
   const isExpired = remaining === 0;
@@ -61,8 +86,8 @@ export function Timer({ seconds, label, onExpire, className }: TimerProps) {
       className={cn(
         "inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1 text-[13px] font-bold tnum transition-colors",
         isUrgent || isExpired
-          ? "bg-blush-soft text-blush"
-          : "bg-brand-soft text-brand",
+          ? "bg-blush-soft text-blush-text"
+          : "bg-brand-soft text-brand-text",
         className,
       )}
     >
@@ -72,4 +97,3 @@ export function Timer({ seconds, label, onExpire, className }: TimerProps) {
     </span>
   );
 }
-

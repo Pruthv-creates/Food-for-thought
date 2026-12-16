@@ -49,7 +49,7 @@ export function OTPDisplay({
           {digits.map((digit, index) => (
             <span
               key={`${index}-${digit}`}
-              className="flex h-11 w-10 items-center justify-center rounded-md bg-brand-soft text-[22px] font-extrabold text-brand"
+              className="flex h-11 w-10 items-center justify-center rounded-md bg-brand-soft text-[22px] font-extrabold text-brand-text"
             >
               {digit}
             </span>
@@ -65,8 +65,8 @@ export function OTPDisplay({
       >
         {copied ? (
           <>
-            <Check size={20} strokeWidth={1.75} className="text-fresh" aria-hidden="true" />
-            <span className="text-fresh">Copied</span>
+            <Check size={20} strokeWidth={1.75} className="text-fresh-text" aria-hidden="true" />
+            <span className="text-fresh-text">Copied</span>
           </>
         ) : (
           <>

@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useEffect, useId } from "react";
+import React, { useId, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "framer-motion";
 import { X } from "lucide-react";
 import { cn } from "./cn";
+import { useDialogFocus } from "./useDialogFocus";
 
 export interface BottomSheetProps {
   open: boolean;
@@ -15,7 +16,8 @@ export interface BottomSheetProps {
 }
 
 /**
- * Mobile-first bottom sheet with drag-to-dismiss, Escape key, and reduced-motion support.
+ * Mobile-first bottom sheet with drag-to-dismiss, focus trap, scroll lock,
+ * Escape key, and reduced-motion support.
  */
 export function BottomSheet({
   open,
@@ -26,18 +28,10 @@ export function BottomSheet({
   className,
 }: BottomSheetProps) {
   const titleId = useId();
+  const dialogRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    if (!open) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, onClose]);
+  useDialogFocus(open, dialogRef, onClose);
 
   const handleDragEnd = (
     _event: MouseEvent | TouchEvent | PointerEvent,
@@ -64,9 +58,11 @@ export function BottomSheet({
           />
 
           <motion.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby={title ? titleId : undefined}
+            tabIndex={-1}
             initial={prefersReducedMotion ? { opacity: 0 } : { y: "100%" }}
             animate={prefersReducedMotion ? { opacity: 1 } : { y: 0 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { y: "100%" }}
@@ -81,7 +77,7 @@ export function BottomSheet({
             onDragEnd={handleDragEnd}
             className={cn(
               "relative z-10 w-full max-w-[430px] rounded-t-xl sm:rounded-xl bg-surface text-ink shadow-sheet border border-border",
-              "max-h-[88dvh] flex flex-col",
+              "max-h-[88dvh] flex flex-col focus:outline-none",
               className,
             )}
           >
@@ -133,4 +129,3 @@ export function BottomSheet({
     </AnimatePresence>
   );
 }
-

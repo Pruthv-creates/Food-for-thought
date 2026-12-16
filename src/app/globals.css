@@ -1,20 +1,26 @@
 @import "tailwindcss";
 
-:root {
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
   /* Core Swiggy Campus palette (PRD §6) */
   --brand: #fc8019;
   --brand-hover: #e56f0d;
   --brand-soft: #fff0e3;
+  --brand-text: #b34700;
   --on-brand: #ffffff;
 
   --fresh: #1ba672;
   --fresh-hover: #158c5f;
   --fresh-soft: #e8f8f1;
+  --fresh-text: #0e7a52;
   --on-fresh: #ffffff;
 
   --blush: #ff5c8a;
   --blush-hover: #e64775;
   --blush-soft: #ffebf1;
+  --blush-text: #c81e56;
   --on-blush: #ffffff;
 
   --ink: #1c1c1c;
@@ -65,8 +71,11 @@
     --border: #2e2e32;
     --border-strong: #404046;
     --brand-soft: rgba(252, 128, 25, 0.16);
+    --brand-text: var(--brand);
     --fresh-soft: rgba(27, 166, 114, 0.16);
+    --fresh-text: var(--fresh);
     --blush-soft: rgba(255, 92, 138, 0.16);
+    --blush-text: var(--blush);
     --danger-soft: rgba(225, 29, 72, 0.18);
     --warning-soft: rgba(217, 119, 6, 0.18);
     --scrim: rgba(0, 0, 0, 0.68);
@@ -89,8 +98,11 @@
   --border: #2e2e32;
   --border-strong: #404046;
   --brand-soft: rgba(252, 128, 25, 0.16);
+  --brand-text: var(--brand);
   --fresh-soft: rgba(27, 166, 114, 0.16);
+  --fresh-text: var(--fresh);
   --blush-soft: rgba(255, 92, 138, 0.16);
+  --blush-text: var(--blush);
   --danger-soft: rgba(225, 29, 72, 0.18);
   --warning-soft: rgba(217, 119, 6, 0.18);
   --scrim: rgba(0, 0, 0, 0.68);
@@ -105,16 +117,19 @@
   --color-brand: var(--brand);
   --color-brand-hover: var(--brand-hover);
   --color-brand-soft: var(--brand-soft);
+  --color-brand-text: var(--brand-text);
   --color-on-brand: var(--on-brand);
 
   --color-fresh: var(--fresh);
   --color-fresh-hover: var(--fresh-hover);
   --color-fresh-soft: var(--fresh-soft);
+  --color-fresh-text: var(--fresh-text);
   --color-on-fresh: var(--on-fresh);
 
   --color-blush: var(--blush);
   --color-blush-hover: var(--blush-hover);
   --color-blush-soft: var(--blush-soft);
+  --color-blush-text: var(--blush-text);
   --color-on-blush: var(--on-blush);
 
   --color-ink: var(--ink);
