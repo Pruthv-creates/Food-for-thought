@@ -1,0 +1,13 @@
+{
+  "outcome": "no_food",
+  "dishName": null,
+  "restaurantName": null,
+  "confidence": 0.95,
+  "guesses": [],
+  "sameRestaurant": null,
+  "nearby": [],
+  "dineout": null,
+  "recipeCart": null,
+  "saveToEatlist": null,
+  "dietNote": null
+}

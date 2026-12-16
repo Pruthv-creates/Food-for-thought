@@ -1,0 +1,131 @@
+{
+  "outcome": "nearby_match",
+  "dishName": "Chole Bhature",
+  "restaurantName": "Chandni Halwai Corner",
+  "confidence": 0.95,
+  "guesses": [],
+  "sameRestaurant": null,
+  "nearby": [
+    {
+      "restaurant": {
+        "id": "r_ninety_nine_box",
+        "name": "Ninety-Nine Meal Box",
+        "cuisines": [
+          "North Indian",
+          "Chinese",
+          "Budget"
+        ],
+        "rating": 4,
+        "etaMinutes": 30,
+        "distanceKm": 0.7,
+        "costForTwoPaise": 20000,
+        "isOpen": true,
+        "lat": 19.0712,
+        "lng": 72.8341,
+        "offers": [
+          "Every box ₹99"
+        ]
+      },
+      "item": {
+        "id": "r_ninety_nine_box_i02",
+        "restaurantId": "r_ninety_nine_box",
+        "name": "Chole Rice Box",
+        "description": null,
+        "category": "Meal boxes",
+        "pricePaise": 9900,
+        "isVeg": true,
+        "dietTags": [
+          "veg"
+        ],
+        "proteinG": null,
+        "kcal": null,
+        "rating": 4,
+        "inStock": true
+      },
+      "nearestMatch": true
+    },
+    {
+      "restaurant": {
+        "id": "r_mahavir_rasoi",
+        "name": "Mahavir Jain Rasoi",
+        "cuisines": [
+          "Jain",
+          "North Indian",
+          "Thali"
+        ],
+        "rating": 4.5,
+        "etaMinutes": 30,
+        "distanceKm": 0.5,
+        "costForTwoPaise": 35000,
+        "isOpen": true,
+        "lat": 19.0655,
+        "lng": 72.8312,
+        "offers": [
+          "Pure Jain kitchen"
+        ]
+      },
+      "item": {
+        "id": "r_mahavir_rasoi_i04",
+        "restaurantId": "r_mahavir_rasoi",
+        "name": "Jain Chole",
+        "description": null,
+        "category": "Mains",
+        "pricePaise": 14900,
+        "isVeg": true,
+        "dietTags": [
+          "veg",
+          "jain"
+        ],
+        "proteinG": null,
+        "kcal": null,
+        "rating": 4.3,
+        "inStock": true
+      },
+      "nearestMatch": true
+    },
+    {
+      "restaurant": {
+        "id": "r_amritsari_dhaba",
+        "name": "Amritsari Dhaba Express",
+        "cuisines": [
+          "North Indian",
+          "Punjabi"
+        ],
+        "rating": 4.3,
+        "etaMinutes": 35,
+        "distanceKm": 0.8,
+        "costForTwoPaise": 50000,
+        "isOpen": true,
+        "lat": 19.0598,
+        "lng": 72.8297,
+        "offers": [
+          "Free butter naan above ₹399"
+        ]
+      },
+      "item": {
+        "id": "r_amritsari_dhaba_i01",
+        "restaurantId": "r_amritsari_dhaba",
+        "name": "Amritsari Chole Kulche",
+        "description": null,
+        "category": "Mains",
+        "pricePaise": 15900,
+        "isVeg": true,
+        "dietTags": [
+          "veg"
+        ],
+        "proteinG": null,
+        "kcal": null,
+        "rating": 4.4,
+        "inStock": true
+      },
+      "nearestMatch": true
+    }
+  ],
+  "dineout": null,
+  "recipeCart": null,
+  "saveToEatlist": {
+    "name": "Chandni Halwai Corner",
+    "city": "Delhi"
+  },
+  "dietNote": null
+}

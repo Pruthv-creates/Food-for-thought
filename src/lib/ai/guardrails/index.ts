@@ -11,6 +11,8 @@ const MEAT = /\b(chicken|mutton|fish|prawns?|shrimp|keema|lamb|beef|pork|bacon|h
 const EGG = /\b(eggs?|anda|omelettes?|omelets?)\b/i;
 const NOT_JAIN = /\b(onions?|pyaa?z|garlic|lehsun|lasooni|potato(es)?|aloo|batata|carrots?|gajar|beetroots?|radish|mooli|ginger|adrak)\b/i;
 
+const DAIRY = /\b(milk|paneer|cheese|curd|yogh?urt|dahi|butter|ghee|cream|whey)\b/i;
+
 /** "No onion, no garlic" and "raw banana instead of potato" describe what is absent, so they are not a conflict. */
 const present = (text: string) => text.replace(/\b(no|without|instead of|free of)\b[^.;]*/gi, " ");
 const textOf = (i: MenuItem) => `${i.name}. ${present(i.description ?? "")}`;
@@ -32,6 +34,15 @@ export function suitsDiet(item: MenuItem, diet: Diet): boolean {
     case "other": // Unknown diet: veg is the safest guess.
       return veg;
   }
+}
+
+/** Same rules for one raw ingredient, which has no tags. */
+export function suitsIngredient(name: string, diet: Diet): boolean {
+  if (diet === "nonveg") return true;
+  if (MEAT.test(name)) return false;
+  if (EGG.test(name)) return diet === "egg";
+  if (diet === "jain") return !NOT_JAIN.test(name);
+  return diet !== "vegan" || !DAIRY.test(name);
 }
 
 /** Every dish suits someone in the group, and each diet in the group has at least one dish. */

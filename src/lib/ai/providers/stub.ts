@@ -1,4 +1,5 @@
-/** Replays recorded answers from fixtures/ai/parse/*.json. Used by tests and by AI_PROVIDER=stub (no key needed). */
+/** Replays recorded answers from fixtures/ai/parse/*.json and fixtures/ai/reel/cases.json. Used by tests and by AI_PROVIDER=stub (no key needed). */
+import { createHash } from "node:crypto";
 import { z } from "zod";
 import { ApiError } from "@/lib/api/respond";
 import budget from "../../../../fixtures/ai/parse/budget.json";
@@ -6,7 +7,8 @@ import diet from "../../../../fixtures/ai/parse/diet.json";
 import hinglish from "../../../../fixtures/ai/parse/hinglish.json";
 import missing from "../../../../fixtures/ai/parse/missing.json";
 import time from "../../../../fixtures/ai/parse/time.json";
-import type { AIClient } from "../types";
+import reel from "../../../../fixtures/ai/reel/cases.json";
+import type { AIClient, AIImage } from "../types";
 
 export const ParseCase = z.object({
   id: z.string(),
@@ -18,6 +20,14 @@ export const ParseCase = z.object({
 });
 export const parseCases = [budget, diet, hinglish, missing, time].flatMap((f) => z.object({ cases: z.array(ParseCase) }).parse(f).cases);
 
+/** Recognises only the files in public/demo-reels. */
+function replayReel(image: AIImage) {
+  const sha = createHash("sha256").update(Buffer.from(image.base64, "base64")).digest("hex");
+  const hit = reel.cases.find((c) => c.imageSha256 === sha);
+  if (!hit) throw new ApiError("NOT_IMPLEMENTED", "Demo AI only knows the images in public/demo-reels. Add an AI key to .env.local to use any screenshot.", 501);
+  return { text: JSON.stringify(hit.extraction), inputTokens: null, outputTokens: null };
+}
+
 const EMPTY = {
   people: null, budgetRupees: null, budgetBasis: "total", diet: [], highProtein: false, avoid: [], deliverHour: null,
   deliverMinute: null, meridiem: "unspecified", deliverInMinutes: null, deliverTo: null, cuisines: [],
@@ -26,7 +36,8 @@ const EMPTY = {
 export function stubClient(): AIClient {
   return {
     name: "stub",
-    async complete({ user }) {
+    async complete({ user, image }) {
+      if (image) return replayReel(image);
       const message = /<message>([\s\S]*)<\/message>/.exec(user)?.[1].trim().toLowerCase();
       const hit = parseCases.find((c) => c.message.toLowerCase() === message);
       if (!hit) throw new ApiError("NOT_IMPLEMENTED", "Demo AI only knows the example sentences. Add an AI key to .env.local to type anything.", 501);

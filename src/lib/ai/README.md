@@ -13,6 +13,10 @@ Everything that talks to an LLM. Server-only, except `concierge/card.ts`.
 | `concierge/candidates.ts` | Finds dishes through the gateway and filters them by diet, allergies and meal size |
 | `concierge/pick.ts` | The model chooses among filtered dishes by id; code checks every pick |
 | `concierge/shares.ts` | Who pays what, shared with the `/ask` screen |
+| `reel/extract.ts` | Screenshot or caption → what it shows. The only AI step of Reel to Order |
+| `reel/resolve.ts` | What it shows → `ReelMatch`, in code, from gateway results only |
+| `reel/match.ts` | Fuzzy dish and restaurant names |
+| `reel/record.ts` | `reel_matches` rows, in memory until `src/lib/db` exists |
 | `guardrails/` | Pure checks: grounding, diet, budget, ETA, menu-text cleaning, medical questions |
 | `concierge/card.ts` | Pure rules for editing a card, shared with the `/ask` screen |
 | `rateLimit.ts` | In-memory limiter (10 requests a minute per persona) |
@@ -28,7 +32,7 @@ Copy `.env.example` to `.env.local` and set:
 
 If `/ask` still says the AI is not responding, the model is probably overloaded (`ai_error` with status 503 in the server log). Put another model in `AI_MODEL` and restart.
 
-`AI_PROVIDER=stub` needs no key. It replays the sentences in `fixtures/ai/parse/*.json` and returns 501 for anything else.
+`AI_PROVIDER=stub` needs no key. It replays the sentences in `fixtures/ai/parse/*.json` and the images in `public/demo-reels`, and returns 501 for anything else.
 
 ## How parsing works
 
@@ -46,10 +50,19 @@ Logs contain the provider, time and token counts, never what the student typed.
 
 The API never places an order. `ConfirmSheet.tsx` does, when the student taps "Place order". Planning replaces whatever was in that persona's cart.
 
+## How Reel to Order works
+
+1. The model reports what the screenshot or caption shows: subject, dish, restaurant, place, ingredients, confidence. Every string is cleaned, because strangers wrote the text on it.
+2. Code picks one outcome, in this order: not food, unsure (confidence below 0.6), recipe, place to visit, same restaurant, nearby match.
+3. Every dish shown fits the student's diet. If the reel's dish doesn't, the closest allowed dish is shown and `dietNote` says so.
+
+The image stays in the request's memory. It goes to the AI provider and is not stored or logged by us. The response shapes are in `fixtures/ai/reel/README.md`.
+
 ## Tests
 
-`npm test` uses recorded answers, so it checks our code, not the model. To check the model itself on the same 25 sentences (uses your key):
+`npm test` uses recorded answers, so it checks our code, not the model. To check the model itself on the same inputs (uses your key):
 
 ```bash
 RUN_LIVE_AI=1 npx vitest run tests/unit/ai/parse.test.ts
+RUN_LIVE_AI=1 npx vitest run tests/unit/ai/reel.test.ts    # the six demo images
 ```

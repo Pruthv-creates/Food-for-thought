@@ -1,0 +1,48 @@
+{
+  "outcome": "dineout",
+  "dishName": null,
+  "restaurantName": "Rooftop Riff Café",
+  "confidence": 0.9,
+  "guesses": [],
+  "sameRestaurant": null,
+  "nearby": [],
+  "dineout": {
+    "restaurant": {
+      "id": "d_rooftop_riff",
+      "name": "Rooftop Riff Café",
+      "cuisines": [
+        "Café",
+        "Continental"
+      ],
+      "rating": 4.3,
+      "distanceKm": 0.4,
+      "costForTwoPaise": 120000,
+      "offers": [
+        "Flat 20% off on the total bill"
+      ]
+    },
+    "slots": [
+      {
+        "id": "d_rooftop_riff__2026-12-15__1200",
+        "startsAt": "2026-12-15T12:00:00+05:30",
+        "offPeak": false,
+        "available": true
+      },
+      {
+        "id": "d_rooftop_riff__2026-12-15__1300",
+        "startsAt": "2026-12-15T13:00:00+05:30",
+        "offPeak": false,
+        "available": true
+      },
+      {
+        "id": "d_rooftop_riff__2026-12-15__1400",
+        "startsAt": "2026-12-15T14:00:00+05:30",
+        "offPeak": false,
+        "available": true
+      }
+    ]
+  },
+  "recipeCart": null,
+  "saveToEatlist": null,
+  "dietNote": null
+}
