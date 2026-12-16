@@ -214,3 +214,14 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: keeps all light/dark surfaces, diet badges, and overlays token-driven with >=4.5:1 text contrast in light mode and aligns with Tailwind v4 (D-010).
 - Affects: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/ui/*`, `src/app/ui-gallery/page.tsx`
 - Approved by: pending
+
+### D-021 · Live Swiggy: rules that differ from the P3.2 prompt
+- Date: 2026-12-16
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: Follows Swiggy's docs where they differ from the prompt. (1) We never create an address, because `create_address` needs the owner's name and phone number. We use the saved address named "College gate", else the one Swiggy suggests; a real order needs "College gate". Menus need a saved address too, although the docs say coordinates are enough. (2) Real orders are cash on delivery only, up to Swiggy's ₹1,000 limit. UPI needs a screen that shows Swiggy's payment link, and neither `Order` nor the checkout has one, so the `check_payment_status` and `confirm_order` step is not built. (3) `ALLOW_REAL_ORDERS` also guards Dineout bookings. (4) A live cart holds one restaurant, so the Concierge plans with one in live mode. (5) One Swiggy account is shared by all personas. (6) Token requests are sent as JSON, as Swiggy asks; the SDK sends a form. (7) Pricing a recipe replaces the account's real Instamart cart. (8) Only tools that change nothing are retried, not just the four named in the prompt. (9) `confirmToken` is a random token tied to the saved cart and total, not a hash. (10) Swiggy blocked the account for minutes after about 25 quick calls, so live mode caches searches and menus for 10 minutes and the Concierge reads 5 menus. (11) Swiggy offered our account no cash on delivery on 16 Dec, so a real order also needs the UPI step first.
+- Alternatives considered: Creating the address with a made-up name and phone (wrong data in a real account); waiting two minutes inside the order request for a UPI payment the student cannot see.
+- Why: A live call acts on a real account with real money.
+- Affects: src/lib/swiggy/**, src/app/api/swiggy/status, src/app/api/auth/swiggy/**, src/lib/ai/concierge/**. Aayush and Shreyas: show "switch to demo data" on `SWIGGY_UNAVAILABLE`.
+- Approved by: pending (Pruthvi)

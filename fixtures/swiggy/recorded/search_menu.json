@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "name": "Matar Paneer Mini Veg Thali",
+      "price": 337,
+      "isVeg": true,
+      "menu_item_id": "208723808",
+      "inStock": 1,
+      "rating": "4.0",
+      "hasAddons": true,
+      "restaurant_id": "1429809",
+      "restaurant_name": "ITC Aashirvaad Soul Creations",
+      "restaurant_area": "Santacruz",
+      "deliveryTimeMinutes": 28,
+      "distanceKm": 2.5
+    },
+    {
+      "name": "Mini Tiffin Thali Veg",
+      "price": 269,
+      "isVeg": true,
+      "menu_item_id": "62718208",
+      "inStock": 1,
+      "rating": "4.4",
+      "hasAddons": true,
+      "isBestseller": true,
+      "restaurant_id": "331814",
+      "restaurant_name": "Ohhdaily - Healthy & Homely Tiffins",
+      "restaurant_area": "Mahim",
+      "deliveryTimeMinutes": 30,
+      "distanceKm": 3.7
+    },
+    {
+      "name": "Wednesday Small Thali",
+      "price": 179,
+      "isVeg": true,
+      "menu_item_id": "165290172",
+      "inStock": 1,
+      "rating": "3.9",
+      "hasAddons": true,
+      "restaurant_id": "650753",
+      "restaurant_name": "Dabba Garam (Homestyle,Combo, Thali & More)",
+      "restaurant_area": "AZAD NAGAR",
+      "deliveryTimeMinutes": 29,
+      "distanceKm": 5
+    }
+  ],
+  "hasMore": true,
+  "query": "thali"
+}

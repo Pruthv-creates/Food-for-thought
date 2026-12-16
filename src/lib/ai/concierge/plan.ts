@@ -88,7 +88,8 @@ class Plan {
     const asked = await askForPicks({ card, list, known: this.known, client: this.ctx.client });
     this.asks = asked.asks;
     this.dropped = asked.dropped.length;
-    return (asked.lines && arrange(asked.lines, pool, diets, card.people)) ?? pickInCode(list, pool, diets, card.people);
+    const maxRestaurants = this.ctx.gw.mode === "live" ? 1 : undefined; // a real Swiggy cart holds one restaurant
+    return (asked.lines && arrange(asked.lines, pool, diets, card.people, maxRestaurants)) ?? pickInCode(list, pool, diets, card.people);
   }
 
   /** Replaces one dish with the closest-priced one from the same restaurant. No AI. */

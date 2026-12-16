@@ -1,0 +1,35 @@
+{
+  "statusMessage": "CART_UPDATED_SUCCESSFULLY",
+  "data": {
+    "restaurant": {
+      "id": "80841",
+      "name": "Salim's Shahi Sigdi"
+    },
+    "items": [
+      {
+        "menu_item_id": 126178846,
+        "name": "Chicken Afghani Tikka Roll",
+        "quantity": 1,
+        "is_veg": "2",
+        "subtotal": 360,
+        "total": 360,
+        "final_price": 210,
+        "in_stock": 1
+      }
+    ],
+    "item_count": 1,
+    "pricing": {
+      "item_total": 360,
+      "item_total_strike_off": false,
+      "delivery_charge": 303,
+      "delivery_charge_strikeoff": 303,
+      "taxes_and_charges": 57.88,
+      "to_pay": 571
+    },
+    "offers": {
+      "coupon_applied": "SWIGGYSTART",
+      "coupon_discount": 150,
+      "free_delivery_applied": false
+    }
+  }
+}

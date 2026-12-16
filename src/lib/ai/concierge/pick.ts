@@ -115,11 +115,11 @@ const count = (lines: Lines) => [...lines.values()].reduce((a, b) => a + b, 0);
 const largest = (lines: Lines) => [...lines].sort((a, b) => b[1] - a[1])[0][0];
 export const coversDiets = (dishes: Dish[], diets: Diet[], people: number) => people < diets.length || diets.every((x) => dishes.some((d) => suitsDiet(d, x)));
 
-/** Turns picks into exactly one meal per person, from at most two restaurants, with a dish for every diet. null if that cannot be done. */
-export function arrange(picks: Lines, pool: ReadonlyMap<string, Dish>, diets: Diet[], people: number): Lines | null {
+/** Turns picks into exactly one meal per person, from at most `maxRestaurants`, with a dish for every diet. null if that cannot be done. */
+export function arrange(picks: Lines, pool: ReadonlyMap<string, Dish>, diets: Diet[], people: number, maxRestaurants = MAX_RESTAURANTS): Lines | null {
   const perRestaurant = new Map<string, number>();
   for (const [id, n] of picks) if (pool.has(id)) perRestaurant.set(pool.get(id)!.restaurantId, (perRestaurant.get(pool.get(id)!.restaurantId) ?? 0) + n);
-  const keep = new Set([...perRestaurant].sort((a, b) => b[1] - a[1]).slice(0, MAX_RESTAURANTS).map(([id]) => id));
+  const keep = new Set([...perRestaurant].sort((a, b) => b[1] - a[1]).slice(0, maxRestaurants).map(([id]) => id));
   const lines: Lines = new Map([...picks].filter(([id]) => pool.has(id) && keep.has(pool.get(id)!.restaurantId)));
   if (!lines.size) return null;
 

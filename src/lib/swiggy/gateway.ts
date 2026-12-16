@@ -3,7 +3,7 @@
  * Owner: Pruthvi (D3). Server-only. Client code calls the HTTP routes under /api/swiggy/*.
  *
  * SWIGGY_MODE=mock (default) → MockGateway (fixtures, in-memory cart per persona).
- * SWIGGY_MODE=live → McpGateway (P3.2; throws NOT_IMPLEMENTED for now).
+ * SWIGGY_MODE=live → McpGateway (Swiggy's real MCP servers, after one login).
  */
 import type { Persona } from "@/contracts/common";
 import type {
