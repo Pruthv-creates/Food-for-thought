@@ -138,3 +138,14 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: team rule; every commit has a human author.
 - Affects: every prompt, AGENTS.md, CLAUDE.md, GEMINI.md
 - Approved by: Pruthvi
+
+### D-012 · Design system palette, tokens, and UI primitives
+- Date: 2026-12-16
+- Status: Proposed
+- Area: D1-UI
+- Changed by: Antigravity (AI) on behalf of Aayush
+- Decision: `src/app/globals.css` defines PRD §6 core tokens (`--brand` #FC8019, `--fresh` #1BA672, `--blush` #FF5C8A, `--ink` #1C1C1C/#F5F5F5, `--muted` #686B78/#A0A3B1, `--surface` #FFFFFF/#1E1E1E, `--canvas` #FFF7F2/#121212) plus derived semantic tokens (`--brand-soft`, `--fresh-soft`, `--blush-soft`, `--danger`, `--warning`, `--border`, `--border-strong`, `--scrim`, `--diet-*`), radius scale (`8/12/16/24`), shadow scale (`--shadow-card`, `--shadow-sheet`), 4px spacing, `.tnum` utility, and `[data-theme="dark"]` + `prefers-color-scheme: dark` support exposed via `@theme inline`.
+- Alternatives considered: hard-coding Tailwind utility colours or adding a `tailwind.config.ts`.
+- Why: keeps all light/dark surfaces, diet badges, and overlays token-driven with zero hard-coded colours and aligns with Tailwind v4 (D-010).
+- Affects: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/ui/*`, `src/app/ui-gallery/page.tsx`
+- Approved by: pending
