@@ -1,0 +1,232 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_slice_theory",
+  "categories": [
+    {
+      "name": "Pizza",
+      "items": [
+        {
+          "id": "r_slice_theory_i01",
+          "restaurantId": "r_slice_theory",
+          "name": "Margherita Pizza (Regular)",
+          "description": null,
+          "category": "Pizza",
+          "pricePaise": 17900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 15
+        },
+        {
+          "id": "r_slice_theory_i02",
+          "restaurantId": "r_slice_theory",
+          "name": "Farmhouse Pizza (Regular)",
+          "description": null,
+          "category": "Pizza",
+          "pricePaise": 22900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 15
+        },
+        {
+          "id": "r_slice_theory_i03",
+          "restaurantId": "r_slice_theory",
+          "name": "Paneer Makhani Pizza (Regular)",
+          "description": null,
+          "category": "Pizza",
+          "pricePaise": 24900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 15
+        },
+        {
+          "id": "r_slice_theory_i04",
+          "restaurantId": "r_slice_theory",
+          "name": "Jain Margherita Pizza (Regular)",
+          "description": "No onion, no garlic",
+          "category": "Pizza",
+          "pricePaise": 18900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "jain"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 15
+        },
+        {
+          "id": "r_slice_theory_i05",
+          "restaurantId": "r_slice_theory",
+          "name": "Chicken Pepperoni-style Pizza (Regular)",
+          "description": null,
+          "category": "Pizza",
+          "pricePaise": 27900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 15
+        },
+        {
+          "id": "r_slice_theory_i06",
+          "restaurantId": "r_slice_theory",
+          "name": "BBQ Chicken Pizza (Regular)",
+          "description": null,
+          "category": "Pizza",
+          "pricePaise": 28900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 15
+        }
+      ]
+    },
+    {
+      "name": "Sides",
+      "items": [
+        {
+          "id": "r_slice_theory_i07",
+          "restaurantId": "r_slice_theory",
+          "name": "Garlic Breadsticks",
+          "description": null,
+          "category": "Sides",
+          "pricePaise": 9900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_slice_theory_i08",
+          "restaurantId": "r_slice_theory",
+          "name": "Cheesy Garlic Bread",
+          "description": null,
+          "category": "Sides",
+          "pricePaise": 12900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 10
+        },
+        {
+          "id": "r_slice_theory_i11",
+          "restaurantId": "r_slice_theory",
+          "name": "Peri Peri Fries",
+          "description": null,
+          "category": "Sides",
+          "pricePaise": 10900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "vegan"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 8
+        }
+      ]
+    },
+    {
+      "name": "Pasta",
+      "items": [
+        {
+          "id": "r_slice_theory_i09",
+          "restaurantId": "r_slice_theory",
+          "name": "Penne Arrabbiata",
+          "description": null,
+          "category": "Pasta",
+          "pricePaise": 19900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_slice_theory_i10",
+          "restaurantId": "r_slice_theory",
+          "name": "Chicken Alfredo Penne",
+          "description": null,
+          "category": "Pasta",
+          "pricePaise": 23900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 12
+        }
+      ]
+    },
+    {
+      "name": "Desserts",
+      "items": [
+        {
+          "id": "r_slice_theory_i12",
+          "restaurantId": "r_slice_theory",
+          "name": "Choco Lava Cake",
+          "description": null,
+          "category": "Desserts",
+          "pricePaise": 9900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 3
+        }
+      ]
+    }
+  ]
+}

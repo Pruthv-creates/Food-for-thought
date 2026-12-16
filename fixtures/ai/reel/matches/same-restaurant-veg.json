@@ -1,0 +1,49 @@
+{
+  "outcome": "same_restaurant",
+  "dishName": "Butter Chicken",
+  "restaurantName": "Amritsari Dhaba Express",
+  "confidence": 0.95,
+  "guesses": [],
+  "sameRestaurant": {
+    "restaurant": {
+      "id": "r_amritsari_dhaba",
+      "name": "Amritsari Dhaba Express",
+      "cuisines": [
+        "North Indian",
+        "Punjabi"
+      ],
+      "rating": 4.3,
+      "etaMinutes": 35,
+      "distanceKm": 0.8,
+      "costForTwoPaise": 50000,
+      "isOpen": true,
+      "lat": 19.0598,
+      "lng": 72.8297,
+      "offers": [
+        "Free butter naan above ₹399"
+      ]
+    },
+    "item": {
+      "id": "r_amritsari_dhaba_i03",
+      "restaurantId": "r_amritsari_dhaba",
+      "name": "Paneer Butter Masala",
+      "description": null,
+      "category": "Mains",
+      "pricePaise": 22900,
+      "isVeg": true,
+      "dietTags": [
+        "veg"
+      ],
+      "proteinG": null,
+      "kcal": null,
+      "rating": 4.4,
+      "inStock": true
+    },
+    "nearestMatch": true
+  },
+  "nearby": [],
+  "dineout": null,
+  "recipeCart": null,
+  "saveToEatlist": null,
+  "dietNote": "Butter Chicken isn't vegetarian, so we picked the closest vegetarian dish."
+}

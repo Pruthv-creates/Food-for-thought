@@ -1,0 +1,255 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurants": [
+    {
+      "id": "r_annapurna",
+      "name": "Annapurna Thali Ghar",
+      "cuisines": [
+        "Thali",
+        "Gujarati",
+        "Maharashtrian"
+      ],
+      "rating": 4.4,
+      "etaMinutes": 25,
+      "costForTwoPaise": 30000,
+      "isOpen": true,
+      "lat": 19.0668,
+      "lng": 72.8371,
+      "offers": [
+        "Free chaas above ₹249"
+      ],
+      "deliveryFeePaise": 2500
+    },
+    {
+      "id": "r_nawabi",
+      "name": "Nawabi Handi Biryani",
+      "cuisines": [
+        "Biryani",
+        "Mughlai"
+      ],
+      "rating": 4.2,
+      "etaMinutes": 35,
+      "costForTwoPaise": 45000,
+      "isOpen": true,
+      "lat": 19.061,
+      "lng": 72.8402,
+      "offers": [
+        "20% off up to ₹60"
+      ],
+      "deliveryFeePaise": 3500
+    },
+    {
+      "id": "r_momo_mountain",
+      "name": "Momo Mountain",
+      "cuisines": [
+        "Momos",
+        "Tibetan",
+        "Chinese"
+      ],
+      "rating": 4.3,
+      "etaMinutes": 25,
+      "costForTwoPaise": 25000,
+      "isOpen": true,
+      "lat": 19.0681,
+      "lng": 72.833,
+      "offers": [],
+      "deliveryFeePaise": 2500
+    },
+    {
+      "id": "r_udupi_tiffins",
+      "name": "Shree Krishna Udupi Tiffins",
+      "cuisines": [
+        "South Indian"
+      ],
+      "rating": 4.5,
+      "etaMinutes": 20,
+      "costForTwoPaise": 20000,
+      "isOpen": true,
+      "lat": 19.0629,
+      "lng": 72.8338,
+      "offers": [
+        "Free filter coffee above ₹199"
+      ],
+      "deliveryFeePaise": 2000
+    },
+    {
+      "id": "r_protein_bowl_lab",
+      "name": "Protein Bowl Lab",
+      "cuisines": [
+        "Healthy",
+        "Bowls",
+        "Salads"
+      ],
+      "rating": 4.4,
+      "etaMinutes": 25,
+      "costForTwoPaise": 50000,
+      "isOpen": true,
+      "lat": 19.0702,
+      "lng": 72.8389,
+      "offers": [
+        "₹40 off on 2 bowls"
+      ],
+      "deliveryFeePaise": 3000
+    },
+    {
+      "id": "r_green_fork",
+      "name": "Green Fork Salads & Wraps",
+      "cuisines": [
+        "Healthy",
+        "Salads",
+        "Wraps"
+      ],
+      "rating": 4.1,
+      "etaMinutes": 30,
+      "costForTwoPaise": 40000,
+      "isOpen": true,
+      "lat": 19.0587,
+      "lng": 72.8364,
+      "offers": [],
+      "deliveryFeePaise": 3000
+    },
+    {
+      "id": "r_mahavir_rasoi",
+      "name": "Mahavir Jain Rasoi",
+      "cuisines": [
+        "Jain",
+        "North Indian",
+        "Thali"
+      ],
+      "rating": 4.5,
+      "etaMinutes": 30,
+      "costForTwoPaise": 35000,
+      "isOpen": true,
+      "lat": 19.0655,
+      "lng": 72.8312,
+      "offers": [
+        "Pure Jain kitchen"
+      ],
+      "deliveryFeePaise": 2500
+    },
+    {
+      "id": "r_chai_chapter",
+      "name": "Chai Chapter Café",
+      "cuisines": [
+        "Café",
+        "Beverages",
+        "Snacks"
+      ],
+      "rating": 4.2,
+      "etaMinutes": 20,
+      "costForTwoPaise": 30000,
+      "isOpen": true,
+      "lat": 19.064,
+      "lng": 72.8379,
+      "offers": [],
+      "deliveryFeePaise": 2000
+    },
+    {
+      "id": "r_ninety_nine_box",
+      "name": "Ninety-Nine Meal Box",
+      "cuisines": [
+        "North Indian",
+        "Chinese",
+        "Budget"
+      ],
+      "rating": 4,
+      "etaMinutes": 30,
+      "costForTwoPaise": 20000,
+      "isOpen": true,
+      "lat": 19.0712,
+      "lng": 72.8341,
+      "offers": [
+        "Every box ₹99"
+      ],
+      "deliveryFeePaise": 1500
+    },
+    {
+      "id": "r_amritsari_dhaba",
+      "name": "Amritsari Dhaba Express",
+      "cuisines": [
+        "North Indian",
+        "Punjabi"
+      ],
+      "rating": 4.3,
+      "etaMinutes": 35,
+      "costForTwoPaise": 50000,
+      "isOpen": true,
+      "lat": 19.0598,
+      "lng": 72.8297,
+      "offers": [
+        "Free butter naan above ₹399"
+      ],
+      "deliveryFeePaise": 3500
+    },
+    {
+      "id": "r_wok_street",
+      "name": "Wok Street Indo-Chinese",
+      "cuisines": [
+        "Chinese",
+        "Asian"
+      ],
+      "rating": 4,
+      "etaMinutes": 30,
+      "costForTwoPaise": 35000,
+      "isOpen": true,
+      "lat": 19.0675,
+      "lng": 72.842,
+      "offers": [],
+      "deliveryFeePaise": 3000
+    },
+    {
+      "id": "r_slice_theory",
+      "name": "Slice Theory Pizza",
+      "cuisines": [
+        "Pizza",
+        "Italian",
+        "Fast Food"
+      ],
+      "rating": 4.1,
+      "etaMinutes": 30,
+      "costForTwoPaise": 45000,
+      "isOpen": false,
+      "lat": 19.062,
+      "lng": 72.8445,
+      "offers": [
+        "Opens at 6 PM"
+      ],
+      "deliveryFeePaise": 3000
+    },
+    {
+      "id": "r_kathi_junction",
+      "name": "Kathi Junction Rolls",
+      "cuisines": [
+        "Rolls",
+        "Fast Food"
+      ],
+      "rating": 4.2,
+      "etaMinutes": 25,
+      "costForTwoPaise": 25000,
+      "isOpen": true,
+      "lat": 19.0663,
+      "lng": 72.8287,
+      "offers": [],
+      "deliveryFeePaise": 2500
+    },
+    {
+      "id": "r_egg_station",
+      "name": "Egg Station & Shakes",
+      "cuisines": [
+        "Healthy",
+        "Breakfast",
+        "Beverages"
+      ],
+      "rating": 4.3,
+      "etaMinutes": 25,
+      "costForTwoPaise": 30000,
+      "isOpen": true,
+      "lat": 19.0694,
+      "lng": 72.8301,
+      "offers": [
+        "Free boiled egg above ₹199"
+      ],
+      "deliveryFeePaise": 2500
+    }
+  ]
+}

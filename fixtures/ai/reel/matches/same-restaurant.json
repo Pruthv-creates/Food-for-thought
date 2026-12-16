@@ -1,0 +1,49 @@
+{
+  "outcome": "same_restaurant",
+  "dishName": "Butter Chicken",
+  "restaurantName": "Amritsari Dhaba Express",
+  "confidence": 0.95,
+  "guesses": [],
+  "sameRestaurant": {
+    "restaurant": {
+      "id": "r_amritsari_dhaba",
+      "name": "Amritsari Dhaba Express",
+      "cuisines": [
+        "North Indian",
+        "Punjabi"
+      ],
+      "rating": 4.3,
+      "etaMinutes": 35,
+      "distanceKm": 0.8,
+      "costForTwoPaise": 50000,
+      "isOpen": true,
+      "lat": 19.0598,
+      "lng": 72.8297,
+      "offers": [
+        "Free butter naan above ₹399"
+      ]
+    },
+    "item": {
+      "id": "r_amritsari_dhaba_i05",
+      "restaurantId": "r_amritsari_dhaba",
+      "name": "Butter Chicken",
+      "description": null,
+      "category": "Mains",
+      "pricePaise": 27900,
+      "isVeg": false,
+      "dietTags": [
+        "nonveg"
+      ],
+      "proteinG": null,
+      "kcal": null,
+      "rating": 4.6,
+      "inStock": true
+    },
+    "nearestMatch": false
+  },
+  "nearby": [],
+  "dineout": null,
+  "recipeCart": null,
+  "saveToEatlist": null,
+  "dietNote": null
+}

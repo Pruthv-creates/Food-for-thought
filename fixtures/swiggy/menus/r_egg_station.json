@@ -1,0 +1,232 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_egg_station",
+  "categories": [
+    {
+      "name": "Eggs",
+      "items": [
+        {
+          "id": "r_egg_station_i01",
+          "restaurantId": "r_egg_station",
+          "name": "Masala Omelette (3 eggs)",
+          "description": null,
+          "category": "Eggs",
+          "pricePaise": 9900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": 19,
+          "kcal": 290,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 7
+        },
+        {
+          "id": "r_egg_station_i02",
+          "restaurantId": "r_egg_station",
+          "name": "Egg White Omelette (4 whites)",
+          "description": null,
+          "category": "Eggs",
+          "pricePaise": 10900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": 15,
+          "kcal": 140,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 7
+        },
+        {
+          "id": "r_egg_station_i03",
+          "restaurantId": "r_egg_station",
+          "name": "Egg Bhurji Pav",
+          "description": null,
+          "category": "Eggs",
+          "pricePaise": 11900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": 17,
+          "kcal": 420,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 8
+        },
+        {
+          "id": "r_egg_station_i04",
+          "restaurantId": "r_egg_station",
+          "name": "Boiled Eggs (4 pcs)",
+          "description": null,
+          "category": "Eggs",
+          "pricePaise": 7900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": 25,
+          "kcal": 310,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 4
+        },
+        {
+          "id": "r_egg_station_i06",
+          "restaurantId": "r_egg_station",
+          "name": "Chicken Omelette",
+          "description": null,
+          "category": "Eggs",
+          "pricePaise": 14900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": 30,
+          "kcal": 380,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 9
+        }
+      ]
+    },
+    {
+      "name": "Meals",
+      "items": [
+        {
+          "id": "r_egg_station_i05",
+          "restaurantId": "r_egg_station",
+          "name": "Anda Curry Rice",
+          "description": null,
+          "category": "Meals",
+          "pricePaise": 14900,
+          "isVeg": false,
+          "dietTags": [
+            "egg"
+          ],
+          "proteinG": 20,
+          "kcal": 560,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 10
+        }
+      ]
+    },
+    {
+      "name": "Toasts",
+      "items": [
+        {
+          "id": "r_egg_station_i07",
+          "restaurantId": "r_egg_station",
+          "name": "Peanut Butter Toast",
+          "description": null,
+          "category": "Toasts",
+          "pricePaise": 8900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 12,
+          "kcal": 350,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 5
+        },
+        {
+          "id": "r_egg_station_i08",
+          "restaurantId": "r_egg_station",
+          "name": "Paneer Bhurji Toast",
+          "description": null,
+          "category": "Toasts",
+          "pricePaise": 12900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 18,
+          "kcal": 390,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 7
+        }
+      ]
+    },
+    {
+      "name": "Shakes",
+      "items": [
+        {
+          "id": "r_egg_station_i09",
+          "restaurantId": "r_egg_station",
+          "name": "Banana Oats Protein Shake",
+          "description": null,
+          "category": "Shakes",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 24,
+          "kcal": 380,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 5
+        },
+        {
+          "id": "r_egg_station_i10",
+          "restaurantId": "r_egg_station",
+          "name": "Chocolate Whey Shake",
+          "description": null,
+          "category": "Shakes",
+          "pricePaise": 16900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": 30,
+          "kcal": 290,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 5
+        },
+        {
+          "id": "r_egg_station_i11",
+          "restaurantId": "r_egg_station",
+          "name": "Soy Milk Protein Smoothie",
+          "description": null,
+          "category": "Shakes",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "vegan"
+          ],
+          "proteinG": 18,
+          "kcal": 260,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 5
+        },
+        {
+          "id": "r_egg_station_i12",
+          "restaurantId": "r_egg_station",
+          "name": "Sattu Cooler",
+          "description": null,
+          "category": "Shakes",
+          "pricePaise": 6900,
+          "isVeg": true,
+          "dietTags": [
+            "veg",
+            "vegan"
+          ],
+          "proteinG": 10,
+          "kcal": 180,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 3
+        }
+      ]
+    }
+  ]
+}

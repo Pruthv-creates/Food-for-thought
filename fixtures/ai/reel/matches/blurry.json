@@ -1,0 +1,17 @@
+{
+  "outcome": "unsure",
+  "dishName": "Biryani",
+  "restaurantName": null,
+  "confidence": 0.3,
+  "guesses": [
+    "Biryani",
+    "Dal Khichdi",
+    "Chole Rice"
+  ],
+  "sameRestaurant": null,
+  "nearby": [],
+  "dineout": null,
+  "recipeCart": null,
+  "saveToEatlist": null,
+  "dietNote": null
+}

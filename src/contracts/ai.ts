@@ -14,22 +14,26 @@ export const ClarifyingQuestion = z.object({
 export const ConstraintCard = z.object({
   people: z.number().int().min(1).max(40).nullable(),
   budgetTotalPaise: Paise.nullable(),
+  /** Set when the student gave a per-head budget ("₹150 each"). The total is then this × people (D-016). */
+  budgetPerPersonPaise: Paise.nullable().default(null),
   /** Always true: budgets include delivery, platform fee and taxes. */
   budgetIncludesFees: z.literal(true),
   diet: z.array(Diet),
   proteinPreference: z.enum(["high", "normal"]),
+  /** Allergies and ingredients to avoid ("no onion"). */
   allergies: z.array(z.string()),
-  deliverBy: z.string().nullable(), // "20:00" local time, or null
+  deliverBy: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).nullable(), // "20:00" IST, or null
   deliverTo: z.enum(["hostel_gate", "drop_point", "college_gate", "other"]),
   cuisineHints: z.array(z.string()),
+  /** Names of the fields above that the student did not give. */
   missing: z.array(z.string()),
   clarifyingQuestion: ClarifyingQuestion.optional(),
 });
 export type ConstraintCard = z.infer<typeof ConstraintCard>;
 
 export const ConciergeParseRequest = z.object({
-  message: z.string().min(1).max(500),
-  history: z.array(z.object({ role: z.enum(["user", "assistant"]), text: z.string() })).max(20).default([]),
+  message: z.string().trim().min(1).max(500),
+  history: z.array(z.object({ role: z.enum(["user", "assistant"]), text: z.string().max(500) })).max(20).default([]),
 });
 
 export const PersonShare = z.object({
@@ -51,10 +55,22 @@ export const ConciergeProposal = z.object({
   confirmToken: z.string().nullable(),
   bestUnderBudget: Cart.nullable().default(null),
   cheapestThatFits: Cart.nullable().default(null),
+  /** Details the cart does not carry (diet tags, protein) for every dish in the carts above (D-018). */
+  dishes: z.array(MenuItem).default([]),
+  restaurants: z.array(Restaurant).default([]),
+  /** Things the student should know: an assumed diet, unlisted protein, allergy advice. */
+  notes: z.array(z.string()).default([]),
+  /** too_late only: the earliest "HH:MM" IST we can deliver by. */
+  earliestBy: z.string().nullable().default(null),
 });
 export type ConciergeProposal = z.infer<typeof ConciergeProposal>;
 
-export const ConciergePlanRequest = z.object({ constraints: ConstraintCard });
+export const ConciergePlanRequest = z.object({
+  constraints: ConstraintCard,
+  /** Replace one dish in the current cart instead of planning again. `seen`: dishes already offered (D-018). */
+  swap: z.object({ itemId: z.string().min(1).max(80), seen: z.array(z.string().max(80)).max(50).default([]) }).optional(),
+});
+export type ConciergePlanRequest = z.infer<typeof ConciergePlanRequest>;
 
 export const ReelOutcome = z.enum(["same_restaurant", "nearby_match", "dineout", "recipe", "no_food", "unsure"]);
 export type ReelOutcome = z.infer<typeof ReelOutcome>;
@@ -66,10 +82,17 @@ export const ReelMatch = z.object({
   confidence: z.number().min(0).max(1),
   guesses: z.array(z.string()).max(3),
   sameRestaurant: z.object({ restaurant: Restaurant, item: MenuItem, nearestMatch: z.boolean() }).nullable(),
-  nearby: z.array(z.object({ restaurant: Restaurant, item: MenuItem })),
+  /** Sorted by price, at most 5. `nearestMatch`: similar, but not the dish in the reel (D-019). */
+  nearby: z.array(z.object({ restaurant: Restaurant, item: MenuItem, nearestMatch: z.boolean().default(false) })),
   dineout: z.object({ restaurant: DineoutRestaurant, slots: z.array(DineoutSlot) }).nullable(),
+  /** totalPaise includes deliveryFeePaise. `missing`: ingredients Instamart does not have (D-019). */
   recipeCart: z
-    .object({ items: z.array(z.object({ product: InstamartProduct, quantity: z.number().int() })), totalPaise: Paise })
+    .object({
+      items: z.array(z.object({ product: InstamartProduct, quantity: z.number().int() })),
+      totalPaise: Paise,
+      deliveryFeePaise: Paise.default(0),
+      missing: z.array(z.string()).default([]),
+    })
     .nullable(),
   saveToEatlist: z.object({ name: z.string(), city: z.string().nullable() }).nullable(),
   dietNote: z.string().nullable(),
@@ -77,9 +100,13 @@ export const ReelMatch = z.object({
 export type ReelMatch = z.infer<typeof ReelMatch>;
 
 export const ReelTextRequest = z.object({
-  link: z.string().url().optional(),
+  /** Never opened by the server: without a caption it gives `unsure` (D-019). */
+  link: z.string().url().max(2000).optional(),
   caption: z.string().max(2000).optional(),
+  /** A tapped guess or a typed dish name. Skips the AI (D-019). */
+  dish: z.string().trim().min(2).max(80).optional(),
 });
+export type ReelTextRequest = z.infer<typeof ReelTextRequest>;
 
 export const EvalRun = z.object({
   id: z.string(),

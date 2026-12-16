@@ -1,0 +1,77 @@
+{
+  "_note": "Recorded extractions for the concierge parser. `extraction` is what the AI should report (omitted fields are null/empty); `expect` is checked against the final card.",
+  "cases": [
+    {
+      "id": "bare-8-baje-morning",
+      "message": "8 baje tak 2 logon ka khana, 300",
+      "extraction": {
+        "people": 2,
+        "budgetRupees": 300,
+        "deliverHour": 8
+      },
+      "expect": {
+        "deliverBy": "20:00"
+      }
+    },
+    {
+      "id": "bare-9-baje-early",
+      "message": "9 baje tak poha for 1, 80 rupees",
+      "now": "2026-12-15T07:30:00+05:30",
+      "extraction": {
+        "people": 1,
+        "budgetRupees": 80,
+        "deliverHour": 9,
+        "cuisines": [
+          "poha"
+        ]
+      },
+      "expect": {
+        "deliverBy": "09:00"
+      }
+    },
+    {
+      "id": "in-an-hour",
+      "message": "pizza for 3 in an hour, 900",
+      "now": "2026-12-15T19:15:00+05:30",
+      "extraction": {
+        "people": 3,
+        "budgetRupees": 900,
+        "deliverInMinutes": 60,
+        "cuisines": [
+          "pizza"
+        ]
+      },
+      "expect": {
+        "deliverBy": "20:15"
+      }
+    },
+    {
+      "id": "saade-aath",
+      "message": "raat saade aath baje tak 4 logon ka dinner, 600",
+      "extraction": {
+        "people": 4,
+        "budgetRupees": 600,
+        "deliverHour": 8,
+        "deliverMinute": 30,
+        "meridiem": "pm"
+      },
+      "expect": {
+        "deliverBy": "20:30"
+      }
+    },
+    {
+      "id": "paune-ek",
+      "message": "paune ek baje lunch for 2, 250 rupees",
+      "extraction": {
+        "people": 2,
+        "budgetRupees": 250,
+        "deliverHour": 12,
+        "deliverMinute": 45,
+        "meridiem": "pm"
+      },
+      "expect": {
+        "deliverBy": "12:45"
+      }
+    }
+  ]
+}

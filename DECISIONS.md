@@ -12,6 +12,7 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 4. Never delete or rewrite old entries. Supersede them with a new entry that references the old ID.
 5. Keep entries short: one line per field.
 6. **Git is human-only.** AI tools never commit, push, merge, rebase, tag or create branches, and never appear as author, co-author or in a Co-Authored-By trailer. They list changed files and suggest a commit message; a human commits.
+7. **Only Pruthvi merges.** Team members raise PRs into `test`; nobody else merges a PR or pushes to `test`/`main`.
 
 ## Entry template
 
@@ -139,6 +140,70 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Affects: every prompt, AGENTS.md, CLAUDE.md, GEMINI.md
 - Approved by: Pruthvi
 
+### D-014 · Only Pruthvi merges
+- Date: 2026-12-14
+- Status: Accepted
+- Area: Shared
+- Changed by: Pruthvi
+- Decision: Aayush, Shreyas and Arpita push only to their own feature branch and raise a pull request into `test`. Only Pruthvi reviews and merges PRs into `test`, and merges `test` into `main`. Nobody pushes directly to `test` or `main`.
+- Why: one integration owner avoids broken `test` and conflicting merges before the demo.
+- Affects: every prompt, README, PRD section 10, GitHub branch protection
+- Approved by: Pruthvi
+
+### D-015 · Swiggy gateway mock mode: additions to contracts and paths
+- Date: 2026-12-15
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: `src/contracts/swiggy.ts` gains `OrderListQuery`, `DineoutSearchQuery`, `DineoutSlotsQuery`, `InstamartSearchQuery`, `InstamartCartRequest` and `InstamartCart` (additive only, no existing field changed). New path `DELETE /api/swiggy/coupons/apply` removes the coupon. `getGateway(persona)` takes the persona, because each persona has its own cart and orders. `/api/swiggy/status` returns `tools: {}` (the contract's record form) and not `[]`. Lat/lng default to CAMPUS_LAT/LNG when omitted. Optional env `SWIGGY_MOCK_TIME_SCALE` speeds up mock tracking for the video.
+- Alternatives considered: Route-local schemas (they would drift from the client); a coupon "remove" via an empty code (needs a contract change to `ApplyCouponRequest`).
+- Why: Every PRD 8.1 route needs a validated query or body. The Instamart recipe cart had no response shape. The checkout UI needs to remove a coupon.
+- Affects: src/contracts/swiggy.ts, src/lib/swiggy/**, src/app/api/swiggy/**, fixtures/swiggy/**. Shreyas (checkout: use `Cart`, `Order`, `OrderTrack` from the gateway), Aayush (home, swipe), Arpita (dish ranking, Wrapped history).
+- Approved by: Pruthvi
+
+### D-016 · AI provider, parser split and concierge contract additions
+- Date: 2026-12-15
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: Follows D-002: Gemini by default, Claude by env, model id only from `AI_MODEL`. Adds the official SDKs `@google/genai` (needs Node 22+) and `@anthropic-ai/sdk`. Adds `AI_PROVIDER=stub`, which replays recorded answers without a key. The LLM only extracts what was said; code does the budget maths, clock times, `missing` and the clarifying question. `ConstraintCard` gains `budgetPerPersonPaise` (nullable, default null). `deliverBy` stays "HH:MM" IST as the contract already had it, not a full ISO time as in the P3.3 prompt. History texts are capped at 500 characters. `temperature` is sent to Gemini only, because current Claude models reject it.
+- Alternatives considered: Letting the LLM fill the whole card (its arithmetic and "8 baje" handling would vary between runs and models); calling the provider HTTP APIs without SDKs.
+- Why: The same sentence gives the same card on either provider. A per-head budget must survive until the number of people is known.
+- Affects: src/lib/ai/**, src/contracts/ai.ts, package.json, .env.example. Everyone runs `npm install` after pulling.
+- Approved by: Pruthvi
+
+### D-017 · Groq as the backup AI
+- Date: 2026-12-15
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: With `GROQ_API_KEY` and `GROQ_MODEL` set, a Gemini call that is rate limited, unavailable or slower than 8 s is answered by Groq instead. `AI_PROVIDER=groq` uses Groq only. Adds the official SDK `groq-sdk`. Text goes to `GROQ_MODEL` (`openai/gpt-oss-120b`), images to `GROQ_VISION_MODEL` (`qwen/qwen3.8-27b`, a Groq preview model, so check it before the demo). Our Groq account allows 100 requests a day and 8,000 tokens a minute per model, so it is a backup, not the main AI.
+- Alternatives considered: `qwen/qwen3.8-27b` for text too (it misread budgets and often broke the schema); a second Gemini model (most of them were overloaded at the same time); longer retries (the student waits over a minute).
+- Why: On 15 Dec Gemini returned 503 for many requests across several models.
+- Affects: src/lib/ai/**, package.json, .env.example. When the backup answers, the student's sentence goes to Groq.
+- Approved by: Pruthvi
+
+### D-018 · Concierge planning: contract additions and rules that differ from the P3.4 prompt
+- Date: 2026-12-15
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: `ConciergeProposal` gains `dishes`, `restaurants`, `notes` and `earliestBy`; `ConciergePlanRequest` gains an optional `swap` (additive, with defaults). Rules: (1) the model only returns dish ids and quantities; the explanation is written by code from the cart, because a sentence from the model could name a dish or price that does not exist. (2) If five swaps are not enough, the cheapest possible cart is tried before saying `over_budget`. (3) If the AI is unavailable, code picks from the same filtered dishes. (4) `confirmToken` is the gateway cart's own token (15 minutes, not 10), so there is one token for every checkout. (5) One full meal per person, no sides or drinks. (6) No diet given means veg, and the student is told. (7) Planning replaces the persona's current cart. (8) Onion, garlic and potato are avoided by choosing Jain dishes, because menus rarely list them. (9) Mock orders now arrive at the restaurant's listed ETA.
+- Alternatives considered: A separate concierge token; letting the model write the explanation; a deterministic-only planner.
+- Why: PRD tests T9 to T12 must hold whatever the model answers.
+- Affects: src/contracts/ai.ts, src/lib/ai/**, src/app/api/ai/concierge/**, src/components/ai/**, MockGateway tracking times. Shreyas: `/ask` shows its own order status until `/orders/[id]` exists.
+- Approved by: pending (Pruthvi)
+
+### D-019 · Reel to Order: contract additions and rules that differ from the P3.5 prompt
+- Date: 2026-12-16
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: `ReelMatch.nearby[]` gains `nearestMatch`, `recipeCart` gains `deliveryFeePaise` and `missing`, and `ReelTextRequest` gains `dish` (additive, with defaults). Rules: (1) The model reports one `subject` (dish, recipe, place, not_food) instead of three booleans, because the booleans contradicted each other on real images. (2) `dish` is for a tapped guess or a typed name and skips the AI. (3) Links are never opened: a link without a caption gives `unsure`. (4) Thresholds: confidence 0.6 and same name 0.7 as in the prompt; a restaurant in another city needs 0.9; a dish between 0.4 and 0.7 is shown as "nearest match", below that not at all. (5) A closed restaurant is still `same_restaurant`, with open alternatives in `nearby`. (6) Recipes follow the student's diet too: meat becomes paneer (tofu for vegan), and onion, garlic and similar are left out for Jain. (7) A dine-in place that is not on Dineout gets the closest alternative, and the original goes to `saveToEatlist`. (8) The diet comes from the persona until `/api/me` exists. (9) Six demo images instead of three, one per fixture, so the real model can be tested on every outcome.
+- Alternatives considered: Three booleans as in the prompt; opening the link on the server (Instagram blocks it, and fetching any address a user sends is a security risk).
+- Why: PRD tests T13 and T14 must hold on both Gemini and Groq.
+- Affects: src/contracts/ai.ts, src/lib/ai/**, src/app/api/ai/reel/**, fixtures/ai/reel/**, public/demo-reels/**. Aayush (P1.6): see fixtures/ai/reel/README.md.
+- Approved by: pending (Pruthvi)
 ### D-020 · Design system palette, tokens, and UI primitives
 - Date: 2026-12-16
 - Status: Proposed

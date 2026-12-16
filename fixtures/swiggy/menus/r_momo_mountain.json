@@ -1,0 +1,235 @@
+{
+  "_note": "mock data: fictional restaurants and prices for the Swiggy Campus prototype. Not real Swiggy data.",
+  "restaurantId": "r_momo_mountain",
+  "categories": [
+    {
+      "name": "Steamed",
+      "items": [
+        {
+          "id": "r_momo_mountain_i01",
+          "restaurantId": "r_momo_mountain",
+          "name": "Veg Steamed Momos (8 pcs)",
+          "description": null,
+          "category": "Steamed",
+          "pricePaise": 10900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_momo_mountain_i02",
+          "restaurantId": "r_momo_mountain",
+          "name": "Paneer Steamed Momos (8 pcs)",
+          "description": null,
+          "category": "Steamed",
+          "pricePaise": 13900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_momo_mountain_i03",
+          "restaurantId": "r_momo_mountain",
+          "name": "Chicken Steamed Momos (8 pcs)",
+          "description": null,
+          "category": "Steamed",
+          "pricePaise": 14900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.5,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_momo_mountain_i09",
+          "restaurantId": "r_momo_mountain",
+          "name": "Corn Cheese Momos (8 pcs)",
+          "description": null,
+          "category": "Steamed",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4,
+          "inStock": true,
+          "prepMinutes": 12
+        }
+      ]
+    },
+    {
+      "name": "Fried",
+      "items": [
+        {
+          "id": "r_momo_mountain_i04",
+          "restaurantId": "r_momo_mountain",
+          "name": "Veg Fried Momos (8 pcs)",
+          "description": null,
+          "category": "Fried",
+          "pricePaise": 12900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 14
+        },
+        {
+          "id": "r_momo_mountain_i05",
+          "restaurantId": "r_momo_mountain",
+          "name": "Chicken Fried Momos (8 pcs)",
+          "description": null,
+          "category": "Fried",
+          "pricePaise": 16900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 14
+        },
+        {
+          "id": "r_momo_mountain_i06",
+          "restaurantId": "r_momo_mountain",
+          "name": "Chicken Kurkure Momos (8 pcs)",
+          "description": null,
+          "category": "Fried",
+          "pricePaise": 18900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 15
+        }
+      ]
+    },
+    {
+      "name": "Tandoori",
+      "items": [
+        {
+          "id": "r_momo_mountain_i07",
+          "restaurantId": "r_momo_mountain",
+          "name": "Veg Tandoori Momos (8 pcs)",
+          "description": null,
+          "category": "Tandoori",
+          "pricePaise": 15900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 16
+        },
+        {
+          "id": "r_momo_mountain_i08",
+          "restaurantId": "r_momo_mountain",
+          "name": "Chicken Tandoori Momos (8 pcs)",
+          "description": null,
+          "category": "Tandoori",
+          "pricePaise": 18900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.4,
+          "inStock": true,
+          "prepMinutes": 16
+        }
+      ]
+    },
+    {
+      "name": "Soups",
+      "items": [
+        {
+          "id": "r_momo_mountain_i10",
+          "restaurantId": "r_momo_mountain",
+          "name": "Veg Thukpa",
+          "description": null,
+          "category": "Soups",
+          "pricePaise": 14900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.1,
+          "inStock": true,
+          "prepMinutes": 12
+        },
+        {
+          "id": "r_momo_mountain_i11",
+          "restaurantId": "r_momo_mountain",
+          "name": "Chicken Thukpa",
+          "description": null,
+          "category": "Soups",
+          "pricePaise": 17900,
+          "isVeg": false,
+          "dietTags": [
+            "nonveg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.3,
+          "inStock": true,
+          "prepMinutes": 12
+        }
+      ]
+    },
+    {
+      "name": "Platters",
+      "items": [
+        {
+          "id": "r_momo_mountain_i12",
+          "restaurantId": "r_momo_mountain",
+          "name": "Veg Momo Platter (16 pcs)",
+          "description": null,
+          "category": "Platters",
+          "pricePaise": 22900,
+          "isVeg": true,
+          "dietTags": [
+            "veg"
+          ],
+          "proteinG": null,
+          "kcal": null,
+          "rating": 4.2,
+          "inStock": true,
+          "prepMinutes": 18
+        }
+      ]
+    }
+  ]
+}
