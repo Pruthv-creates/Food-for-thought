@@ -193,3 +193,14 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: PRD tests T9 to T12 must hold whatever the model answers.
 - Affects: src/contracts/ai.ts, src/lib/ai/**, src/app/api/ai/concierge/**, src/components/ai/**, MockGateway tracking times. Shreyas: `/ask` shows its own order status until `/orders/[id]` exists.
 - Approved by: pending (Pruthvi)
+
+### D-019 · Reel to Order: contract additions and rules that differ from the P3.5 prompt
+- Date: 2026-12-16
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: `ReelMatch.nearby[]` gains `nearestMatch`, `recipeCart` gains `deliveryFeePaise` and `missing`, and `ReelTextRequest` gains `dish` (additive, with defaults). Rules: (1) The model reports one `subject` (dish, recipe, place, not_food) instead of three booleans, because the booleans contradicted each other on real images. (2) `dish` is for a tapped guess or a typed name and skips the AI. (3) Links are never opened: a link without a caption gives `unsure`. (4) Thresholds: confidence 0.6 and same name 0.7 as in the prompt; a restaurant in another city needs 0.9; a dish between 0.4 and 0.7 is shown as "nearest match", below that not at all. (5) A closed restaurant is still `same_restaurant`, with open alternatives in `nearby`. (6) Recipes follow the student's diet too: meat becomes paneer (tofu for vegan), and onion, garlic and similar are left out for Jain. (7) A dine-in place that is not on Dineout gets the closest alternative, and the original goes to `saveToEatlist`. (8) The diet comes from the persona until `/api/me` exists. (9) Six demo images instead of three, one per fixture, so the real model can be tested on every outcome.
+- Alternatives considered: Three booleans as in the prompt; opening the link on the server (Instagram blocks it, and fetching any address a user sends is a security risk).
+- Why: PRD tests T13 and T14 must hold on both Gemini and Groq.
+- Affects: src/contracts/ai.ts, src/lib/ai/**, src/app/api/ai/reel/**, fixtures/ai/reel/**, public/demo-reels/**. Aayush (P1.6): see fixtures/ai/reel/README.md.
+- Approved by: pending (Pruthvi)

@@ -1,0 +1,91 @@
+{
+  "outcome": "recipe",
+  "dishName": "Paneer Bhurji",
+  "restaurantName": null,
+  "confidence": 0.95,
+  "guesses": [],
+  "sameRestaurant": null,
+  "nearby": [],
+  "dineout": null,
+  "recipeCart": {
+    "items": [
+      {
+        "product": {
+          "id": "im_04",
+          "name": "Malai Paneer",
+          "pricePaise": 9500,
+          "quantityLabel": "200 g",
+          "inStock": true
+        },
+        "quantity": 1
+      },
+      {
+        "product": {
+          "id": "im_25",
+          "name": "Onions",
+          "pricePaise": 3500,
+          "quantityLabel": "1 kg",
+          "inStock": true
+        },
+        "quantity": 1
+      },
+      {
+        "product": {
+          "id": "im_24",
+          "name": "Tomatoes",
+          "pricePaise": 3200,
+          "quantityLabel": "500 g",
+          "inStock": true
+        },
+        "quantity": 1
+      },
+      {
+        "product": {
+          "id": "im_27",
+          "name": "Capsicum (Green)",
+          "pricePaise": 3000,
+          "quantityLabel": "250 g",
+          "inStock": true
+        },
+        "quantity": 1
+      },
+      {
+        "product": {
+          "id": "im_32",
+          "name": "Ginger",
+          "pricePaise": 2000,
+          "quantityLabel": "100 g",
+          "inStock": true
+        },
+        "quantity": 1
+      },
+      {
+        "product": {
+          "id": "im_39",
+          "name": "Garam Masala",
+          "pricePaise": 7000,
+          "quantityLabel": "100 g",
+          "inStock": true
+        },
+        "quantity": 1
+      },
+      {
+        "product": {
+          "id": "im_31",
+          "name": "Coriander",
+          "pricePaise": 1500,
+          "quantityLabel": "100 g",
+          "inStock": true
+        },
+        "quantity": 1
+      }
+    ],
+    "totalPaise": 29700,
+    "deliveryFeePaise": 0,
+    "missing": [
+      "kasuri methi"
+    ]
+  },
+  "saveToEatlist": null,
+  "dietNote": null
+}

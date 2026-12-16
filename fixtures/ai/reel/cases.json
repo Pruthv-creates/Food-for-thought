@@ -1,0 +1,193 @@
+{
+  "_note": "Mock reels drawn by us: fictional accounts and places. `extraction` is what the AI should report, `expect` is checked against the final ReelMatch. matches/<id>.json holds the full answer, recorded by tests/unit/ai/reel.test.ts.",
+  "cases": [
+    {
+      "id": "same-restaurant",
+      "image": "public/demo-reels/same-restaurant.jpg",
+      "imageSha256": "ba736b069595a5befb4324c64f7ddae017763a6a40cb785a64ffdf92eaecc747",
+      "about": "Butter chicken. The caption names a restaurant that delivers to campus (T13).",
+      "persona": "kabir",
+      "extraction": {
+        "subject": "dish",
+        "dishName": "Butter Chicken",
+        "dishKind": "nonveg",
+        "cuisine": "North Indian",
+        "visibleText": "BUTTER CHICKEN worth every calorie. Amritsari Dhaba Express, Bandra West",
+        "restaurantName": "Amritsari Dhaba Express",
+        "locationText": "Bandra West",
+        "city": "Mumbai",
+        "ingredients": [],
+        "guesses": [
+          "Butter Chicken",
+          "Chicken Tikka Masala",
+          "Kadai Chicken"
+        ],
+        "confidence": 0.95
+      },
+      "expect": {
+        "outcome": "same_restaurant",
+        "sameRestaurant": {
+          "restaurant": {
+            "name": "Amritsari Dhaba Express"
+          },
+          "item": {
+            "name": "Butter Chicken"
+          },
+          "nearestMatch": false
+        },
+        "saveToEatlist": null,
+        "dietNote": null
+      }
+    },
+    {
+      "id": "far-city",
+      "image": "public/demo-reels/delhi-chole-bhature.jpg",
+      "imageSha256": "b7fef2439c395d86beea5e5cdd2bfc000a05dc7cbd397ce908f1d9f623b962cb",
+      "about": "Chole bhature from a shop in Delhi (T14).",
+      "persona": "kabir",
+      "extraction": {
+        "subject": "dish",
+        "dishName": "Chole Bhature",
+        "dishKind": "veg",
+        "cuisine": "North Indian",
+        "visibleText": "Delhi's fluffiest CHOLE BHATURE. Chandni Halwai Corner, Chandni Chowk, Delhi",
+        "restaurantName": "Chandni Halwai Corner",
+        "locationText": "Chandni Chowk, Delhi",
+        "city": "Delhi",
+        "ingredients": [],
+        "guesses": [
+          "Chole Bhature"
+        ],
+        "confidence": 0.95
+      },
+      "expect": {
+        "outcome": "nearby_match",
+        "sameRestaurant": null,
+        "saveToEatlist": {
+          "name": "Chandni Halwai Corner",
+          "city": "Delhi"
+        }
+      }
+    },
+    {
+      "id": "recipe",
+      "image": "public/demo-reels/recipe-paneer-bhurji.jpg",
+      "imageSha256": "4c8b48c05d973296877e98b3269b4bb2f6241039700c1b36c4a5ccc299a3cb7f",
+      "about": "A recipe with an ingredient list. Instamart has no kasuri methi.",
+      "persona": "kabir",
+      "extraction": {
+        "subject": "recipe",
+        "dishName": "Paneer Bhurji",
+        "dishKind": "veg",
+        "cuisine": "North Indian",
+        "visibleText": "10-MIN PANEER BHURJI hostel recipe. You need: paneer, 2 onions, 2 tomatoes, 1 capsicum, ginger, garam masala, kasuri methi, coriander",
+        "restaurantName": null,
+        "locationText": null,
+        "city": null,
+        "ingredients": [
+          "paneer",
+          "onion",
+          "tomato",
+          "capsicum",
+          "ginger",
+          "garam masala",
+          "kasuri methi",
+          "coriander"
+        ],
+        "guesses": [
+          "Paneer Bhurji"
+        ],
+        "confidence": 0.95
+      },
+      "expect": {
+        "outcome": "recipe",
+        "recipeCart": {
+          "missing": [
+            "kasuri methi"
+          ]
+        }
+      }
+    },
+    {
+      "id": "cafe-dine-in",
+      "image": "public/demo-reels/rooftop-cafe.jpg",
+      "imageSha256": "996da51cec9e27a242ec4ff53a69a0e44be7bc60d0bf9636e27ad98734666ccf",
+      "about": "A rooftop café to visit, no particular dish.",
+      "persona": "kabir",
+      "extraction": {
+        "subject": "place",
+        "dishName": null,
+        "dishKind": "unknown",
+        "cuisine": "Café",
+        "visibleText": "Sunset date spot you need to visit. Rooftop Riff Café, Khar. Go at 5 PM for the view",
+        "restaurantName": "Rooftop Riff Café",
+        "locationText": "Khar",
+        "city": "Mumbai",
+        "ingredients": [],
+        "guesses": [],
+        "confidence": 0.9
+      },
+      "expect": {
+        "outcome": "dineout",
+        "dineout": {
+          "restaurant": {
+            "name": "Rooftop Riff Café"
+          }
+        },
+        "saveToEatlist": null
+      }
+    },
+    {
+      "id": "not-food",
+      "image": "public/demo-reels/not-food.jpg",
+      "imageSha256": "0426f9190ab893da57bae35da9d502d8e6d28ed0e6dcee533d373bddf1111941",
+      "about": "Cleaning white sneakers.",
+      "persona": "kabir",
+      "extraction": {
+        "subject": "not_food",
+        "dishName": null,
+        "dishKind": "unknown",
+        "cuisine": null,
+        "visibleText": "Cleaning my white sneakers in 5 minutes. Toothbrush + baking soda. That's it.",
+        "restaurantName": null,
+        "locationText": null,
+        "city": null,
+        "ingredients": [],
+        "guesses": [],
+        "confidence": 0.95
+      },
+      "expect": {
+        "outcome": "no_food",
+        "dishName": null,
+        "nearby": []
+      }
+    },
+    {
+      "id": "blurry",
+      "image": "public/demo-reels/blurry.jpg",
+      "imageSha256": "3c0f8ac6d3909ad13d1af92bb8faddebf41818ced5e0c699062d9e3ce64b6432",
+      "about": "Too blurry to name the dish.",
+      "persona": "kabir",
+      "extraction": {
+        "subject": "dish",
+        "dishName": "Biryani",
+        "dishKind": "unknown",
+        "cuisine": null,
+        "visibleText": "omg this",
+        "restaurantName": null,
+        "locationText": null,
+        "city": null,
+        "ingredients": [],
+        "guesses": [
+          "Biryani",
+          "Dal Khichdi",
+          "Chole Rice"
+        ],
+        "confidence": 0.3
+      },
+      "expect": {
+        "outcome": "unsure"
+      }
+    }
+  ]
+}

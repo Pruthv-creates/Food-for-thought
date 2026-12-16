@@ -82,10 +82,17 @@ export const ReelMatch = z.object({
   confidence: z.number().min(0).max(1),
   guesses: z.array(z.string()).max(3),
   sameRestaurant: z.object({ restaurant: Restaurant, item: MenuItem, nearestMatch: z.boolean() }).nullable(),
-  nearby: z.array(z.object({ restaurant: Restaurant, item: MenuItem })),
+  /** Sorted by price, at most 5. `nearestMatch`: similar, but not the dish in the reel (D-019). */
+  nearby: z.array(z.object({ restaurant: Restaurant, item: MenuItem, nearestMatch: z.boolean().default(false) })),
   dineout: z.object({ restaurant: DineoutRestaurant, slots: z.array(DineoutSlot) }).nullable(),
+  /** totalPaise includes deliveryFeePaise. `missing`: ingredients Instamart does not have (D-019). */
   recipeCart: z
-    .object({ items: z.array(z.object({ product: InstamartProduct, quantity: z.number().int() })), totalPaise: Paise })
+    .object({
+      items: z.array(z.object({ product: InstamartProduct, quantity: z.number().int() })),
+      totalPaise: Paise,
+      deliveryFeePaise: Paise.default(0),
+      missing: z.array(z.string()).default([]),
+    })
     .nullable(),
   saveToEatlist: z.object({ name: z.string(), city: z.string().nullable() }).nullable(),
   dietNote: z.string().nullable(),
@@ -93,9 +100,13 @@ export const ReelMatch = z.object({
 export type ReelMatch = z.infer<typeof ReelMatch>;
 
 export const ReelTextRequest = z.object({
-  link: z.string().url().optional(),
+  /** Never opened by the server: without a caption it gives `unsure` (D-019). */
+  link: z.string().url().max(2000).optional(),
   caption: z.string().max(2000).optional(),
+  /** A tapped guess or a typed dish name. Skips the AI (D-019). */
+  dish: z.string().trim().min(2).max(80).optional(),
 });
+export type ReelTextRequest = z.infer<typeof ReelTextRequest>;
 
 export const EvalRun = z.object({
   id: z.string(),
