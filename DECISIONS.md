@@ -312,3 +312,82 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: With the shell, the text box on `/ask` was hidden behind the bottom nav.
 - Affects: src/lib/client/**, src/components/shell/**, src/app/(student)/**, src/app/evals, src/components/ai/**. Everyone: use `useApi("key", ...)` without the persona in the key.
 - Approved by: pending (Pruthvi)
+
+### D-025 · The Concierge and the reels use the saved diet
+- Date: 2026-12-17
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: Changes D-018 rule 6 ("no diet given means veg"). When a request names no diet, `/ask` puts the diet from the profile on the card, where the student sees it and can change it before ordering. Rules: (1) What the student says always wins. A craving that names meat or egg counts as saying it, and the card points out that the profile says something else. (2) A saved veg, Jain or vegan diet applies to the whole group, because others can eat that too. A saved egg or non-veg diet applies only to an order for one; a group stays veg. (3) This is done in the browser, because onboarding changes live there until `/api/me` exists. The plan API is unchanged and still falls back to veg. (4) `ReelTextRequest` gains an optional `diet`, also as a form field, so reels follow a changed profile too.
+- Alternatives considered: Deciding on the server from the persona (it would ignore a diet changed in onboarding); applying it silently (the student could not see or correct it).
+- Why: Meera is Jain, and her order for "dinner for 4" could contain onion and garlic.
+- Affects: src/lib/ai/concierge/card.ts, src/components/ai/**, src/contracts/ai.ts, src/app/api/ai/reel, src/lib/client/hooks.ts (`loadProfile`)
+- Approved by: pending (Pruthvi)
+
+### D-026 · Voice input for the Concierge (new feature F25)
+- Date: 2026-12-17
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, requested by Pruthvi
+- Decision: Not in the original PRD: Pruthvi decided to add it. (Rule 6 and the privacy part are changed by D-029.) Students can tap and speak on `/ask`. Rules: (1) Speech becomes text with the browser's own recogniser (Web Speech API): free, no key, live text, and none of our AI quota. (2) When the student stops talking the request is sent, and if people and budget are known the search starts without a tap. Typed requests keep the "Find food" step. (3) Voice never places an order; "Place order" always needs a tap. (4) The default language is Hindi or Hinglish (`hi-IN`), which also understands English words; English (`en-IN`) is one tap away and is remembered. (5) Hindi speech arrives in Devanagari, so the per-person rule, the ingredient names and the medical refusal now know that script too. (6) Where the browser has no recogniser (Firefox), the mic is not shown. (7) The microphone needs `https` or `localhost`.
+- Alternatives considered: Recording audio and sending it to Groq Whisper or Gemini (works in every browser, but adds seconds, uses the free quota, and student audio would reach our server). It stays the fallback if browser recognition proves weak in the demo.
+- Why: Nobody types the exact number of people, budget, diet and time, but everybody can say it.
+- Affects: src/components/ai/**, src/lib/ai/concierge/parse.ts, src/lib/ai/guardrails, fixtures/ai/parse/voice.json, PRD.md (F25, 5.2, 9, T24, T25), PROMPTS.md (P3.7)
+- Approved by: Pruthvi (asked for it)
+
+### D-027 · Reel to Order screen: built by D3, and where it differs from the P1.6 prompt
+- Date: 2026-12-17
+- Status: Accepted
+- Area: D1-UI, D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: Pruthvi builds `/reel` so that Aayush can do P1.3. Differences: (1) "Order this" instead of "Add to cart", because there is no cart page yet. It replaces the cart with this dish and opens the same confirm sheet as `/ask`. (2) "Book a table for 2" books through `/api/swiggy/dineout/book`, instead of "Book with friends", because `/squad/new` does not exist yet. (3) "Add all to my basket" instead of "Order ingredients", because the gateway has no Instamart order. The screen says that nothing was ordered. (4) The Eatlist is kept in the browser, one per persona, and shown on `/reel`, because PRD 7 has no table for it. (5) One text box takes a caption, a link with a caption, or a dish name; up to four plain words count as a dish and need no AI. (6) Six demo reels instead of three. (7) Only images above 1 MB are made smaller. (8) `/home` links to `/reel`, because the five tabs are fixed.
+- Alternatives considered: Buttons to pages that don't exist yet; showing an Instamart order that was never placed.
+- Why: The reel scene must work in the video, and no screen may claim something that did not happen.
+- Affects: src/app/(student)/reel, src/components/reel/**, src/app/(student)/home/page.tsx, src/lib/ai/reel/image.ts. Aayush (P1.3): keep the link to `/reel`. Shreyas: tell us when `/squad/new` and the cart page exist.
+- Approved by: pending (Pruthvi)
+
+### D-028 · Diet and "Healthier" filters in Reel to Order (new feature F27)
+- Date: 2026-12-17
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, requested by Pruthvi
+- Decision: Not in the original PRD: Pruthvi decided to add it. Rules: (1) `/reel` shows Veg, Vegan, Jain, Egg, Non-veg and Healthier chips before a reel and on every result. The diet starts as the profile's; a change holds for the visit and is not saved to the profile. (2) `ReelMatch` returns `seen`, what the AI read. Sending it back with another `diet` or `healthier` searches again without the AI, without another upload and without another `reel_matches` row. It has its own limit of 30 a minute. (3) When nothing near is like the reel's dish, `alsoFits` gives up to three dishes that fit the diet. (4) `healthier` gives up to two dishes that fit the diet, are cooked lightly or are low in calories with good protein, and beat the dish they stand next to. (5) Dish cards show the diet mark, and the demo reel with meat is hidden unless the diet is non-veg. (6) A place that delivers here but has nothing for the diet is not saved to the Eatlist.
+- Alternatives considered: Filtering in the browser (the answer only holds a few dishes, so nothing would be left); reading the image again (slow, and it uses the daily AI limit).
+- Why: A vegan student who is shown chicken feels ignored, and the profile may be wrong for today or for a friend.
+- Affects: src/contracts/ai.ts (`ReelSeen`, `ReelMatch`, `ReelTextRequest`), src/lib/ai/reel/**, src/app/api/ai/reel, src/components/reel/**, src/components/ui (exports `DietMark`, Aayush's folder)
+- Approved by: Pruthvi (asked for it)
+
+### D-029 · Voice also works when the browser can't recognise speech
+- Date: 2026-12-17
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: Changes D-026 rule 6 and its privacy part. Pruthvi's browser showed "Voice needs an internet connection" while online: some browsers have the recogniser but it can't connect or never starts. Then, and in browsers without one (Firefox), `/ask` records instead. Rules: (1) The browser's recogniser is still tried first; after one failure the tab goes straight to recording. (2) Recording stops after a pause of 1.8 seconds, after 7 seconds of silence, or after 20 seconds. (3) `POST /api/ai/transcribe` sends it to Groq `whisper-large-v3`, then `whisper-large-v3-turbo`. Nothing is stored and the words are not logged. (4) The hint we give the model holds no numbers, so it can't invent a budget. (5) It needs `GROQ_API_KEY`, on Vercel too. Limits are small: 100 recordings a day per model on our key, 10 a minute per student. Without the key, the browser's own recogniser is the only way.
+- Alternatives considered: Only a clearer error message (voice would still not work in that browser); always recording (no live text, and it uses the daily limit).
+- Why: Voice is the first thing people try in the demo, in whatever browser they have.
+- Affects: src/lib/ai/transcribe.ts, src/app/api/ai/transcribe, src/components/ai/{recorder,useSpeech}.ts, src/components/ai/VoicePanel.tsx, src/contracts/ai.ts, .env.example
+- Approved by: pending (Pruthvi)
+
+### D-030 · Calorie and macro estimates, and "a better option for you" (new feature F26)
+- Date: 2026-12-17
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, requested by Pruthvi
+- Decision: Not in the original PRD: Pruthvi decided to add it. Rules: (1) Every dish card on `/reel` shows calories, protein, carbs and fat. Numbers the restaurant lists always win and are marked so. (2) Otherwise `src/lib/ai/nutrition.ts` estimates: typical values per 100 g for that kind of dish, times the portion, as a range of 20% either way, marked "Our rough estimate for about 320 g". (3) The portion comes from the menu text ("1 kg", "8 pcs", "Mini"), else from a usual size. Big packs also show calories per person. (4) A dish we don't know shows no numbers. (5) We never say "skip it". A dish of 500 kcal or more per person gets an "Eating healthy? See a better option" button, and the better option says why, such as "Cooked in a tandoor, about 150 kcal less and 15 g more protein than Butter Chicken". The original dish stays orderable. (6) The AI is not used for any number.
+- Alternatives considered: Asking the AI for calories (a different answer each time, and it can't be tested); one exact number (looks more certain than it is).
+- Why: Most restaurants list no calories, and a student on a diet who finds no alternative leaves without ordering.
+- How good it is: on the demo menu, which has made-up but realistic numbers, the middle of our range is within 30% of the listed calories for 45 of 51 dishes. It has not been checked against measured food.
+- Affects: src/lib/ai/nutrition.ts, src/lib/ai/reel/{healthier,resolve}.ts, src/components/reel/**
+- Approved by: Pruthvi (asked for it)
+
+### D-034 · A message that is not about food gets no order card
+- Date: 2026-12-17
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi (found by Pruthvi)
+- Decision: Pasted program code, random letters and general questions got an empty order card asking "How many people is this for?", because the AI could only report constraints and had no way to say "this is no order". Now: (1) The AI also reports `isFoodRequest`. If false, `/api/ai/concierge/parse` answers 400 with "That doesn't look like a food order" and an example. (2) Short or vague requests still count ("6 log", "kuch khilao", "surprise me"). (3) The message is left out of the conversation the AI sees later, and an order in progress stays on screen. (4) When sending the same text again cannot help, the screen shows no "Try again" button; this also applies to the medical refusal. (5) It is the same AI call as before, so it costs no time or quota.
+- Alternatives considered: A second model just for this, such as one made for code (the question is "is this about food?", mostly in Hinglish, not "is this good code?", and it would add a call to every request); a word list in code (it can't tell "people = 4" in a program from a request).
+- Why: An order card for a piece of code looks as if the AI understood nothing.
+- Note: the prompt changed, so `evals/latest.json` was measured with the older prompt until the next full run.
+- Affects: src/lib/ai/concierge/parse.ts, src/lib/ai/providers/stub.ts, src/lib/ai/evals/clients.ts, src/components/ai/{AskScreen.tsx,api.ts}, fixtures/ai/parse/not-orders.json
+- Approved by: pending (Pruthvi)

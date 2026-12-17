@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { answerQuestion, describeCard, editCard } from "@/lib/ai/concierge/card";
+import { answerQuestion, describeCard, editCard, withSavedDiet } from "@/lib/ai/concierge/card";
 import { Extraction, toCard } from "@/lib/ai/concierge/parse";
 
 const NOW = Date.parse("2026-12-15T10:00:00+05:30");
@@ -60,5 +60,20 @@ describe("constraint card edits", () => {
   it("describes the card in one line for the next message", () => {
     const card = toCard(raw({ people: 4, budgetRupees: 500, diet: ["jain"], deliverTo: "hostel_gate" }), NOW);
     expect(describeCard(card)).toBe("people: 4; budget: ₹500 total; diet: jain; protein: normal; avoid: nothing; deliver by: not given; deliver to: Hostel gate; cuisine: any");
+  });
+});
+
+describe("withSavedDiet", () => {
+  const card = (patch: object = {}) => toCard(raw({ people: 4, budgetRupees: 600, ...patch }), NOW);
+  it("fills veg, Jain and vegan in for any group", () => {
+    for (const d of ["veg", "jain", "vegan"] as const) expect(withSavedDiet(card(), d)).toMatchObject({ diet: [d], missing: expect.not.arrayContaining(["diet"]) });
+  });
+  it("fills non-veg and egg in only for an order for one", () => {
+    expect(withSavedDiet(card(), "nonveg").diet).toEqual([]);
+    expect(withSavedDiet(card({ people: null }), "egg").diet).toEqual([]);
+    expect(withSavedDiet(card({ people: 1 }), "nonveg").diet).toEqual(["nonveg"]);
+  });
+  it("leaves the card alone when the student said a diet or asked for meat, or nothing useful is saved", () => {
+    for (const [c, d] of [[card({ diet: ["egg"] }), "jain"], [card({ cuisines: ["chicken biryani"] }), "jain"], [card(), undefined], [card(), "other"]] as const) expect(withSavedDiet(c, d)).toBe(c);
   });
 });

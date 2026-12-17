@@ -45,5 +45,24 @@
   "dineout": null,
   "recipeCart": null,
   "saveToEatlist": null,
-  "dietNote": null
+  "dietNote": null,
+  "alsoFits": [],
+  "healthier": null,
+  "seen": {
+    "subject": "dish",
+    "dishName": "Butter Chicken",
+    "dishKind": "nonveg",
+    "cuisine": "North Indian",
+    "visibleText": "BUTTER CHICKEN worth every calorie. Amritsari Dhaba Express, Bandra West",
+    "restaurantName": "Amritsari Dhaba Express",
+    "locationText": "Bandra West",
+    "city": "Mumbai",
+    "ingredients": [],
+    "guesses": [
+      "Butter Chicken",
+      "Chicken Tikka Masala",
+      "Kadai Chicken"
+    ],
+    "confidence": 0.95
+  }
 }

@@ -11,9 +11,9 @@ import { Bill } from "./ProposalCard";
 
 const field = "min-h-11 rounded-xl border border-black/15 bg-white px-3 text-[15px] font-semibold dark:border-white/20 dark:bg-[#2A2A2A]";
 
-/** The only place in /ask that orders. It needs the cart's confirmToken and a tap on "Place order". */
+/** The only place in /ask and /reel that orders. It needs the cart's confirmToken and a tap on "Place order". */
 export function ConfirmSheet({ card, cart, confirmToken, onPlace, onClose, onPlaced }: {
-  card: ConstraintCard;
+  card: Pick<ConstraintCard, "deliverTo" | "missing">;
   cart: Cart;
   confirmToken: string;
   onPlace: (place: ConstraintCard["deliverTo"]) => void;

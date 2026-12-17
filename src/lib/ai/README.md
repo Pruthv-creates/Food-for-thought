@@ -2,7 +2,7 @@
 
 Owner: Pruthvi (D3)
 
-Everything that talks to an LLM. Server-only, except `concierge/card.ts`.
+Everything that talks to an LLM. Server-only, except `concierge/card.ts`, `concierge/shares.ts`, `nutrition.ts` and `reel/image.ts`.
 
 | File | What it does |
 | --- | --- |
@@ -15,11 +15,15 @@ Everything that talks to an LLM. Server-only, except `concierge/card.ts`.
 | `concierge/shares.ts` | Who pays what, shared with the `/ask` screen |
 | `reel/extract.ts` | Screenshot or caption → what it shows. The only AI step of Reel to Order |
 | `reel/resolve.ts` | What it shows → `ReelMatch`, in code, from gateway results only |
+| `reel/healthier.ts` | Which dish is a better option than another, and why (D-028) |
+| `nutrition.ts` | Calories and macros: the restaurant's numbers, else our range per portion (D-030). To add a kind of dish, add a row to `TABLE` |
+| `transcribe.ts` | A recording → text with Groq Whisper (D-029) |
+| `reel/image.ts` | Which images we accept, shared with the `/reel` screen |
 | `reel/match.ts` | Fuzzy dish and restaurant names |
 | `reel/record.ts` | `reel_matches` rows, in memory until `src/lib/db` exists |
 | `guardrails/` | Pure checks: grounding, diet, budget, ETA, menu-text cleaning, medical questions |
 | `concierge/card.ts` | Pure rules for editing a card, shared with the `/ask` screen |
-| `rateLimit.ts` | In-memory limiter (10 requests a minute per persona) |
+| `rateLimit.ts` | In-memory limiter (10 requests a minute per persona, 30 for reel filters) |
 
 ## Setup
 
@@ -54,7 +58,7 @@ The API never places an order. `ConfirmSheet.tsx` does, when the student taps "P
 
 1. The model reports what the screenshot or caption shows: subject, dish, restaurant, place, ingredients, confidence. Every string is cleaned, because strangers wrote the text on it.
 2. Code picks one outcome, in this order: not food, unsure (confidence below 0.6), recipe, place to visit, same restaurant, nearby match.
-3. Every dish shown fits the student's diet. If the reel's dish doesn't, the closest allowed dish is shown and `dietNote` says so.
+3. Every dish shown fits the student's diet. If the reel's dish doesn't, the closest allowed dish is shown and `dietNote` says so. If nothing is close, `alsoFits` holds other dishes that fit.
 
 The image stays in the request's memory. It goes to the AI provider and is not stored or logged by us. The response shapes are in `fixtures/ai/reel/README.md`.
 

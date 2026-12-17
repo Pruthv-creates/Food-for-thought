@@ -13,5 +13,24 @@
   "dineout": null,
   "recipeCart": null,
   "saveToEatlist": null,
-  "dietNote": null
+  "dietNote": null,
+  "alsoFits": [],
+  "healthier": null,
+  "seen": {
+    "subject": "dish",
+    "dishName": "Biryani",
+    "dishKind": "unknown",
+    "cuisine": null,
+    "visibleText": "omg this",
+    "restaurantName": null,
+    "locationText": null,
+    "city": null,
+    "ingredients": [],
+    "guesses": [
+      "Biryani",
+      "Dal Khichdi",
+      "Chole Rice"
+    ],
+    "confidence": 0.3
+  }
 }

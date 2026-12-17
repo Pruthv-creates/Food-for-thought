@@ -44,5 +44,20 @@
   },
   "recipeCart": null,
   "saveToEatlist": null,
-  "dietNote": null
+  "dietNote": null,
+  "alsoFits": [],
+  "healthier": null,
+  "seen": {
+    "subject": "place",
+    "dishName": null,
+    "dishKind": "unknown",
+    "cuisine": "Café",
+    "visibleText": "Sunset date spot you need to visit. Rooftop Riff Café, Khar. Go at 5 PM for the view",
+    "restaurantName": "Rooftop Riff Café",
+    "locationText": "Khar",
+    "city": "Mumbai",
+    "ingredients": [],
+    "guesses": [],
+    "confidence": 0.9
+  }
 }

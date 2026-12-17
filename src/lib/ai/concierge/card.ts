@@ -3,6 +3,7 @@
  * so an edit or a tapped answer updates the card at once without another AI call.
  */
 import type { ConstraintCard } from "@/contracts/ai";
+import type { Diet } from "@/contracts/common";
 import { formatINR } from "@/lib/client/format";
 
 export const MAX_PEOPLE = 40;
@@ -32,6 +33,24 @@ export function refreshCard(card: ConstraintCard): ConstraintCard {
 export function editCard(card: ConstraintCard, patch: CardPatch): ConstraintCard {
   const perHead = "budgetTotalPaise" in patch && !("budgetPerPersonPaise" in patch) ? { budgetPerPersonPaise: null } : {};
   return refreshCard({ ...card, ...perHead, ...patch, missing: card.missing.filter((m) => !(m in patch)) });
+}
+
+/** "Butter chicken" says more about what someone eats than any profile. null when the craving names no meat or egg. */
+export function dietOfCraving({ cuisineHints }: Pick<ConstraintCard, "cuisineHints">): Diet | null {
+  const craving = cuisineHints.join(" ");
+  if (/\b(chicken|mutton|fish|prawns?|keema|kebabs?|non.?veg)\b/i.test(craving)) return "nonveg";
+  return /\beggs?\b/i.test(craving) ? "egg" : null;
+}
+
+/**
+ * Fills in the diet from the student's profile when the request named none (D-025).
+ * Veg, Jain and vegan food suits a whole group, so those always count. Egg and non-veg count only for an order for one,
+ * because nobody has said what the others eat.
+ */
+export function withSavedDiet(card: ConstraintCard, saved: Diet | undefined): ConstraintCard {
+  if (card.diet.length || !saved || saved === "other" || dietOfCraving(card)) return card;
+  if ((saved === "nonveg" || saved === "egg") && card.people !== 1) return card;
+  return editCard(card, { diet: [saved] });
 }
 
 /** A tapped option of `clarifyingQuestion`. Unknown options leave the card as it is. */

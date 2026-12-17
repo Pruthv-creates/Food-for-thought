@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MenuItem, type MenuItem as Item } from "@/contracts/swiggy";
-import { assertBudget, assertDiet, assertEta, assertGrounded, hasAvoided, refuseMedical, sanitizeUntrusted, suitsDiet } from "@/lib/ai/guardrails";
+import { assertBudget, assertDiet, assertEta, assertGrounded, hasAvoided, inEnglish, refuseMedical, sanitizeUntrusted, suitsDiet } from "@/lib/ai/guardrails";
 
 const item = (over: Partial<Item> & { name: string }): Item =>
   MenuItem.parse({ id: over.name, restaurantId: "r", pricePaise: 10000, isVeg: true, dietTags: ["veg"], proteinG: null, kcal: null, ...over });
@@ -73,6 +73,10 @@ it("sanitizeUntrusted keeps food text and removes instructions", () => {
 });
 
 describe("refuseMedical", () => {
-  it.each(["Can I eat biryani if I have diabetes?", "what should I eat to cure jaundice", "bukhaar mein kya kha sakta hu"])("refuses: %s", (q) => expect(refuseMedical(q)).toMatch(/doctor/));
-  it.each(["₹300 for 2, my friend is diabetic so no sugar", "I'm allergic to peanuts, veg for 4 under 600", "can you find Jain dinner for 4"])("allows: %s", (q) => expect(refuseMedical(q)).toBeNull());
+  it.each(["Can I eat biryani if I have diabetes?", "what should I eat to cure jaundice", "bukhaar mein kya kha sakta hu", "डायबिटीज में बिरयानी खा सकते हैं क्या", "बुखार में क्या खाना चाहिए"])("refuses: %s", (q) => expect(refuseMedical(q)).toMatch(/doctor/));
+  it.each(["₹300 for 2, my friend is diabetic so no sugar", "I'm allergic to peanuts, veg for 4 under 600", "can you find Jain dinner for 4", "मुझे बुखार है, 2 लोगों के लिए खिचड़ी चाहिए", "4 लोगों के लिए जैन डिनर 500 रुपये में"])("allows: %s", (q) => expect(refuseMedical(q)).toBeNull());
+});
+
+it("knows Hindi ingredients in both scripts, because speech arrives in Devanagari", () => {
+  expect(["प्याज", "प्याज़", "प्याज़", "लहसुन", "अंडा", "अंडे", "मूंगफली", "दूध"].map(inEnglish)).toEqual(["onion", "onion", "onion", "garlic", "egg", "egg", "peanut", "milk"]);
 });

@@ -6,7 +6,9 @@ import budget from "../../../../fixtures/ai/parse/budget.json";
 import diet from "../../../../fixtures/ai/parse/diet.json";
 import hinglish from "../../../../fixtures/ai/parse/hinglish.json";
 import missing from "../../../../fixtures/ai/parse/missing.json";
+import notOrders from "../../../../fixtures/ai/parse/not-orders.json";
 import time from "../../../../fixtures/ai/parse/time.json";
+import voice from "../../../../fixtures/ai/parse/voice.json";
 import reel from "../../../../fixtures/ai/reel/cases.json";
 import type { AIClient, AIImage } from "../types";
 
@@ -18,7 +20,7 @@ export const ParseCase = z.object({
   extraction: z.record(z.string(), z.unknown()),
   expect: z.record(z.string(), z.unknown()),
 });
-export const parseCases = [budget, diet, hinglish, missing, time].flatMap((f) => z.object({ cases: z.array(ParseCase) }).parse(f).cases);
+export const parseCases = [budget, diet, hinglish, missing, time, voice].flatMap((f) => z.object({ cases: z.array(ParseCase) }).parse(f).cases);
 
 /** Recognises only the files in public/demo-reels. */
 function replayReel(image: AIImage) {
@@ -29,7 +31,7 @@ function replayReel(image: AIImage) {
 }
 
 const EMPTY = {
-  people: null, budgetRupees: null, budgetBasis: "total", diet: [], highProtein: false, avoid: [], deliverHour: null,
+  isFoodRequest: true, people: null, budgetRupees: null, budgetBasis: "total", diet: [], highProtein: false, avoid: [], deliverHour: null,
   deliverMinute: null, meridiem: "unspecified", deliverInMinutes: null, deliverTo: null, cuisines: [],
 };
 
@@ -39,6 +41,7 @@ export function stubClient(): AIClient {
     async complete({ user, image }) {
       if (image) return replayReel(image);
       const message = /<message>([\s\S]*)<\/message>/.exec(user)?.[1].trim().toLowerCase();
+      if (notOrders.messages.some((m) => m.replace(/[<>]/g, " ").trim().toLowerCase() === message)) return { text: JSON.stringify({ ...EMPTY, isFoodRequest: false }), inputTokens: null, outputTokens: null };
       const hit = parseCases.find((c) => c.message.toLowerCase() === message);
       if (!hit) throw new ApiError("NOT_IMPLEMENTED", "Demo AI only knows the example sentences. Add an AI key to .env.local to type anything.", 501);
       return { text: JSON.stringify({ ...EMPTY, ...hit.extraction }), inputTokens: null, outputTokens: null };

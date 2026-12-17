@@ -8,6 +8,7 @@ import type { DineoutRestaurant, DineoutSlot, InstamartProduct, MenuItem, Restau
 import type { SwiggyGateway } from "@/lib/swiggy/gateway";
 import { suitsDiet, suitsIngredient } from "../guardrails";
 import type { ReelExtraction } from "./extract";
+import { HEALTHIER_TERMS, proteinShare, whyHealthier, type Food } from "./healthier";
 import { dishSimilarity, distinct, placeSimilarity, searchTerms, tokens } from "./match";
 
 /** Below this we show guesses instead of a match. */
@@ -19,18 +20,28 @@ const SAME_NAME_ELSEWHERE = 0.9;
 /** Between this and SAME_NAME a dish is shown as "nearest match". Lower is not shown. */
 const NEAREST_NAME = 0.4;
 const MAX_NEARBY = 5;
+const MAX_HEALTHIER = 2;
 const MAX_SLOTS = 3;
 const DINEOUT_GUESTS = 2;
 const HOME_CITY = /\b(mumbai|bombay|thane)\b/i;
 
-export type ReelContext = { gw: SwiggyGateway; at: { lat: number; lng: number }; diet: Diet; now?: number };
+export type ReelContext = { gw: SwiggyGateway; at: { lat: number; lng: number }; diet: Diet; healthier?: boolean; now?: number };
 type Nearby = ReelMatch["nearby"];
 const DIET_WORD: Record<Diet, string> = { veg: "vegetarian", jain: "Jain", vegan: "vegan", egg: "egg or vegetarian", nonveg: "non-veg", other: "vegetarian" };
 
 export async function resolveReel(x: ReelExtraction, ctx: ReelContext): Promise<ReelMatch> {
+  const match = await findMatch(x, ctx);
+  const isDish = match.outcome === "same_restaurant" || match.outcome === "nearby_match";
+  if (!ctx.healthier || !isDish) return match;
+  const instead = match.sameRestaurant?.item ?? match.nearby[0]?.item ?? (x.dishName ? { name: x.dishName, description: null, category: null, kcal: null, proteinG: null } : null);
+  return { ...match, healthier: await findHealthier(x, instead, ctx) };
+}
+
+async function findMatch(x: ReelExtraction, ctx: ReelContext): Promise<ReelMatch> {
   const base: ReelMatch = {
     outcome: "no_food", dishName: x.dishName, restaurantName: x.restaurantName, confidence: x.confidence, guesses: [], sameRestaurant: null,
     nearby: [], dineout: null, recipeCart: null, saveToEatlist: null, dietNote: null,
+    alsoFits: [], healthier: null, seen: null,
   };
   if (x.subject === "not_food") return { ...base, dishName: null, restaurantName: null };
   if (x.confidence < MIN_CONFIDENCE || !(x.dishName || x.restaurantName || x.subject === "place")) {
@@ -52,15 +63,18 @@ export async function resolveReel(x: ReelExtraction, ctx: ReelContext): Promise<
   }
 
   const wish = wishFor(x, ctx.diet);
-  const same = x.restaurantName ? await findSameRestaurant(x, wish, ctx) : null;
-  if (same) {
+  const place = x.restaurantName ? await findSameRestaurant(x, wish, ctx) : null;
+  if (place?.item) {
+    const same = { ...place, item: place.item };
     // A closed restaurant can't deliver now, so open ones are offered next to it.
     const nearby = same.restaurant.isOpen ? [] : await findNearby(x, wish, ctx);
     return { ...base, outcome: "same_restaurant", sameRestaurant: same, nearby, dietNote: wish.note };
   }
   const nearby = await findNearby(x, wish, ctx);
   const dietNote = wish.altered && !nearby.length ? `${x.dishName} isn't ${DIET_WORD[ctx.diet]}, and we found nothing close to it nearby.` : wish.note;
-  return { ...base, outcome: "nearby_match", nearby, saveToEatlist, dietNote };
+  const alsoFits = nearby.length ? [] : await anythingThatFits(ctx);
+  // A place that does deliver here, but has nothing for this diet, isn't one to save for a trip.
+  return { ...base, outcome: "nearby_match", nearby, saveToEatlist: place ? null : saveToEatlist, dietNote, alsoFits };
 }
 
 // ---------- Dishes ----------
@@ -98,7 +112,8 @@ function bestPlace<R extends { name: string }>(places: R[], x: ReelExtraction): 
   return top && top.s >= least ? top.r : null;
 }
 
-async function findSameRestaurant(x: ReelExtraction, wish: Wish, { gw, at, diet }: ReelContext): Promise<ReelMatch["sameRestaurant"]> {
+/** `item` is null when the place delivers but nothing there fits the diet: better a nearby dish the student can eat. */
+async function findSameRestaurant(x: ReelExtraction, wish: Wish, { gw, at, diet }: ReelContext): Promise<{ restaurant: Restaurant; item: MenuItem | null; nearestMatch: boolean } | null> {
   const found = await Promise.all([gw.searchRestaurants({ query: "", ...at }), gw.searchRestaurants({ query: x.restaurantName!, ...at })]);
   const restaurant = bestPlace([...new Map(found.flat().map((r) => [r.id, r])).values()], x);
   if (!restaurant) return null;
@@ -108,8 +123,7 @@ async function findSameRestaurant(x: ReelExtraction, wish: Wish, { gw, at, diet 
     .filter((i) => i.inStock && suitsDiet(i, diet))
     .map((item) => ({ item, s: score(item, wish) }))
     .sort((a, b) => b.s - a.s || byRating(a.item, b.item));
-  // Nothing here fits the diet: better a nearby dish the student can eat.
-  return best ? { restaurant, item: best.item, nearestMatch: wish.altered || best.s < SAME_NAME } : null;
+  return { restaurant, item: best?.item ?? null, nearestMatch: wish.altered || !best || best.s < SAME_NAME };
 }
 
 async function findNearby(x: ReelExtraction, wish: Wish, ctx: ReelContext): Promise<Nearby> {
@@ -134,6 +148,53 @@ async function findNearby(x: ReelExtraction, wish: Wish, ctx: ReelContext): Prom
     .slice(0, MAX_NEARBY)
     .sort((a, b) => a.item.pricePaise - b.item.pricePaise)
     .map(({ restaurant, item }) => ({ restaurant, item, nearestMatch: wish.altered || !exact.length }));
+}
+
+type Found = { restaurant: Restaurant; item: MenuItem };
+
+/** In-stock dishes for this diet at open restaurants, found with any of `terms`. */
+async function search(terms: string[], { gw, at, diet }: ReelContext): Promise<Found[]> {
+  const [restaurants, ...dishes] = await Promise.all([gw.searchRestaurants({ query: "", ...at }), ...terms.map((query) => gw.searchMenu({ query, ...at }))]);
+  const open = new Map(restaurants.filter((r) => r.isOpen).map((r) => [r.id, r]));
+  return [...new Map(dishes.flat().map((i) => [i.id, i])).values()].flatMap((item) => {
+    const restaurant = open.get(item.restaurantId);
+    return restaurant && item.inStock && suitsDiet(item, diet) ? [{ restaurant, item }] : [];
+  });
+}
+
+/** The first dish of each restaurant. */
+const onePerPlace = (found: Found[]) => found.filter((f, i) => found.findIndex((g) => g.restaurant.id === f.restaurant.id) === i);
+
+const DIET_TERMS: Record<Diet, string[]> = {
+  vegan: ["vegan", "tofu", "chana", "falafel"], jain: ["jain"], veg: ["paneer", "dal"], other: ["paneer", "dal"], egg: ["egg", "paneer"], nonveg: [],
+};
+const EXTRA = /\b(drinks?|desserts?|shakes?|coffee|chai|breads?|sides?|snacks?|soups?)\b/i;
+
+/** Nothing like the reel dish fits this diet. An empty page helps nobody, so: the best meals that do fit. */
+async function anythingThatFits(ctx: ReelContext): Promise<Found[]> {
+  if (!DIET_TERMS[ctx.diet].length) return [];
+  const found = (await search(DIET_TERMS[ctx.diet], ctx)).filter((f) => !EXTRA.test(f.item.category ?? ""));
+  return onePerPlace(found.sort((a, b) => byRating(a.item, b.item))).slice(0, 3);
+}
+
+/** Dishes that are better for you than `instead`, those most like the reel first. At most two from one restaurant. */
+async function findHealthier(x: ReelExtraction, instead: Food | null, ctx: ReelContext): Promise<NonNullable<ReelMatch["healthier"]>> {
+  const { names } = wishFor(x, ctx.diet);
+  const wanted = new Set(names.flatMap(tokens).filter((w) => !VAGUE.test(w)));
+  const alike = (i: MenuItem) => tokens(i.name).filter((w) => wanted.has(w)).length;
+  const found = await search([...new Set([...names.slice(0, 1).flatMap(searchTerms).slice(0, 2), ...HEALTHIER_TERMS])], ctx);
+  const perPlace = new Map<string, number>();
+  return found
+    .flatMap((f) => {
+      const why = f.item.id === (instead as Partial<MenuItem> | null)?.id ? null : whyHealthier(f.item, instead);
+      return why ? [{ ...f, why }] : [];
+    })
+    .sort((a, b) => alike(b.item) - alike(a.item) || proteinShare(b.item) - proteinShare(a.item) || byRating(a.item, b.item))
+    .filter(({ restaurant: { id } }) => {
+      perPlace.set(id, (perPlace.get(id) ?? 0) + 1);
+      return perPlace.get(id)! <= 2;
+    })
+    .slice(0, MAX_HEALTHIER);
 }
 
 /** Nobody nearby sells anything like it: the best meal at up to three restaurants of the same cuisine. */

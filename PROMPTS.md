@@ -213,6 +213,53 @@ Summarise the scores and the 3 most common failure reasons.
 GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges. Team members push to their own feature branch and raise a pull request into `test`; they never merge any PR themselves, never merge into `test` or `main`, and never push directly to `test` or `main`. Pruthvi reviews and merges every PR, including `test` → `main`.
 ```
 
+### P3.7 · Voice ordering and saved diet in the Concierge
+- Branch: `feat/pruthvi-ai-mcp`
+- Depends on: P3.4
+- On hold until: nothing
+- Unblocks: video scene "just say it"
+
+```text
+You are a senior software engineer (L4, 10+ years) on the hackathon PROTOTYPE "Swiggy Campus". Read PRD.md (4 F25, 5.2, 9 Voice and Diet rules) and DECISIONS.md (D-025, D-026) first. You own src/lib/ai/**, src/components/ai/**, src/app/(student)/ask/**.
+
+GOAL: nobody types exact details. A student taps once, speaks, and sees a cart.
+
+1. `src/components/ai/useSpeech.ts`: a hook around the browser's SpeechRecognition (with the webkit prefix). Live text while speaking, stops on silence, Cancel, Done, language hi-IN (default) or en-IN remembered in localStorage, a plain message per error, and `supported: false` where the browser has none.
+2. `/ask`: a large "Tap and speak" button on the empty screen, and a mic in the text box while it is empty. While listening, the text box is replaced by the live text.
+3. When speech ends, send the text. If people and budget are known, search at once. If not, ask with the usual chips. Never place an order without a tap on "Place order".
+4. Speech in Hindi arrives in Devanagari: the per-person rule, the ingredient names and the medical refusal must work in both scripts.
+5. Saved diet: when the student names no diet, put the profile's diet on the card and say where it comes from. What the student says always wins.
+6. Tests: unit tests with a fake recogniser (speech → cart, missing budget, cancel, errors, unsupported browser) and a Playwright test for T24.
+
+ACCEPTANCE: T24 and T25 pass; typing works exactly as before.
+
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges.
+```
+
+### P3.8 · Reel filters, calorie estimates and voice in every browser
+- Branch: `feat/pruthvi-ai-mcp`
+- Depends on: P3.5, P3.7
+- On hold until: nothing
+- Unblocks: video scene "reel to order"
+- Not in the original PRD: Pruthvi decided to add voice, the calorie estimates and the filters
+
+```text
+You are a senior software engineer (L4, 10+ years) on the hackathon PROTOTYPE "Swiggy Campus". Read PRD.md (4 F25 to F27, 9 Voice, Reel to Order and Nutrition rules) and DECISIONS.md (D-028, D-029, D-030) first. You own src/lib/ai/**, src/components/ai/**, src/components/reel/**, src/app/api/ai/**.
+
+GOAL: no student is shown food they don't eat, everybody sees roughly what is in a dish, and voice works in any browser.
+
+1. `/reel`: diet chips (Veg, Vegan, Jain, Egg, Non-veg) and a Healthier chip, before a reel and on every result. Start with the profile's diet. A change sends `seen` back, so no second upload and no AI call.
+2. Nothing near fits the diet: show dishes that do (`alsoFits`), never an empty page.
+3. `src/lib/ai/nutrition.ts`: the restaurant's numbers, else a range per portion from typical values per 100 g. Read "1 kg", "8 pcs" and "Mini". Nothing for an unknown dish. Code only, no AI.
+4. Healthier: up to two dishes that beat the one shown, each with its reason. Never write "skip" or "avoid". The original dish stays orderable.
+5. Voice: if the browser's recogniser is missing, can't connect or never starts, record until the student stops talking and use POST /api/ai/transcribe (Groq Whisper). Store nothing, log no words.
+6. Tests: every diet against every list of dishes, macros that add up to the calories, the portion sizes, the recorder's silence rule, the transcribe route, and Playwright tests for T26 and T27.
+
+ACCEPTANCE: T24 to T28 pass; nothing on screen breaks the chosen diet.
+
+GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run git commit, git push, git merge, git rebase, git tag or git checkout -b, never create or switch branches, and never add yourself (Claude, Codex, Gemini, Antigravity, Copilot or any AI) as author, co-author or a Co-Authored-By trailer. Do not stage files. When you finish, list the files you changed and suggest a commit message; the human reviews, commits and pushes to their own branch, then raises a pull request into `test`. MERGE RULE (strict): only Pruthvi merges.
+```
+
 ### P3.9 · Integration lead: merge, E2E and release
 - Branch: `test`, then `main`
 - Depends on: all P0 steps
@@ -362,6 +409,7 @@ GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run
 ```
 
 ### P1.6 · Reel to Order screens
+- Status: built by Pruthvi on 17 Dec on `feat/pruthvi-ai-mcp` (D-027). Aayush: skip this step
 - Branch: `feat/aayush-ui`
 - Depends on: P1.1
 - On hold until: Pruthvi's `/api/ai/reel` (Tuesday) — use `fixtures/ai/reel/cases.json` responses until then
