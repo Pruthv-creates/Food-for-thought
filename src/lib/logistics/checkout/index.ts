@@ -12,6 +12,8 @@ import {
   sum,
 } from "../core";
 import { listShelf, placeBag, point } from "../shelf/shelf";
+import { runs } from "../riders";
+import { joinWindow, validateWindow, windows } from "../windows";
 const results = shared(
   "checkout",
   () => new Map<string, { id: string; total: number; isDemo: boolean }>(),
@@ -23,7 +25,7 @@ export function checkout(id: string, req: z.input<typeof CheckoutRequest>) {
   const gateway = getGateway(),
     cart = gateway.getCart(id);
   check(cart.confirmToken === req.confirmToken, "STALE_CART", 409);
-  check(!req.poolId && !req.windowId, "UNSUPPORTED_CHECKOUT");
+  check(!req.poolId, "USE_POOL_CLOSE");
   check(
     ["address", "drop_point"].includes(req.deliverTo) &&
       payments.includes(req.paymentMethodId) &&
@@ -34,8 +36,14 @@ export function checkout(id: string, req: z.input<typeof CheckoutRequest>) {
       req.deliverTo === "drop_point"
         ? point(req.dropPointId ?? "").id
         : undefined;
+  const now = Date.now();
+  if (req.windowId)
+    check(
+      validateWindow(req.windowId, items, now).point === p,
+      "WINDOW_POINT_MISMATCH",
+    );
   const credit = req.walletPaise ?? 0,
-    b = bill(items, cart.coupon, false, credit);
+    b = bill(items, cart.coupon, !!req.windowId, credit);
   redeem(credit, b.total + credit);
   const o = gateway.placeOrder({
     items,
@@ -43,7 +51,8 @@ export function checkout(id: string, req: z.input<typeof CheckoutRequest>) {
     point: p,
     total: b.total,
   });
-  if (p) placeBag(o.id, id, p);
+  if (req.windowId) joinWindow(req.windowId, o, now);
+  else if (p) placeBag(o.id, id, p);
   const result = { id: o.id, total: o.total, isDemo: true };
   results.set(key, result);
   gateway.update(
@@ -59,12 +68,33 @@ export function track(ref: string, id: string) {
   const bag = o.point
     ? listShelf(o.point).find((b) => b.orderRef === ref && b.userId === id)
     : undefined;
+  const window = o.windowId ? lookup(windows, o.windowId) : null;
+  const run =
+    window?.runId && !o.splitDelivery ? lookup(runs, window.runId) : null;
+  const scheduledAt = window?.due;
+  if (o.waiting) {
+    const moving = run?.state === "enroute";
+    const preparing = run?.state === "pickup" || run?.state === "accepted";
+    return {
+      ...o,
+      bag,
+      scheduledAt,
+      state: moving ? "Picked up" : preparing ? "Preparing" : "Placed",
+      eta: moving
+        ? "On the way to your pickup point"
+        : preparing
+          ? "Collecting restaurant orders"
+          : "Waiting for rider run",
+      rider: run?.startedAt ? "Kiran" : null,
+    };
+  }
   if (bag) {
     const collected = bag.status === "collected";
     const expired = bag.status === "expired";
     return {
       ...o,
       bag,
+      scheduledAt,
       state: collected ? "Collected" : expired ? "Expired" : "On shelf",
       eta: collected
         ? "Pickup complete"
@@ -81,6 +111,7 @@ export function track(ref: string, id: string) {
   return {
     ...o,
     bag,
+    scheduledAt,
     state,
     eta:
       state === "Delivered"

@@ -52,8 +52,26 @@ export const menu: Item[] = [
   { name: "Masala fries", restaurant: "The Bowl Co.", price: 8900, qty: 1 },
   { name: "Mango lassi", restaurant: "Lassi Shop", price: 7900, qty: 1 },
 ];
+export const restaurants = [
+  "Social",
+  "Olive Bistro",
+  "Farzi Cafe",
+  "Cafe Noir",
+];
 export const coupons = ["CAMPUS50", "STUDY20"];
 export const payments = ["UPI", "Campus card", "Cash on delivery"];
+export function itemsFor(restaurant: string, qty: number[]) {
+  check(Array.isArray(qty));
+  const items = menu
+    .filter((i) => i.restaurant === restaurant)
+    .map((i, k) => ({ ...i, qty: qty[k] ?? 0 }));
+  check(
+    items.every((i) => Number.isInteger(i.qty) && i.qty >= 0 && i.qty <= 50) &&
+      sum(items) > 0,
+    "INVALID_ITEMS",
+  );
+  return items.filter((i) => i.qty);
+}
 export function bill(items: Item[], coupon = "", window = false, credit = 0) {
   const subtotal = sum(items),
     delivery = 0,
@@ -125,8 +143,28 @@ const gateway = {
     orders.set(o.id, o);
     return o;
   },
+  slots(restaurant: string, date: string) {
+    check(restaurants.includes(restaurant) && /^\d{4}-\d{2}-\d{2}$/.test(date));
+    return [12, 15, 16, 17, 19, 20, 21]
+      .map((h) => Date.parse(date + "T" + h + ":00:00+05:30"))
+      .filter((t) => t > Date.now());
+  },
+  book(restaurant: string, slot: number) {
+    check(this.slots(restaurant, day(slot)).includes(slot), "SLOT_UNAVAILABLE");
+    return uid();
+  },
 };
 export const getGateway = () => gateway;
+export const events = shared(
+  "events",
+  () =>
+    [] as {
+      userId: string;
+      reason: string;
+      ref: string;
+      amountPaise?: number;
+    }[],
+);
 export function redeem(amount: number, total: number) {
   check(
     Number.isSafeInteger(amount) &&

@@ -14,6 +14,10 @@ import { usePathname } from "next/navigation";
 import {
   ShoppingBag,
   MapPin,
+  Clock3,
+  Users,
+  Utensils,
+  Truck,
   GraduationCap,
   ChevronDown,
   Wallet,
@@ -23,6 +27,7 @@ import {
   Bike,
   Minus,
   Plus,
+  Package,
   House,
 } from "lucide-react";
 import {
@@ -31,12 +36,16 @@ import {
   personaKey,
   points,
   money as rs,
+  clock,
+  slotLabel,
   terminal,
   Item,
 } from "@/lib/logistics/demo";
+import { Pools, Squads } from "./Groups";
 import { api } from "./client";
-import type { CheckoutResponse } from "@/contracts/logistics";
+import type { CheckoutResponse, CollectResult } from "@/contracts/logistics";
 import type { fixtureCart, fixtureTracking } from "@/lib/logistics/fixtures";
+import type { windowView, runView, shelfView } from "@/lib/logistics/present";
 import "./ordering.css";
 import { useRouter } from "next/navigation";
 const Context = createContext<{
@@ -49,6 +58,11 @@ export const useCampus = () => useContext(Context)!;
 
 const links = [
   ["checkout", "Checkout", ShoppingBag],
+  ["drop/b", "Pickup shelf", Package],
+  ["windows", "Drop windows", Clock3],
+  ["pool", "Hostel pools", Users],
+  ["squad/new", "Squad Table", Utensils],
+  ["ops/runs", "Rider runs", Truck],
 ] as const;
 export function countdown(t: number) {
   const seconds = Math.max(0, Math.ceil((t - Date.now()) / 1000));
@@ -193,16 +207,24 @@ function Screen() {
     };
   }, [route]);
   const me = persona ? people[+personaIds[personaKey(persona)]] : undefined;
+  const [nextWindow, offer] = useState("");
   async function act<T>(url: string, body = {}, next?: (v: T) => void) {
     if (guard.current) return;
     guard.current = true;
     lock(true);
+    offer("");
     fail("");
     try {
       const v = await api(url, body);
       next?.(v as T);
       refresh((n) => n + 1);
     } catch (e) {
+      if (
+        e instanceof Error &&
+        "nextWindowId" in e &&
+        typeof e.nextWindowId === "string"
+      )
+        offer(e.nextWindowId);
       fail(e instanceof Error ? e.message : String(e));
     } finally {
       lock(false);
@@ -222,10 +244,17 @@ function Screen() {
             <div className="brand">
               <GraduationCap />
               Swiggy<span>Campus</span>
+              {route !== "ops" && (
+                <a href="/ops/runs">
+                  <Truck />
+                  Rider runs
+                </a>
+              )}
             </div>
             <nav>
               {links
-                .map(([p, label, I]) => (
+                .slice(0, route === "ops" ? 6 : 5)
+                .map(([p, label, I], i) => (
                   <a
                     key={p}
                     className={
@@ -234,10 +263,15 @@ function Screen() {
                         ? "active"
                         : ""
                     }
-                    href={"/" + p}
+                    href={
+                      "/" +
+                      (p === "drop/b" ? "drop/" + me.block.toLowerCase() : p)
+                    }
                   >
                     <I />
-                    {label}
+                    {route === "ops"
+                      ? label
+                      : ["Checkout", "Pickup", "Windows", "Pool", "Squad"][i]}
                   </a>
                 ))}
             </nav>
@@ -295,10 +329,29 @@ function Screen() {
                   className="alert"
                   onClick={() => {
                     fail("");
+                    offer("");
                   }}
                 >
                   {error} ×
                 </button>
+              )}
+              {nextWindow && (
+                <a
+                  className="btn"
+                  href={"/checkout?windowId=" + encodeURIComponent(nextWindow)}
+                >
+                  Choose next window •{" "}
+                  {new Date(Number(nextWindow.split("-")[1])).toLocaleString(
+                    "en-IN",
+                    {
+                      timeZone: "Asia/Kolkata",
+                      month: "short",
+                      day: "numeric",
+                      hour: "numeric",
+                      minute: "2-digit",
+                    },
+                  )}
+                </a>
               )}
               {persona === "admin" ? (
                 <Card title="College admin">
@@ -309,8 +362,16 @@ function Screen() {
                 <fieldset disabled={busy}>
                   {route === "checkout" ? (
                     <Checkout />
-                  ) : (
+                  ) : route === "orders" ? (
                     <Order />
+                  ) : route === "drop" ? (
+                    <Shelf />
+                  ) : route === "windows" || route === "ops" ? (
+                    <Windows ops={route === "ops"} />
+                  ) : route === "pool" ? (
+                    <Pools />
+                  ) : (
+                    <Squads />
                   )}
                 </fieldset>
               )}
@@ -385,7 +446,8 @@ function CampusArt() {
 function Checkout() {
   const router = useRouter();
   const { act, me } = useCampus(),
-    url = "swiggy/cart";
+    wid = new URLSearchParams(location.search).get("windowId"),
+    url = "swiggy/cart" + (wid ? "?windowId=" + encodeURIComponent(wid) : "");
   const [c, loading] = useData<Awaited<ReturnType<typeof fixtureCart>>>(url),
     [dest, set] = useState(
       me.id === personaIds.kabir ? "address" : me.block.toLowerCase(),
@@ -393,7 +455,7 @@ function Checkout() {
     [payment, pay] = useState("UPI");
   if (loading) return loading;
   const b = c.bill,
-    p = dest,
+    p = c.window || dest,
     items: Item[] = c.items;
   function update(k: number, n: number, coupon = c?.coupon) {
     act(url, { qty: items.map((i, j) => (j === k ? n : i.qty)), coupon });
@@ -456,6 +518,7 @@ function Checkout() {
             ...points,
             { id: "address", name: "Deliver to my address", kind: "address" },
           ]
+            .filter((x) => !wid || x.id === p)
             .map((x) => (
               <label
                 className={"choice " + (p === x.id ? "selected" : "")}
@@ -472,7 +535,7 @@ function Checkout() {
                   <small>
                     {x.id === "address"
                       ? "Saved address • 30 min"
-                      : "20 min" +
+                      : (c.scheduledAt ? slotLabel(c.scheduledAt) : "20 min") +
                         " • " +
                         x.kind +
                         " pickup saves rider time"}
@@ -488,7 +551,7 @@ function Checkout() {
             {Object.entries({
               "Item total": b.subtotal,
               "Delivery fee": b.delivery,
-              "Platform fee": b.platform,
+              [wid ? "Window fee" : "Platform fee"]: b.platform,
               Taxes: b.taxes,
               Discount: -b.discount,
               "Wallet credit": -b.credit,
@@ -524,10 +587,14 @@ function Checkout() {
             className="primary"
             onClick={() =>
               act(
-                "checkout",
+                wid
+                  ? "windows/" + encodeURIComponent(wid) + "/orders"
+                  : "checkout",
                 {
+                  ...(wid ? { cartConfirmToken: c.confirmToken } : {}),
                   deliverTo: p === "address" ? "address" : "drop_point",
                   dropPointId: p,
+                  windowId: wid ?? undefined,
                   paymentMethodId: payment,
                   confirmToken: c.confirmToken,
                   walletPaise: 0,
@@ -568,6 +635,12 @@ function Order() {
   return (
     <div className="cols">
       <Card title={o.state}>
+        {o.scheduledAt && !o.waived && !o.splitDelivery && (
+          <strong>Drop window • {slotLabel(o.scheduledAt)}</strong>
+        )}
+        {o.splitDelivery && (
+          <p>Restaurant delayed • Switched to separate delivery</p>
+        )}
         <p>
           {o.eta} {o.rider && "• Rider " + o.rider}
         </p>
@@ -580,6 +653,7 @@ function Order() {
             {s}
           </h3>
         ))}
+        {o.waived && <p>Window cancelled • Delivery fee waived</p>}
         {o.items.map((i: Item, k: number) => (
           <Row key={k}>
             {i.name} × {i.qty}
@@ -592,9 +666,298 @@ function Order() {
           {o.bag?.status === "waiting" && (
             <div className="otp">{o.bag.otp}</div>
           )}
-          {o.state === "Expired" && "Contact ops"}
+          {o.state === "Expired" ? (
+            "Contact ops"
+          ) : (
+            <a
+              className="btn"
+              href={"/drop/" + o.point + "?order=" + encodeURIComponent(id)}
+            >
+              View pickup shelf
+            </a>
+          )}
         </Card>
       )}
     </div>
+  );
+}
+function Shelf() {
+  useTick();
+  const { id, act, me } = useCampus(),
+    url = "drop-points/" + id,
+    [d, l] = useData<ReturnType<typeof shelfView>>(url + "/shelf", 3000),
+    [otp, set] = useState(""),
+    [msg, show] = useState("");
+  if (l) return l;
+  const locker = d.point.kind === "locker";
+  const selected = new URLSearchParams(location.search).get("order");
+  const myBags = d.bags
+    .filter((x) => x.mine)
+    .sort(
+      (a, b) =>
+        Number(b.orderRef === selected) - Number(a.orderRef === selected) ||
+        b.placed - a.placed,
+    );
+  return (
+    <div className="cols">
+      <Card title={d.point.name}>
+        <div className="map">
+          <MapPin />
+          {locker ? "Lockers" : "Pickup desk"}
+        </div>
+        <Row>
+          {points.map((x) => (
+            <a key={x.id} href={"/drop/" + x.id}>
+              {x.name}
+            </a>
+          ))}
+        </Row>
+        <div className="grid">
+          {Array.from({ length: Math.max(12, d.bags.length) }, (_, i) => {
+            const b = d.bags[i];
+            return (
+              <div
+                key={i}
+                className={(b?.status ?? "") + (b?.mine ? " mine" : "")}
+              >
+                {i + 1}
+                <small>{b?.mine ? "Yours" : b?.status}</small>
+              </div>
+            );
+          })}
+        </div>
+      </Card>
+      <Card title={me.ops ? "Staff handover" : "Your pickup"}>
+        {!me.ops && !myBags.length && <p>No bags here yet.</p>}
+        {myBags.map((x) => (
+          <div key={x.slot}>
+            {x.orderRef === selected && <h3>This order</h3>}
+            {locker ? "Compartment" : "Slot"} {x.slot} •{" "}
+            {x.status === "waiting" ? (
+              <>
+                <span>Held until {clock(x.placed + 2700000)}</span>
+                <div className="otp">{x.otp}</div>
+                <p>{countdown(x.placed + 2700000)} remaining</p>
+              </>
+            ) : x.status === "expired" ? (
+              "Expired • Contact ops"
+            ) : (
+              x.status
+            )}
+          </div>
+        ))}
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            act(url + "/collect", { otp }, (r: CollectResult) => {
+              show(r.attemptsLeft === 0 ? "locked" : r.result);
+              set("");
+            });
+          }}
+        >
+          <input
+            aria-label="Enter OTP"
+            placeholder="Enter OTP"
+            pattern="[0-9]{4}"
+            required
+            inputMode="numeric"
+            maxLength={4}
+            value={otp}
+            onChange={(e) => set(e.target.value)}
+          />
+          {me.ops && (
+            <div className="pad">
+              {"1234567890".split("").map((n) => (
+                <button
+                  type="button"
+                  key={n}
+                  onClick={() => set((otp + n).slice(0, 4))}
+                >
+                  {n}
+                </button>
+              ))}
+              <button type="button" onClick={() => set("")}>
+                Clear
+              </button>
+            </div>
+          )}
+          <button className="primary">
+            {locker ? "Open compartment" : "Collect bag"}
+          </button>
+        </form>
+        {msg && (
+          <h3 className={msg === "collected" ? "success" : "alert"}>
+            {msg === "collected"
+              ? "✓ Collected"
+              : msg === "expired"
+                ? "Expired • Contact ops"
+                : msg === "locked"
+                  ? "Locked for two minutes"
+                  : msg.replaceAll("_", " ")}
+          </h3>
+        )}
+      </Card>
+    </div>
+  );
+}
+function Economics({ count }: { count: number }) {
+  const riderCost = Math.round(7600 / count);
+  const d = {
+    food: 9000,
+    fee: 500,
+    riderCost,
+    guaranteedPayPerOrder: Math.round(15000 / count),
+    contribution: 1800 + 500 - 180 - riderCost,
+  };
+  return (
+    <p>
+      Estimated contribution {rs(d.contribution)} per {rs(d.food)} meal
+      <small>
+        Batch cost {rs(d.riderCost)} per order • Window fee {rs(d.fee)}
+      </small>
+      <small>
+        At guaranteed rider pay, cost is {rs(d.guaranteedPayPerOrder)} per
+        order.
+      </small>
+    </p>
+  );
+}
+function Windows({ ops }: { ops: boolean }) {
+  useTick();
+  const { me, act } = useCampus(),
+    [ws, l] = useData<ReturnType<typeof windowView>[]>(
+      "windows?tomorrow=1",
+      3000,
+    ),
+    [board, err] = useData<{
+      runs: ReturnType<typeof runView>[];
+      credits: number;
+    }>(ops ? "rider-runs" : "", 1500);
+  if (l) return l;
+  return (
+    <>
+      {ops &&
+        (err || (
+          <>
+            <h3>Rider runs • {board.credits} late credit events</h3>
+            {board.runs.map((r) => {
+              const url = "rider-runs/" + r.id + "/advance";
+              return (
+                <Card key={r.id} title={r.state + " • " + r.count + " bags"}>
+                  <p>
+                    {rs(r.pay)} guaranteed • {rs(r.hourly)}/hr • {r.duration}{" "}
+                    min
+                  </p>
+                  <small>
+                    Block {r.point.toUpperCase()} • {slotLabel(r.due)}
+                  </small>
+                  {r.tickets.map((t, i: number) => (
+                    <p key={i}>
+                      {r.index === i && r.state === "pickup" ? "→ " : ""}
+                      {t.restaurant} •{" "}
+                      {t.items.map(([name, n]) => name + " × " + n).join(", ")}
+                    </p>
+                  ))}
+                  {r.state !== "dropped" &&
+                    r.state !== "cancelled" &&
+                    !r.auto && (
+                      <div className="actions">
+                        <button
+                          onClick={() =>
+                            act(url, { expected: r.state, index: r.index })
+                          }
+                        >
+                          Advance
+                        </button>
+                        <button onClick={() => act(url + "?auto=1")}>
+                          Auto • 20 sec
+                        </button>
+                        {r.state === "pickup" && (
+                          <button
+                            onClick={() =>
+                              act(url, {
+                                expected: r.state,
+                                index: r.index,
+                                ready: false,
+                              })
+                            }
+                          >
+                            Not ready
+                          </button>
+                        )}
+                        {r.state === "enroute" && (
+                          <button
+                            onClick={() =>
+                              act(url, { expected: r.state, late: true })
+                            }
+                          >
+                            Drop late
+                          </button>
+                        )}
+                      </div>
+                    )}
+                </Card>
+              );
+            })}
+          </>
+        ))}
+      <div className="cards">
+        {ws
+          .filter((w) => ops || w.point === me.block.toLowerCase())
+          .map((w) => (
+            <Card
+              key={w.id}
+              title={
+                new Date(w.due).toLocaleDateString("en-IN", {
+                  timeZone: "Asia/Kolkata",
+                  day: "numeric",
+                  month: "short",
+                }) +
+                " • " +
+                clock(w.due) +
+                " • Block " +
+                w.point.toUpperCase()
+              }
+            >
+              <p>
+                {w.status === "open"
+                  ? "Closes at " + clock(w.cutoff) + " • " + countdown(w.cutoff)
+                  : w.status}
+              </p>
+              <Progress value={w.count} max={8} />
+              <Row>
+                {w.count} / 8 joined <b>₹5 instead of ₹17.58</b>
+              </Row>
+              {w.runId && w.status !== "cancelled" && (
+                <Economics count={w.count} />
+              )}
+              {w.status === "open" &&
+                (ops ? (
+                  <div className="actions">
+                    {w.count < 12 && (
+                      <button
+                        data-testid={"fill-" + w.id}
+                        onClick={() =>
+                          act("windows/" + w.id + "/close", { demoBatch: true })
+                        }
+                      >
+                        {w.count
+                          ? "Fill to 12 and close"
+                          : "Close with 12 demo bags"}
+                      </button>
+                    )}
+                    <button onClick={() => act("windows/" + w.id + "/close")}>
+                      Close window now
+                    </button>
+                  </div>
+                ) : (
+                  <a className="btn" href={"/checkout?windowId=" + w.id}>
+                    Order into this window
+                  </a>
+                ))}
+            </Card>
+          ))}
+      </div>
+    </>
   );
 }

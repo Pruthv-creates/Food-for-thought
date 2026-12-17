@@ -1,10 +1,3 @@
-@keyframes campus-pop {
-  from {
-    transform: scale(0.65);
-    opacity: 0;
-  }
-}
-
 .campus-ordering {
   min-height: 100dvh;
   * {
@@ -463,7 +456,13 @@
     color: var(--green);
   }
   .success {
-    animation: campus-pop 0.5s;
+    animation: pop 0.5s;
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.65);
+      opacity: 0;
+    }
   }
   @media (max-width: 1050px) {
     aside {
@@ -748,5 +747,39 @@
   }
   .student :is(button, input, select, a) {
     scroll-margin-bottom: 90px;
+  }
+}
+
+.campus-ordering {
+  .squad-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .squad-totals {
+    border-top: 1px dashed var(--line);
+    margin: 12px 0;
+    padding-top: 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .squad-totals .row {
+    padding: 5px 0;
+    font-size: 14px;
+  }
+  .squad-totals strong {
+    font-size: 16px;
+    color: var(--green);
+  }
+  .squad-requests {
+    margin: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .squad-requests summary {
+    cursor: pointer;
+    padding: 12px 0;
+    font-weight: 700;
   }
 }

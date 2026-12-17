@@ -160,3 +160,23 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: Preserve the PRD economics example and show the simulator's actual guaranteed pay.
 - Affects: Mock bill, window cap, pool tiers and squad cancellation in src/lib/logistics.
 - Approved by: pending review.
+
+### D-014 · Connect window checkout to the rider demo
+- Date: 2026-12-14
+- Status: Accepted
+- Area: D2-Ordering
+- Changed by: Codex on behalf of Shreyas
+- Decision: The existing demoBatch flag fills an open window to 12 while retaining student orders. Operations can still close below eight without adding fixtures. Tracking reflects rider progress and the selected order appears first at pickup.
+- Alternatives considered: A separate empty-window simulation.
+- Why: A student can demonstrate the entire lifecycle using one checkout and its original order ID. If every restaurant order splits, the empty run ends as cancelled.
+- Affects: D2 window, tracking, pickup and rider flows. No shared contract changes.
+
+### D-015 · Squad Table receipts and deposit accounting
+- Date: 2026-12-14
+- Status: Accepted
+- Area: D2-Ordering
+- Changed by: Codex on behalf of Shreyas
+- Decision: Apply each attendee's ₹100 deposit to their own share, record unused amounts as mock refunds, and show no-show and late cancellation amounts separately. Allocate equal-split remainder paise in booking order among attendees.
+- Alternatives considered: Combining all deposits into one group balance.
+- Why: Each student can reconcile their own payment. An absent guest's deposit cannot reduce another member's bill.
+- Affects: D2 squad service, receipt UI, local refund events and tests. Only members can reopen a booked squad with the demo persona selector. Shared contracts are unchanged.

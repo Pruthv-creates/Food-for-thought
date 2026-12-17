@@ -4,6 +4,8 @@ import { ApiError, ok, withErrors } from "@/lib/api/respond";
 import { getPersona } from "@/lib/api/persona";
 import { personaIds } from "./demo";
 import { Problem, check } from "./core";
+import { sweep } from "./windows";
+import { pools, close } from "./pools";
 
 type Input = { uid: string; id: string; body: unknown; query: URLSearchParams };
 const codes: Record<string, ErrorCode> = {
@@ -27,6 +29,9 @@ export function endpoint(handle: (input: Input) => unknown) {
       const body: unknown =
         req.method === "POST" ? JSON.parse((await req.text()) || "{}") : {};
       z.record(z.string(), z.unknown()).parse(body);
+      sweep();
+      for (const p of pools.values())
+        if (p.status === "open" && Date.now() >= p.expires) close(p);
       return ok(handle({ uid, id, body, query: url.searchParams }), {
         headers: { "Cache-Control": "no-store" },
       });
