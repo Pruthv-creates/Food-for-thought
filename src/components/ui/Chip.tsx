@@ -11,7 +11,8 @@ export interface ChipProps extends React.ButtonHTMLAttributes<HTMLButtonElement>
   diet?: DietVariant;
 }
 
-function DietMark({ diet }: { diet: DietVariant }) {
+/** The coloured square that marks a dish's diet. Put the diet in words next to it. */
+export function DietMark({ diet }: { diet: DietVariant }) {
   if (diet === "veg") {
     return (
       <span

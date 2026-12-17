@@ -7,6 +7,7 @@ import { z } from "zod";
 import type { ConciergeParseRequest, ConstraintCard } from "@/contracts/ai";
 import { Diet } from "@/contracts/common";
 import { inEnglish } from "../guardrails";
+import { ApiError } from "@/lib/api/respond";
 import { generateJSON } from "../provider";
 import type { AIClient } from "../types";
 import { MAX_PEOPLE, refreshCard } from "./card";
@@ -27,7 +28,16 @@ export const Extraction = z.object({
 });
 export type Extraction = z.infer<typeof Extraction>;
 
+/** The AI first decides whether this is about food at all. Otherwise pasted code looks like an order with nothing filled in (D-034). */
+export const Reading = z.object({
+  isFoodRequest: z.boolean().describe("Is the message itself a student's food request, or a change to one? false for code, random letters and other topics."),
+  ...Extraction.shape,
+});
+export const NOT_AN_ORDER = "That doesn't look like a food order. Tell me how many people, your budget and what you'd like, such as “₹400 for 2, veg, by 9 PM”.";
+
 export const PARSE_SYSTEM = `You read food-order requests from students at a college in Mumbai and report the constraints they state. They write in English, Hindi or Hinglish, often with typos.
+
+First decide isFoodRequest. It is true when the student wants food or drinks, says they are hungry, names a dish, or gives or changes one detail of an order (people, budget, diet, time, place), also when the message is very short, vague or full of typos: "kuch khilao", "surprise me", "6", "thoda sasta". It is false for anything else: program code, random letters, pasted articles, homework or general questions, a greeting on its own. Food words, prices or numbers inside code or a pasted text do not make it a food request. When it is false, report null or empty for everything else.
 
 Report only what the student said. If something was not said, use null or an empty list; the app asks the student about gaps, so a guess is worse than a null. Meal words alone ("dinner", "raat ka khana") are not a clock time.
 
@@ -49,7 +59,8 @@ export async function parseConstraints(
   const escape = (s: string) => s.replace(/[<>]/g, " ");
   const earlier = history.length ? `<earlier>\n${history.map((h) => `${h.role}: ${escape(h.text)}`).join("\n")}\n</earlier>\n` : "";
   const user = `${earlier}<message>${escape(message)}</message>`;
-  const x = await generateJSON({ system: PARSE_SYSTEM, user, schema: Extraction, client });
+  const x = await generateJSON({ system: PARSE_SYSTEM, user, schema: Reading, client });
+  if (!x.isFoodRequest) throw new ApiError("BAD_REQUEST", NOT_AN_ORDER, 400);
   return toCard(saysPerPerson([message, ...history.map((h) => h.text)].join("\n")) ? x : { ...x, budgetBasis: "total" }, now);
 }
 
@@ -64,7 +75,7 @@ const PER_PERSON = [
   /\b(a|an|every|ek|\/) ?(head|person|plate|student|friend|band[ae]|insaan|aadmi|jan[ae]?)\b|\/ ?(head|person)\b/i,
   /\bevery(one|body) (pays?|has|gives?|puts?|can|contributes?|chips?)\b/i,
   /\b(\w+)[\s-]+\1\b/i, // "150-150", "sau sau"
-  /प्रति|हर/,
+  /प्रति|(^|\s)हर\s|पर (हेड|पर्सन|प्लेट|स्टूडेंट)|एक (बंदे|बंदा|आदमी|जन|इंसान|प्लेट)|ईच/, // speech in Hindi arrives in this script
 ];
 
 const words = (xs: string[]) => [...new Set(xs.map((x) => x.trim().toLowerCase().slice(0, 40)).filter(Boolean))].slice(0, 10);

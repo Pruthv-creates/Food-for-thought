@@ -72,9 +72,13 @@ const HINDI: [RegExp, string][] = [
   [/^(pyaa?z|kanda)$/, "onion"], [/^(leh?sun|lahsun|lasun)$/, "garlic"], [/^(aa?loo|batata)$/, "potato"], [/^(moongphali|mungfali|singdana)$/, "peanut"],
   [/^(anda|ande)$/, "egg"], [/^(doodh|dudh)$/, "milk"], [/^dahi$/, "curd"], [/^kaju$/, "cashew"], [/^badam$/, "almond"], [/^(khumbi?|kukurmutta)$/, "mushroom"],
   [/^(machh?i|machh?li)$/, "fish"], [/^(gehu|gehun)$/, "wheat"], [/^adrak$/, "ginger"], [/^gajar$/, "carrot"], [/^tamatar$/, "tomato"],
+  // Speech recognition writes Hindi in Devanagari (D-026).
+  [/^(प्याज\u093c?|कांदा)$/, "onion"], [/^(लहसुन|लसुन)$/, "garlic"], [/^(आलू|बटाटा)$/, "potato"], [/^(मूंगफली|मूँगफली)$/, "peanut"], [/^अंड(ा|े)$/, "egg"],
+  [/^दूध$/, "milk"], [/^दही$/, "curd"], [/^काजू$/, "cashew"], [/^बादाम$/, "almond"], [/^मशरूम$/, "mushroom"], [/^मछली$/, "fish"],
+  [/^(गेहूं|गेहूँ)$/, "wheat"], [/^अदरक$/, "ginger"], [/^गाजर$/, "carrot"], [/^टमाटर$/, "tomato"],
 ];
 /** An ingredient's English name, or the word itself. */
-export const inEnglish = (word: string) => HINDI.find(([re]) => re.test(word))?.[1] ?? word;
+export const inEnglish = (word: string) => HINDI.find(([re]) => re.test(word.normalize("NFC")))?.[1] ?? word;
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
@@ -132,8 +136,13 @@ const CONDITION =
   /\b(diabet\w*|sugar patient|blood pressure|hypertension|cholesterol|thyroid|pcos|pcod|pregnan\w*|fever|bukhaar|jaundice|dengue|typhoid|ulcer|kidney|heart (disease|patient)|anaemi\w*|anemi\w*|food poisoning|medicines?|tablets?|insulin|antibiotics?|anaphyla\w*)\b/i;
 const ADVICE = /\b(should|can|could|may) (i|we|he|she|they|you)\b|\bis it (safe|ok|okay)\b|\b(cure|treat|dos(e|age)|symptoms?|prescri\w*|diagnos\w*)\b|\bkya (kha|le) sakt\w*|\bkha sakt\w*/i;
 
+/** The same in Devanagari, for speech. `\b` only knows Latin letters, so these have none. */
+const CONDITION_HI = /डायब(ि|ी)?टीज|डायबिटिक|मधुमेह|शुगर (की|के|का|पेशेंट|मरीज)|बीपी|ब्लड प्रेशर|कोलेस्ट्र|थायर|प्रेग्नें|गर्भवती|बुखार|पीलिया|जॉन्डिस|डेंगू|टाइफ|अल्सर|किडनी|एनीमिया|फूड प्वाइज\u093c?निंग|दवा|इंसुलिन/;
+const ADVICE_HI = /(खा|ले|पी) सकत|क्या[^।?]{0,30}खाना चाहिए|क्या (खाऊं|खाऊँ|खाएं|खाएँ|खाये)|इलाज|ठीक (करने|होने)|सेफ है/;
+
 /** Medical advice is refused. Ordering food while mentioning a condition is not. Returns the reply, or null to carry on. */
 export function refuseMedical(question: string): string | null {
-  if (!CONDITION.test(question) || !ADVICE.test(question)) return null;
+  const refuse = (CONDITION.test(question) || CONDITION_HI.test(question)) && (ADVICE.test(question) || ADVICE_HI.test(question));
+  if (!refuse) return null;
   return "I can't give medical advice, so please check with a doctor. I can find food if you tell me how many people, your budget and what to leave out.";
 }

@@ -54,6 +54,9 @@ P0 = must work in the video. P1 = should work, shown briefly. P2 = stretch / swa
 | F6 | Reel to Order UI | Aayush (UI) + Pruthvi (AI API) | P0 | Captures intent from outside the app |
 | F7 | Swiggy MCP gateway (Food, Dineout, Instamart) with mock mode | Pruthvi | P0 | Foundation |
 | F8 | Campus Concierge agent + constraint card + guardrails | Pruthvi | P0 | Bigger group carts, fewer abandons |
+| F25 | Voice ordering in the Concierge: tap, speak in Hindi, Hinglish or English, and the search starts by itself. Not in the original PRD: Pruthvi decided to add it (D-026, D-029) | Pruthvi | P0 | Less effort per order → more completed group carts |
+| F26 | Calorie and macro estimates in Reel to Order, with a better option next to a heavy dish. Not in the original PRD: Pruthvi decided to add it (D-030) | Pruthvi | P0 | Students on a diet still order, instead of leaving |
+| F27 | Diet and "Healthier" filters in Reel to Order. Not in the original PRD: Pruthvi decided to add it (D-028) | Pruthvi | P0 | Nobody is shown food they don't eat |
 | F9 | Reel to Order matching (vision + MCP search) | Pruthvi | P0 | As F6 |
 | F10 | Eval suite (150 prompts) + scorecard page | Pruthvi | P0 | Trust to transact |
 | F11 | Hostel Pass plans, subscribe, weekly plan, skip → credit | Arpita | P0 | +₹16 per meal vs −₹3.3 solo |
@@ -124,10 +127,11 @@ sequenceDiagram
   participant AI as /api/ai/concierge
   participant G as Swiggy Gateway
   participant M as Swiggy Food MCP
-  S->>UI: "₹500 for 4, Jain, high protein, gate by 8 PM"
+  S->>UI: Speaks or types "₹500 for 4, Jain, high protein, gate by 8 PM"
+  Note over S,UI: Speech → text in the browser. No audio reaches our server.
   UI->>AI: POST message
   AI-->>UI: constraint card (editable)
-  S->>UI: Confirm constraints
+  S->>UI: Confirm constraints (skipped when spoken and nothing is missing)
   UI->>AI: POST constraints
   AI->>G: searchRestaurants / searchMenu
   G->>M: search_restaurants, search_menu
@@ -276,7 +280,8 @@ All endpoints return `{ ok: true, data }` or `{ ok: false, error: { code, messag
 | --- | --- | --- |
 | POST | `/api/ai/concierge/parse` | Sentence → `ConstraintCard` (people, budget incl. fees, diet[], protein, deliverBy, location) + clarifying question if needed |
 | POST | `/api/ai/concierge/plan` | Constraints → grounded cart proposal(s), per-person shares, `confirmToken`, explanation, violations=[] |
-| POST | `/api/ai/reel` | multipart image or `{ link, caption }` → `ReelMatch` (outcome, dish, restaurant, nearby options, dineout option, recipe cart) |
+| POST | `/api/ai/reel` | multipart image or `{ link, caption }` or `{ dish }` or `{ seen }` (an earlier reading, to change a filter without the AI), optional `diet` and `healthier` → `ReelMatch` (outcome, dish, restaurant, nearby options, dineout option, recipe cart, dishes that fit the diet, healthier dishes) |
+| POST | `/api/ai/transcribe` | multipart `audio` (≤2 MB) and `lang` → `{ text }`. Only for browsers without working speech recognition; the recording is not stored |
 | GET | `/api/ai/evals/latest` | Latest `eval_runs` row + per-case results |
 | POST | `/api/ai/evals/run` | Runs suite (dev only; guarded by `EVALS_ENABLED`) |
 
@@ -325,8 +330,11 @@ All endpoints return `{ ok: true, data }` or `{ ok: false, error: { code, messag
 - **Drop Windows:** cutoffs 12:15 / 4:15 / 10:15 PM; min 8 orders; restaurant cap per window; window fee ₹5 replaces platform fee.
 - **Hostel Pool:** 15-min timer; same building/drop-point only; everyone pays upfront; tiers at ₹500 and ₹1,000; max 3 pools/hour/user; alias + block only, never phone numbers.
 - **Squad Table:** tiers 4–5: 10% (15% off-peak 3–6 PM weekdays), 6–9: 15% (20%), 10+: 20% (25%); ₹100 deposit/head; only Student-Rewards-verified count; discount on food and soft drinks only.
-- **Concierge:** budget includes fees and taxes; dishes must come from tool results in this session; prices only from cart; real order only after explicit confirm and `ALLOW_REAL_ORDERS=true`.
-- **Reel to Order:** never store images; store only matched dish/outcome.
+- **Concierge:** budget includes fees and taxes; dishes must come from tool results in this session; prices only from cart; real order only after explicit confirm and `ALLOW_REAL_ORDERS=true`. A message that is not about food gets a short explanation, never an order card.
+- **Voice:** speech only fills in the request. A spoken request with people and budget searches at once; it never places an order. Normally the browser turns speech into text. If it can't, we record up to 20 seconds, send it to Groq through our server and keep nothing. Where neither works the mic is hidden and typing works as before.
+- **Diet:** what the student says beats the saved profile diet, which beats the veg default. A saved egg or non-veg diet counts only for an order for one person. The card always shows where the diet came from.
+- **Reel to Order:** never store images; store only matched dish/outcome. Every dish shown fits the chosen diet, which starts as the profile's. Changing it holds for the visit and doesn't change the profile.
+- **Nutrition:** the restaurant's own numbers win. Otherwise we show a range per portion, marked "Our rough estimate", and nothing for a dish we don't know. Never tell a student to skip a dish: offer a better option next to it, and keep both orderable. This is not medical advice.
 
 ## 10. Branching and merge plan
 
@@ -384,10 +392,16 @@ Rules: only humans commit and push (AI tools are never authors or co-authors); *
 | T8 | Dineout boost | Redeem ₹400 on Dineout with 4 guests | ₹480 value shown; boost line itemised |
 | T9 | Concierge happy path | "₹500 for 4, Jain, high protein, gate by 8 PM" | Constraint card → cart within ₹500 incl. fees, all dishes Jain, shares shown |
 | T10 | Concierge impossible budget | "₹100 for 4, high protein" | Says it can't; shows best-under-budget + cheapest-that-fits |
+| T24 | Voice order | `/ask` → Tap and speak → say "6 log, 150 per head, veg lunch" | Words appear while speaking; cart within ₹900 incl. fees without another tap; nothing is ordered until "Place order" |
+| T25 | Saved diet | Persona Meera asks for food without naming a diet | Card shows Jain with "comes from your profile"; every dish is Jain |
+| T29 | Not an order | Paste program code or random letters into `/ask` | "That doesn't look like a food order" with an example; no order card |
 | T11 | Grounding | Force mock LLM to name a non-existent dish | Dish removed before display; logged |
 | T12 | Real order guard | Place order with `ALLOW_REAL_ORDERS=false` | Simulated order id, banner "demo order" |
 | T13 | Reel same place | Upload fixture screenshot of a restaurant on Swiggy | Outcome `same_restaurant`, dish opens |
 | T14 | Reel far away | Upload Delhi reel fixture | `nearby_match`, original saved to Eatlist |
+| T26 | Reel diet filter | Kabir: butter chicken reel → tap Veg, then Vegan | Paneer Butter Masala, then vegan dishes; no chicken left on screen, no second upload |
+| T27 | Reel better option | Same reel → "Eating healthy? See a better option" | Up to two lighter dishes with the reason; calories and macros as ranges; Butter Chicken can still be ordered |
+| T28 | Voice without browser support | Open `/ask` in Firefox or Brave, or block the browser's speech service → speak | "Say it now", then the same cart as T24. No "internet" error |
 | T15 | Drop window cutoff | Join 1 PM window after cutoff | Rejected, next window offered |
 | T16 | Window under minimum | Close window with 5 orders | Cancelled; orders → normal delivery, fee waived |
 | T17 | Shelf collect | Enter correct OTP / wrong OTP / after 45 min | Collected / error / expired |

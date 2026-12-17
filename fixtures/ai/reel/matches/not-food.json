@@ -9,5 +9,20 @@
   "dineout": null,
   "recipeCart": null,
   "saveToEatlist": null,
-  "dietNote": null
+  "dietNote": null,
+  "alsoFits": [],
+  "healthier": null,
+  "seen": {
+    "subject": "not_food",
+    "dishName": null,
+    "dishKind": "unknown",
+    "cuisine": null,
+    "visibleText": "Cleaning my white sneakers in 5 minutes. Toothbrush + baking soda. That's it.",
+    "restaurantName": null,
+    "locationText": null,
+    "city": null,
+    "ingredients": [],
+    "guesses": [],
+    "confidence": 0.95
+  }
 }

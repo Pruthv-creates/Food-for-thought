@@ -127,5 +127,22 @@
     "name": "Chandni Halwai Corner",
     "city": "Delhi"
   },
-  "dietNote": null
+  "dietNote": null,
+  "alsoFits": [],
+  "healthier": null,
+  "seen": {
+    "subject": "dish",
+    "dishName": "Chole Bhature",
+    "dishKind": "veg",
+    "cuisine": "North Indian",
+    "visibleText": "Delhi's fluffiest CHOLE BHATURE. Chandni Halwai Corner, Chandni Chowk, Delhi",
+    "restaurantName": "Chandni Halwai Corner",
+    "locationText": "Chandni Chowk, Delhi",
+    "city": "Delhi",
+    "ingredients": [],
+    "guesses": [
+      "Chole Bhature"
+    ],
+    "confidence": 0.95
+  }
 }

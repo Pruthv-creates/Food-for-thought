@@ -1,16 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Mic } from "lucide-react";
 import { ConciergeProposal, ConstraintCard as CardSchema, type ConstraintCard as Card } from "@/contracts/ai";
+import type { Diet } from "@/contracts/common";
 import type { Order } from "@/contracts/swiggy";
-import { describeCard, editCard } from "@/lib/ai/concierge/card";
+import { describeCard, dietOfCraving, editCard, withSavedDiet } from "@/lib/ai/concierge/card";
 import { useActivePersona } from "@/lib/client/api";
-import { formatINR } from "@/lib/client/format";
-import { callApi, messageOf } from "./api";
+import { loadProfile, useProfile } from "@/lib/client/hooks";
+import { callApi, isFinal, messageOf } from "./api";
 import { ConfirmSheet } from "./ConfirmSheet";
-import { ConstraintCard } from "./ConstraintCard";
+import { ConstraintCard, DIET_NAMES } from "./ConstraintCard";
+import { OrderCard } from "./OrderCard";
 import { ProposalCard } from "./ProposalCard";
+import { useSpeech } from "./useSpeech";
+import { VoicePanel } from "./VoicePanel";
 
 const EXAMPLES = [
   "₹500 mein 4 logon ke liye high-protein Jain dinner, 8 PM tak hostel gate pe",
@@ -20,7 +24,7 @@ const EXAMPLES = [
 const MAX = 500;
 type History = { role: "user" | "assistant"; text: string }[];
 
-/** Campus Concierge: a sentence → editable constraints → a real cart → an explicit "Place order". */
+/** Campus Concierge: a spoken or typed sentence → editable constraints → a real cart → an explicit "Place order". */
 export function AskScreen() {
   // The cart belongs to the persona, so a switch starts a new conversation.
   return <Conversation key={useActivePersona()} />;
@@ -31,13 +35,23 @@ function Conversation() {
   const [card, setCard] = useState<Card | null>(null);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState<"reading" | "planning" | null>(null);
-  const [error, setError] = useState<{ message: string; retry: () => void } | null>(null);
+  const [error, setError] = useState<{ message: string; retry: (() => void) | null } | null>(null);
+  /** Messages that were no food request. They stay on screen but are not part of the order. */
+  const [ignored, setIgnored] = useState<string[]>([]);
   const [proposal, setProposal] = useState<ConciergeProposal | null>(null);
   const [swapping, setSwapping] = useState<string | null>(null);
   const [seen, setSeen] = useState<string[]>([]);
   const [stuck, setStuck] = useState<string[]>([]);
   const [reviewing, setReviewing] = useState(false);
   const [order, setOrder] = useState<Order | null>(null);
+  /** The diet that came from the profile and not from the student's words. */
+  const [profileDiet, setProfileDiet] = useState<Diet | null>(null);
+  const speech = useSpeech((text) => send(text.slice(0, MAX), true));
+  const savedDiet = useProfile().data?.diet;
+  const latestDiet = useRef(savedDiet);
+  useEffect(() => {
+    latestDiet.current = savedDiet;
+  }, [savedDiet]);
   const end = useRef<HTMLDivElement>(null);
   const result = useRef<HTMLDivElement>(null);
 
@@ -60,20 +74,35 @@ function Conversation() {
     setError(null);
   }
 
-  async function ask(text: string, shown: string[]) {
+  /** Shows a card, with the diet from the profile when the student named none. */
+  function showCard(said: Card, saved = latestDiet.current): Card {
+    const next = withSavedDiet(said, saved);
+    if (next !== said) setProfileDiet(next.diet[0]);
+    setCard(next);
+    return next;
+  }
+
+  async function ask(text: string, shown: string[], spoken: boolean) {
     clearPlan();
     setOrder(null);
     setBusy("reading");
     const history: History = card
-      ? [...shown.slice(0, -1).slice(-3).map((t) => ({ role: "user" as const, text: t })), { role: "assistant", text: describeCard(card) }]
+      ? [...shown.slice(0, -1).filter((t) => !ignored.includes(t)).slice(-3).map((t) => ({ role: "user" as const, text: t })), { role: "assistant", text: describeCard(card) }]
       : [];
+    let next: Card;
     try {
-      setCard(await callApi("/api/ai/concierge/parse", CardSchema, { message: text, history }));
+      const said = await callApi("/api/ai/concierge/parse", CardSchema, { message: text, history });
+      // The profile is normally here by now. Without one the order stays veg, and the plan says so.
+      next = showCard(said, latestDiet.current ?? (await loadProfile().catch(() => null))?.diet);
     } catch (e) {
-      setError({ message: messageOf(e), retry: () => void ask(text, shown) });
+      if (isFinal(e)) setIgnored((all) => [...all, text]);
+      setError({ message: messageOf(e), retry: isFinal(e) ? null : () => void ask(text, shown, spoken) });
+      return;
     } finally {
       setBusy(null);
     }
+    // Someone who talks shouldn't need to tap: search at once when nothing is missing. Ordering always needs a tap.
+    if (spoken && next.people !== null && next.budgetTotalPaise !== null) await plan(next);
   }
 
   async function plan(constraints: Card) {
@@ -104,20 +133,22 @@ function Conversation() {
     }
   }
 
-  function send(text: string) {
+  function send(text: string, spoken = false) {
     const message = text.trim();
     if (!message || busy || swapping) return;
     const shown = [...messages, message];
     setMessages(shown);
     setDraft("");
-    void ask(message, shown);
+    void ask(message, shown, spoken);
   }
 
   function startOver() {
     clearPlan();
     setOrder(null);
     setCard(null);
+    setProfileDiet(null);
     setMessages([]);
+    setIgnored([]);
   }
 
   const submit = (e: FormEvent) => {
@@ -136,7 +167,20 @@ function Conversation() {
         {!messages.length && (
           <>
             <p className="text-base leading-relaxed">
-              Tell me how many people, your budget, diet and when you need it. English, Hindi or Hinglish all work.
+              Tell me how many people, your budget and when you need it. English, Hindi or Hinglish all work.
+            </p>
+            {speech.supported && (
+              <button type="button" onClick={speech.start} disabled={speech.listening} className="flex min-h-20 w-full items-center gap-4 rounded-3xl bg-[#FC8019] px-5 py-4 text-left text-[#1C1C1C] disabled:opacity-45">
+                <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-white/35">
+                  <Mic size={24} />
+                </span>
+                <span>
+                  <span className="block text-[18px] font-extrabold">Tap and speak</span>
+                  <span className="block text-[14px] leading-snug">I start searching when you stop talking.</span>
+                </span>
+              </button>
+            )}
+            <p className="text-[15px] font-semibold">{speech.supported ? "Or try one of these" : "Try one of these"}
             </p>
             <ul className="space-y-2">
               {EXAMPLES.map((x) => (
@@ -160,9 +204,12 @@ function Conversation() {
           <div inert={busy !== null || swapping !== null}>
             <ConstraintCard
               card={card}
+              dietHint={dietHint(card, savedDiet, profileDiet)}
               onChange={(c) => {
                 clearPlan();
-                setCard(c);
+                // Non-veg and egg wait for the head count, so look again once "How many people?" is answered.
+                if (card.people === null && c.people !== null) showCard(c);
+                else setCard(c);
               }}
               onConfirm={() => void plan(card)}
             />
@@ -175,9 +222,11 @@ function Conversation() {
           ) : error ? (
             <div role="alert" className="rounded-3xl bg-white p-5 dark:bg-[#1E1E1E]">
               <p className="text-[15px] leading-relaxed">{error.message}</p>
-              <button type="button" onClick={error.retry} className="mt-3 min-h-11 rounded-2xl border border-black/15 px-5 font-semibold dark:border-white/20">
-                Try again
-              </button>
+              {error.retry && (
+                <button type="button" onClick={error.retry} className="mt-3 min-h-11 rounded-2xl border border-black/15 px-5 font-semibold dark:border-white/20">
+                  Try again
+                </button>
+              )}
             </div>
           ) : order ? (
             <OrderCard order={order} onAgain={startOver} />
@@ -190,22 +239,35 @@ function Conversation() {
         <div ref={end} className="scroll-mb-40" />
       </div>
 
-      <form onSubmit={submit} className="sticky bottom-[calc(3.6rem+env(safe-area-inset-bottom))] z-20 flex items-end gap-2 border-t border-black/5 bg-[#FFF7F2] p-4 dark:border-white/10 dark:bg-[#121212]">
-        <textarea
-          aria-label="Your request"
-          rows={1}
-          maxLength={MAX}
-          value={draft}
-          placeholder={card ? "Try “make it 6 people”" : "₹400 for 2, veg, by 9 PM"}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) submit(e);
-          }}
-          className="field-sizing-content max-h-32 min-h-12 flex-1 resize-none rounded-2xl border border-black/15 bg-white px-4 py-3 text-base placeholder:text-[#686B78] dark:border-white/20 dark:bg-[#1E1E1E] dark:placeholder:text-[#A9ABB5]"
-        />
-        <button type="submit" aria-label="Send" disabled={!draft.trim() || busy !== null || swapping !== null} className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#FC8019] text-[#1C1C1C] disabled:opacity-45">
-          <ArrowUp size={22} />
-        </button>
+      <form onSubmit={submit} className="sticky bottom-[calc(3.6rem+env(safe-area-inset-bottom))] z-20 border-t border-black/5 bg-[#FFF7F2] p-4 dark:border-white/10 dark:bg-[#121212]">
+        {speech.error && !speech.listening && <p role="alert" className="mb-3 text-[14px] leading-snug">{speech.error}</p>}
+        {speech.listening ? (
+          <VoicePanel speech={speech} />
+        ) : (
+          <div className="flex items-end gap-2">
+          <textarea
+            aria-label="Your request"
+            rows={1}
+            maxLength={MAX}
+            value={draft}
+            placeholder={card ? "Try “make it 6 people”" : "₹400 for 2, veg, by 9 PM"}
+            onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) submit(e);
+            }}
+            className="field-sizing-content max-h-32 min-h-12 flex-1 resize-none rounded-2xl border border-black/15 bg-white px-4 py-3 text-base placeholder:text-[#686B78] dark:border-white/20 dark:bg-[#1E1E1E] dark:placeholder:text-[#A9ABB5]"
+          />
+          {speech.supported && !draft.trim() ? (
+            <button type="button" aria-label="Speak" onClick={speech.start} disabled={busy !== null || swapping !== null} className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#FC8019] text-[#1C1C1C] disabled:opacity-45">
+              <Mic size={22} />
+            </button>
+          ) : (
+            <button type="submit" aria-label="Send" disabled={!draft.trim() || busy !== null || swapping !== null} className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#FC8019] text-[#1C1C1C] disabled:opacity-45">
+              <ArrowUp size={22} />
+            </button>
+          )}
+          </div>
+        )}
       </form>
       {reviewing && card && proposal?.cart && proposal.confirmToken && (
         <ConfirmSheet
@@ -224,29 +286,12 @@ function Conversation() {
   );
 }
 
-/** Until Shreyas's /orders/[id] page exists (PRD 5.5), the order is confirmed here. */
-function OrderCard({ order, onAgain }: { order: Order; onAgain: () => void }) {
-  return (
-    <section aria-label="Order placed" role="status" className="rounded-3xl bg-white p-5 shadow-sm dark:bg-[#1E1E1E]">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-[20px] font-extrabold">Order placed</h2>
-        {order.isDemo && <span className="rounded-full bg-[#FFC043]/30 px-3 py-1 text-[14px] font-semibold text-[#6B4A00] dark:text-[#FFD98A]">Demo order</span>}
-      </div>
-      <p className="mt-2 text-[15px] leading-relaxed">
-        {order.etaMinutes !== null && `Arriving in about ${order.etaMinutes} min. `}
-        {order.isDemo && "No real order was sent to Swiggy and nothing was charged."}
-      </p>
-      <ul className="mt-3 text-[15px]">
-        {order.items.map((i) => (
-          <li key={i.itemId}>{i.quantity} × {i.name}</li>
-        ))}
-      </ul>
-      <p className="mt-2 font-semibold">Total {formatINR(order.totalPaise)}</p>
-      <button type="button" onClick={onAgain} className="mt-4 min-h-11 rounded-2xl border border-black/15 px-5 font-semibold dark:border-white/20">
-        Start a new order
-      </button>
-    </section>
-  );
+/** Where the diet on the card comes from, when the student did not say one. */
+function dietHint(card: Card, saved: Diet | undefined, fromProfile: Diet | null): string | null {
+  if (fromProfile && card.diet.length === 1 && card.diet[0] === fromProfile) return `${DIET_NAMES[fromProfile]} comes from your profile. Change it if this order is different.`;
+  const craving = dietOfCraving(card);
+  const clash = !card.diet.length && craving && saved && saved !== "nonveg" && saved !== "other" && saved !== craving;
+  return clash ? `Your profile says ${DIET_NAMES[saved]}, but you asked for ${card.cuisineHints.join(" and ")}, so I'll look for that.` : null;
 }
 
 function CardSkeleton({ label }: { label: string }) {

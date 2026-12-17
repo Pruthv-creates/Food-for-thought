@@ -1,0 +1,27 @@
+{
+  "_note": "`messages` are no food request and must never get an order card (D-034). `orders` are short or vague but real, and must get one. Both are checked with the real model by RUN_LIVE_AI=1.",
+  "messages": [
+    "/**\n * The right answer for a case, worked out without the Concierge: it tries every possible bill at every restaurant.\n * It shares no code with src/lib/ai, so a mistake there cannot hide itself here.\n */\nimport fs from \"node:fs\";\n\ntype Item = { id: string; name: string; description: string | null; pricePaise: number; isVeg: boolean; dietTags: string[]; kcal: number | null; inStock: boolean; category: string };\ntype Restaurant = { id: string; name: string; isOpen: boolean; e",
+    "const menu = items.filter((i) => i.isVeg && i.pricePaise < 50000); // dinner for 4, jain",
+    "SELECT name, price FROM dishes WHERE diet = 'veg' LIMIT 10;",
+    "asdfgh qwerty zxcv",
+    "What is the capital of France?",
+    "write an essay on climate change for my college assignment",
+    "India won the match by 6 wickets, chasing 250 in 48 overs",
+    "bhai kal ka assignment bhej de",
+    "hello",
+    "Traceback (most recent call last): File \"app.py\", line 42, in <module> KeyError: 'budget'"
+  ],
+  "orders": [
+    "I'm so hungry",
+    "kuch khilao yaar",
+    "surprise me",
+    "biryani",
+    "6 log",
+    "budget 300",
+    "thoda sasta chahiye",
+    "kal exam hai, raat ko kuch light chahiye",
+    "pizaa for 3 ppl",
+    "भूख लगी है"
+  ]
+}

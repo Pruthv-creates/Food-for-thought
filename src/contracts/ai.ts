@@ -36,6 +36,11 @@ export const ConciergeParseRequest = z.object({
   history: z.array(z.object({ role: z.enum(["user", "assistant"]), text: z.string().max(500) })).max(20).default([]),
 });
 
+/** POST /api/ai/transcribe: a recording → text, for browsers without working speech recognition (D-029). */
+export const TranscribeLang = z.enum(["hi", "en"]);
+export const Transcript = z.object({ text: z.string() });
+export type Transcript = z.infer<typeof Transcript>;
+
 export const PersonShare = z.object({
   personLabel: z.string(),
   sharePaise: Paise,
@@ -75,6 +80,24 @@ export type ConciergePlanRequest = z.infer<typeof ConciergePlanRequest>;
 export const ReelOutcome = z.enum(["same_restaurant", "nearby_match", "dineout", "recipe", "no_food", "unsure"]);
 export type ReelOutcome = z.infer<typeof ReelOutcome>;
 
+/** What the reel shows, as read once by the AI. Sending it back searches again with other filters, without the AI (D-028). */
+export const ReelSeen = z.object({
+  subject: z.enum(["dish", "recipe", "place", "not_food"]),
+  dishName: z.string().max(80).nullable(),
+  dishKind: z.enum(["veg", "egg", "nonveg", "unknown"]),
+  cuisine: z.string().max(60).nullable(),
+  visibleText: z.string().max(400),
+  restaurantName: z.string().max(80).nullable(),
+  locationText: z.string().max(100).nullable(),
+  city: z.string().max(60).nullable(),
+  ingredients: z.array(z.string().max(60)).max(12),
+  guesses: z.array(z.string().max(60)).max(3),
+  confidence: z.number().min(0).max(1),
+});
+export type ReelSeen = z.infer<typeof ReelSeen>;
+
+const ReelDish = z.object({ restaurant: Restaurant, item: MenuItem });
+
 export const ReelMatch = z.object({
   outcome: ReelOutcome,
   dishName: z.string().nullable(),
@@ -96,6 +119,11 @@ export const ReelMatch = z.object({
     .nullable(),
   saveToEatlist: z.object({ name: z.string(), city: z.string().nullable() }).nullable(),
   dietNote: z.string().nullable(),
+  /** Nothing like the reel fits the diet: dishes that do fit, although they are something else (D-028). */
+  alsoFits: z.array(ReelDish).default([]),
+  /** null when not asked for. `why` is a fact from the menu, such as "Grilled, 430 kcal" (D-028). */
+  healthier: z.array(ReelDish.extend({ why: z.string() })).nullable().default(null),
+  seen: ReelSeen.nullable().default(null),
 });
 export type ReelMatch = z.infer<typeof ReelMatch>;
 
@@ -105,6 +133,12 @@ export const ReelTextRequest = z.object({
   caption: z.string().max(2000).optional(),
   /** A tapped guess or a typed dish name. Skips the AI (D-019). */
   dish: z.string().trim().min(2).max(80).optional(),
+  /** The diet chosen on the screen, or saved in the profile. Without it the persona decides (D-025, D-028). */
+  diet: Diet.optional(),
+  /** Also look for lighter dishes (D-028). */
+  healthier: z.boolean().optional(),
+  /** `seen` from an earlier answer, to change a filter. Skips the AI (D-028). */
+  seen: ReelSeen.optional(),
 });
 export type ReelTextRequest = z.infer<typeof ReelTextRequest>;
 

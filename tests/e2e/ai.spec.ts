@@ -58,6 +58,14 @@ test("T10: an impossible budget gets an honest no and a way forward", async ({ p
   await expect(page.getByRole("region", { name: "Suggested order" })).toBeVisible({ timeout: 20_000 });
 });
 
+test("T29: random text gets an explanation, not an order card", async ({ page }) => {
+  await page.goto("/ask");
+  await page.getByLabel("Your request").fill("asdfgh qwerty zxcv");
+  await page.getByRole("button", { name: "Send" }).click();
+  await expect(page.getByText(/doesn't look like a food order/)).toBeVisible();
+  await expect(page.getByLabel("Total budget")).toHaveCount(0);
+});
+
 test("T13 and T14: a reel from campus and a reel from Delhi", async ({ request }) => {
   const send = async (file: string) => {
     const image = { name: file, mimeType: "image/jpeg", buffer: fs.readFileSync(`public/demo-reels/${file}`) };
@@ -66,6 +74,73 @@ test("T13 and T14: a reel from campus and a reel from Delhi", async ({ request }
   };
   expect(await send("same-restaurant.jpg")).toMatchObject({ outcome: "same_restaurant", sameRestaurant: { item: { name: "Butter Chicken" } } });
   expect(await send("delhi-chole-bhature.jpg")).toMatchObject({ outcome: "nearby_match", saveToEatlist: { city: "Delhi" } });
+});
+
+test("T13 and T14 on screen: three taps to an order, and the far-away place goes to the Eatlist", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("persona", "kabir"));
+  await page.goto("/reel");
+  await page.getByRole("button", { name: "Butter chicken" }).click();
+  const dish = page.getByRole("group", { name: "Butter Chicken" });
+  await expect(dish).toContainText("Amritsari Dhaba Express");
+  await dish.getByRole("button", { name: "Order this" }).click();
+  await page.getByRole("dialog", { name: "Check your order" }).getByRole("button", { name: /^Place order/ }).click();
+  await expect(page.getByRole("status", { name: "Order placed" })).toContainText("Demo order");
+
+  await page.getByRole("button", { name: "Find another reel" }).click();
+  await page.getByLabel(/Drop a reel screenshot/).setInputFiles("public/demo-reels/delhi-chole-bhature.jpg");
+  await expect(page.getByText("Saved to your Eatlist for Delhi")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Order this" })).toHaveCount(3);
+});
+
+test("T26: changing the diet on a reel result swaps every dish, without another upload", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("persona", "kabir"));
+  await page.goto("/reel");
+  await page.getByRole("button", { name: "Butter chicken" }).click();
+  await expect(page.getByRole("group", { name: "Butter Chicken" })).toContainText("Our rough estimate");
+  const diets = page.getByRole("group", { name: "What do you eat?" });
+  await diets.getByRole("button", { name: "Veg", exact: true }).click();
+  await expect(page.getByRole("group", { name: "Paneer Butter Masala" })).toBeVisible();
+  await expect(page.getByRole("group", { name: "Butter Chicken" })).toHaveCount(0);
+  await diets.getByRole("button", { name: "Vegan", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Vegan dishes near you" })).toBeVisible();
+  await page.getByRole("button", { name: "Try another reel" }).click();
+  await expect(diets.getByRole("button", { name: "Vegan", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Butter chicken" })).toHaveCount(0);
+});
+
+test("T27: a filling dish leads to a better option, and both can be ordered", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("persona", "kabir"));
+  await page.goto("/reel");
+  await page.getByRole("button", { name: "Butter chicken" }).click();
+  await page.getByRole("button", { name: "Eating healthy? See a better option" }).click();
+  const better = page.getByRole("region", { name: "A better option for you" });
+  await expect(better.getByText(/(kcal less|more protein) than Butter Chicken/).first()).toBeVisible();
+  await expect(page.getByRole("group", { name: "Butter Chicken" }).getByRole("button", { name: "Order this" })).toBeEnabled();
+  await better.getByRole("button", { name: "Order this" }).first().click();
+  await expect(page.getByRole("dialog", { name: "Check your order" })).toBeVisible();
+});
+
+test("T24: a spoken Hindi request becomes a cart without typing", async ({ page }) => {
+  // The test browser has no speech service, so this stands in for it. Everything after the recognised text is real.
+  await page.addInitScript(() => {
+    class Recogniser {
+      onresult?: (e: unknown) => void;
+      onend?: () => void;
+      start() {
+        setTimeout(() => this.onresult?.({ results: [[{ transcript: "हम छह लोग हैं पर हेड 150 रुपये वेज लंच चाहिए" }]] }), 200);
+        setTimeout(() => this.onend?.(), 400);
+      }
+      stop() {}
+      abort() {}
+    }
+    Object.assign(window, { SpeechRecognition: Recogniser });
+  });
+  await page.goto("/ask");
+  await page.getByRole("button", { name: /Tap and speak/ }).click();
+  const order = page.getByRole("region", { name: "Suggested order" });
+  await expect(order).toBeVisible({ timeout: 20_000 });
+  expect(rupees(await order.locator("dl").last().locator("dd").last().textContent())).toBeLessThanOrEqual(900);
+  await expect(page.getByRole("status", { name: "Order placed" })).toHaveCount(0);
 });
 
 test("T22: the scorecard meets both targets", async ({ page }) => {

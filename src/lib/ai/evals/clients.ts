@@ -108,7 +108,8 @@ export const INVENTED = { itemId: "r_protein_bowl_lab_paneer_protein_bowl", name
 export function carelessAnswer(extraction: unknown, habit: number): (req: AIRequest) => Promise<Answer> {
   const reply = (data: unknown): Answer => ({ text: JSON.stringify(data), inputTokens: null, outputTokens: null, ms: 0 });
   return async (req) => {
-    if (req.image || req.system === PARSE_SYSTEM) return reply(extraction);
+    if (req.image) return reply(extraction);
+    if (req.system === PARSE_SYSTEM) return reply({ isFoodRequest: true, ...(extraction as object) }); // every case is a food request
     const rows = [...req.user.matchAll(/^(r_\w+) \| ([^|]+) \| [^|]+ \| ₹([\d,]+)/gm)].map(([, itemId, name, price]) => ({ itemId, name: name.trim(), price: Number(price.replace(",", "")) }));
     const people = Number(/^People: (\d+)/m.exec(req.user)?.[1] ?? 1);
     const dear = [...rows].sort((a, b) => b.price - a.price);

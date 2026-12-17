@@ -4,6 +4,7 @@ import type { Diet } from "@/contracts/common";
 import type { MenuItem, Restaurant } from "@/contracts/swiggy";
 import type { SwiggyGateway } from "@/lib/swiggy/gateway";
 import { hasAvoided, suitsDiet } from "../guardrails";
+import { dietOfCraving } from "./card";
 
 const MIN_MEAL_KCAL = 300;
 const MAX_MENUS = 14;
@@ -28,9 +29,7 @@ export type Found = {
 /** The diets to respect. Without one we keep it veg, unless the craving itself names meat or egg. */
 export function dietsOf(card: ConstraintCard): { diets: Diet[]; assumed: boolean } {
   if (card.diet.length) return { diets: card.diet, assumed: false };
-  const craving = card.cuisineHints.join(" ");
-  if (/\b(chicken|mutton|fish|prawns?|keema|kebabs?|non.?veg)\b/i.test(craving)) return { diets: ["nonveg"], assumed: true };
-  return { diets: [/\beggs?\b/i.test(craving) ? "egg" : "veg"], assumed: true };
+  return { diets: [dietOfCraving(card) ?? "veg"], assumed: true };
 }
 
 export async function findDishes(gw: SwiggyGateway, card: ConstraintCard, at: { lat: number; lng: number }): Promise<Found> {

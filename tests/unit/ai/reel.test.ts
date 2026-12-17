@@ -127,6 +127,42 @@ describe("diet", () => {
       }
   });
 
+  it("offers dishes that fit when nothing like the reel does", async () => {
+    for (const diet of ["vegan", "jain", "veg"] as const) {
+      const m = await match({ dishName: "Sushi Platter", cuisine: "Japanese" }, { diet });
+      expect(m.nearby).toEqual([]);
+      expect(m.alsoFits.length, diet).toBeGreaterThan(0);
+      for (const { item } of m.alsoFits) expect(suitsDiet(item, diet), item.name).toBe(true);
+    }
+  });
+
+  it.each(["veg", "jain", "egg", "vegan", "nonveg"] as const)("healthier dishes fit a %s diet too, and say why", async (diet) => {
+    for (const dish of ["Butter Chicken", "Chicken Biryani", "Veg Fried Momos", "Chole Bhature"]) {
+      const { healthier } = await match({}, { diet, req: { dish, healthier: true } });
+      expect(healthier!.length).toBeLessThanOrEqual(3);
+      for (const { item, why } of healthier!) {
+        expect(suitsDiet(item, diet), item.name).toBe(true);
+        expect(why).toBeTruthy();
+      }
+    }
+    expect((await match({ dishName: "Butter Chicken" }, { diet })).healthier).toBeNull(); // only when asked for
+  });
+
+  it("changes the diet from what was read before, without the AI or a second record", async () => {
+    const first = await match(cases[0].extraction as ReelExtraction);
+    const before = listReelMatches().length;
+    const { client, seen } = saw({});
+    const again = await matchReel({ seen: first.seen!, diet: "veg" }, { persona: "kabir", client, gw: mock("kabir").gw, at: campus(), now: T0 });
+    expect(again.sameRestaurant!.item.name).toBe("Paneer Butter Masala");
+    expect(seen).toHaveLength(0);
+    expect(listReelMatches()).toHaveLength(before);
+  });
+
+  it("doesn't save a place for later that delivers here but has nothing to eat", async () => {
+    const m = await match(cases[0].extraction as ReelExtraction, { diet: "vegan" });
+    expect(m).toMatchObject({ outcome: "nearby_match", saveToEatlist: null });
+  });
+
   it("finds the Jain version and says the reel did not promise one", async () => {
     const m = await match({ dishName: "Pav Bhaji", dishKind: "veg" }, { persona: "meera" });
     expect(m.nearby[0].item.name).toBe("Jain Pav Bhaji");
@@ -267,4 +303,13 @@ describe.skipIf(!process.env.RUN_LIVE_AI)("reel (live model)", () => {
     const image = { base64: fs.readFileSync(c.image).toString("base64"), mime: "image/jpeg" as const };
     expect(await matchReel({ image }, { persona: "kabir", gw: mock("kabir").gw, at: campus(), now: T0 })).toMatchObject(c.expect);
   });
+});
+
+it("the diet saved in the profile beats the persona's", async () => {
+  const res = await POST(new Request("http://test/api/ai/reel", { method: "POST", headers: { "x-persona": "kabir", "content-type": "application/json" }, body: JSON.stringify({ dish: "Butter Chicken", diet: "jain" }) }), {});
+  const { data } = apiOk(ReelMatch).parse(await res.json());
+  const dishes = [...data.nearby.map((n) => n.item), ...(data.sameRestaurant ? [data.sameRestaurant.item] : [])];
+  expect(dishes.length).toBeGreaterThan(0);
+  expect(dishes.every((d) => suitsDiet(d, "jain"))).toBe(true);
+  expect(data.dietNote).toMatch(/Jain/);
 });

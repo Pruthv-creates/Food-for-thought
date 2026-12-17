@@ -3,14 +3,15 @@ import { describe, expect, it } from "vitest";
 import { ConstraintCard } from "@/contracts/ai";
 import { Extraction, parseConstraints, toCard } from "@/lib/ai/concierge/parse";
 import { parseCases, stubClient } from "@/lib/ai/providers/stub";
+import notOrders from "../../../fixtures/ai/parse/not-orders.json";
 
 const at = (now: string) => Date.parse(now);
 
 describe("concierge parse (recorded AI answers)", () => {
-  it("has 25 cases with unique ids and messages", () => {
-    expect(parseCases).toHaveLength(25);
-    expect(new Set(parseCases.map((c) => c.id)).size).toBe(25);
-    expect(new Set(parseCases.map((c) => c.message.toLowerCase())).size).toBe(25);
+  it("has 29 cases with unique ids and messages", () => {
+    expect(parseCases).toHaveLength(29);
+    expect(new Set(parseCases.map((c) => c.id)).size).toBe(29);
+    expect(new Set(parseCases.map((c) => c.message.toLowerCase())).size).toBe(29);
   });
 
   it.each(parseCases.map((c) => [c.id, c] as const))("%s", async (_id, c) => {
@@ -49,7 +50,7 @@ it("eggs but no meat is a diet, not also something to avoid", () => {
 describe("a budget is per person only when the student says so", () => {
   // The AI answers per_person every time here.
   const total = async (message: string, people: number, budgetRupees: number, history: { role: "user" | "assistant"; text: string }[] = []) => {
-    const answer = { people, budgetRupees, budgetBasis: "per_person", diet: [], highProtein: false, avoid: [], deliverHour: null, deliverMinute: null, meridiem: "unspecified", deliverInMinutes: null, deliverTo: null, cuisines: [] };
+    const answer = { isFoodRequest: true, people, budgetRupees, budgetBasis: "per_person", diet: [], highProtein: false, avoid: [], deliverHour: null, deliverMinute: null, meridiem: "unspecified", deliverInMinutes: null, deliverTo: null, cuisines: [] };
     const client = { name: "t", complete: async () => ({ text: JSON.stringify(answer), inputTokens: 1, outputTokens: 1 }) };
     return (await parseConstraints({ message, history }, { client })).budgetTotalPaise! / 100;
   };
@@ -63,4 +64,39 @@ describe("a budget is per person only when the student says so", () => {
   it("remembers it from earlier in the chat", async () => {
     expect(await total("make it 6 people", 6, 150, [{ role: "assistant", text: "people: 4; budget: ₹150 per person" }])).toBe(900);
   });
+});
+
+it("hears 'per head' in Devanagari, and no 'har' inside another word", () => {
+  const basis = async (message: string) => {
+    const client = { name: "fake", complete: async () => ({ text: JSON.stringify({ isFoodRequest: true, people: 4, budgetRupees: 200, budgetBasis: "per_person", diet: [], highProtein: false, avoid: [], deliverHour: null, deliverMinute: null, meridiem: "unspecified", deliverInMinutes: null, deliverTo: null, cuisines: [] }), inputTokens: 1, outputTokens: 1 }) };
+    return (await parseConstraints({ message, history: [] }, { client })).budgetTotalPaise;
+  };
+  return Promise.all([
+    expect(basis("4 लोग पर पर्सन 200")).resolves.toBe(80000),
+    expect(basis("4 लोग हर एक के 200")).resolves.toBe(80000),
+    expect(basis("शहर के बाहर 4 लोग 200 में")).resolves.toBe(20000),
+  ]);
+});
+
+describe("a message that is not about food (D-034)", () => {
+  it.each(notOrders.messages)("gets no order card: %s", async (message) => {
+    await expect(parseConstraints({ message, history: [] }, { client: stubClient() })).rejects.toMatchObject({ code: "BAD_REQUEST", status: 400, message: expect.stringMatching(/doesn't look like a food order/) });
+  });
+
+  it("gets none either when the AI finds numbers and diets inside pasted code", async () => {
+    const answer = { ...parseCases[0].extraction, isFoodRequest: false, people: 4, budgetRupees: 500, budgetBasis: "total", diet: ["jain"], highProtein: false, avoid: [], deliverHour: null, deliverMinute: null, meridiem: "unspecified", deliverInMinutes: null, deliverTo: null, cuisines: [] };
+    const client = { name: "t", complete: async () => ({ text: JSON.stringify(answer), inputTokens: 1, outputTokens: 1 }) };
+    await expect(parseConstraints({ message: "const people = 4", history: [] }, { client })).rejects.toThrow(/food order/);
+  });
+});
+
+describe.skipIf(!process.env.RUN_LIVE_AI)("food request or not (live model)", () => {
+  const ask = async (message: string) => {
+    try {
+      process.loadEnvFile(".env.local");
+    } catch {}
+    return parseConstraints({ message, history: [] });
+  };
+  it.each(notOrders.messages)("not an order: %s", { timeout: 60_000 }, (m) => expect(ask(m)).rejects.toThrow(/food order/));
+  it.each(notOrders.orders)("an order: %s", { timeout: 60_000 }, async (m) => expect((await ask(m)).budgetIncludesFees).toBe(true));
 });

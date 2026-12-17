@@ -9,13 +9,14 @@ import { formatINR } from "@/lib/client/format";
 import { MAX_PEOPLE, PLACE_LABELS, answerQuestion, editCard, type CardPatch } from "@/lib/ai/concierge/card";
 
 const DIETS: [Diet, string][] = [["veg", "Veg"], ["jain", "Jain"], ["egg", "Egg"], ["nonveg", "Non-veg"], ["vegan", "Vegan"], ["other", "Other"]];
+export const DIET_NAMES = Object.fromEntries(DIETS) as Record<Diet, string>;
 const chip = "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-[15px] font-semibold";
 const off = "border-black/15 bg-white dark:border-white/20 dark:bg-transparent";
 const on = "border-[#1C1C1C] bg-[#1C1C1C] text-white dark:border-white dark:bg-white dark:text-[#1C1C1C]";
 const field = "min-h-11 rounded-xl border border-black/15 bg-white px-3 text-[15px] font-semibold tabular-nums dark:border-white/20 dark:bg-[#2A2A2A]";
 
 /** Editable constraints. Edits are applied locally by editCard, so no AI call is made. */
-export function ConstraintCard({ card, onChange, onConfirm }: { card: Card; onChange: (card: Card) => void; onConfirm: () => void }) {
+export function ConstraintCard({ card, dietHint, onChange, onConfirm }: { card: Card; dietHint?: string | null; onChange: (card: Card) => void; onConfirm: () => void }) {
   const edit = (patch: CardPatch) => onChange(editCard(card, patch));
   const [budgetText, setBudgetText] = useState<string | null>(null);
   const budgetId = useId();
@@ -83,6 +84,7 @@ export function ConstraintCard({ card, onChange, onConfirm }: { card: Card; onCh
             </Toggle>
           ))}
         </Group>
+        {dietHint && <p className="-mt-2 text-[13px] text-[#686B78] dark:text-[#A9ABB5]">{dietHint}</p>}
 
         <Group label="Protein">
           <Toggle pressed={card.proteinPreference === "high"} onClick={() => edit({ proteinPreference: card.proteinPreference === "high" ? "normal" : "high" })}>

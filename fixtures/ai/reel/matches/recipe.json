@@ -87,5 +87,31 @@
     ]
   },
   "saveToEatlist": null,
-  "dietNote": null
+  "dietNote": null,
+  "alsoFits": [],
+  "healthier": null,
+  "seen": {
+    "subject": "recipe",
+    "dishName": "Paneer Bhurji",
+    "dishKind": "veg",
+    "cuisine": "North Indian",
+    "visibleText": "10-MIN PANEER BHURJI hostel recipe. You need: paneer, 2 onions, 2 tomatoes, 1 capsicum, ginger, garam masala, kasuri methi, coriander",
+    "restaurantName": null,
+    "locationText": null,
+    "city": null,
+    "ingredients": [
+      "paneer",
+      "onion",
+      "tomato",
+      "capsicum",
+      "ginger",
+      "garam masala",
+      "kasuri methi",
+      "coriander"
+    ],
+    "guesses": [
+      "Paneer Bhurji"
+    ],
+    "confidence": 0.95
+  }
 }

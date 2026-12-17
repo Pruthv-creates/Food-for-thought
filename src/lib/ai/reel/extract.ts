@@ -43,8 +43,8 @@ export async function extractReel({ image, caption }: ReelInput, client?: AIClie
   return clean(raw, caption);
 }
 
-/** The model may repeat text a stranger wrote, so every string becomes short, plain data before it is searched or shown. */
-function clean(x: ReelExtraction, caption = ""): ReelExtraction {
+/** The model may repeat text a stranger wrote, and `seen` comes back from a browser, so every string becomes short, plain data before it is searched or shown. */
+export function clean(x: ReelExtraction, caption = ""): ReelExtraction {
   const short = (s: string | null, max = 60) => (s && !/^(null|none|unknown|n\/?a)$/i.test(s.trim()) && sanitizeUntrusted(s, max)) || null;
   const list = (xs: string[], max: number) => distinct(xs.map((s) => short(s, 40))).slice(0, max);
   const ingredients = list(x.ingredients, 12);

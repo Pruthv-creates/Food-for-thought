@@ -1,0 +1,97 @@
+{
+  "_note": "Sentences as a speech recogniser writes them: Hindi in Devanagari, no punctuation, no ₹ sign (D-026). `extraction` is what the AI should report; `expect` is checked against the final card.",
+  "cases": [
+    {
+      "id": "spoken-hindi-demo",
+      "message": "500 में 4 लोगों के लिए हाई प्रोटीन जैन डिनर रात 8 बजे तक हॉस्टल गेट पे",
+      "extraction": {
+        "people": 4,
+        "budgetRupees": 500,
+        "diet": [
+          "jain"
+        ],
+        "highProtein": true,
+        "deliverHour": 8,
+        "meridiem": "pm",
+        "deliverTo": "hostel_gate"
+      },
+      "expect": {
+        "people": 4,
+        "budgetTotalPaise": 50000,
+        "diet": [
+          "jain"
+        ],
+        "proteinPreference": "high",
+        "deliverBy": "20:00",
+        "deliverTo": "hostel_gate",
+        "missing": []
+      }
+    },
+    {
+      "id": "spoken-hindi-per-head",
+      "message": "हम छह लोग हैं पर हेड 150 रुपये वेज लंच चाहिए",
+      "extraction": {
+        "people": 6,
+        "budgetRupees": 150,
+        "budgetBasis": "per_person",
+        "diet": [
+          "veg"
+        ]
+      },
+      "expect": {
+        "people": 6,
+        "budgetTotalPaise": 90000,
+        "budgetPerPersonPaise": 15000,
+        "diet": [
+          "veg"
+        ]
+      }
+    },
+    {
+      "id": "spoken-hindi-avoid",
+      "message": "दो लोगों के लिए 400 रुपये में कुछ भी बिना प्याज और लहसुन के",
+      "extraction": {
+        "people": 2,
+        "budgetRupees": 400,
+        "avoid": [
+          "प्याज",
+          "garlic"
+        ]
+      },
+      "expect": {
+        "people": 2,
+        "budgetTotalPaise": 40000,
+        "budgetPerPersonPaise": null,
+        "diet": [],
+        "allergies": [
+          "onion",
+          "garlic"
+        ]
+      }
+    },
+    {
+      "id": "spoken-english",
+      "message": "uh we are four people five hundred rupees total jain food high protein by eight pm at the hostel gate",
+      "extraction": {
+        "people": 4,
+        "budgetRupees": 500,
+        "diet": [
+          "jain"
+        ],
+        "highProtein": true,
+        "deliverHour": 8,
+        "meridiem": "pm",
+        "deliverTo": "hostel_gate"
+      },
+      "expect": {
+        "people": 4,
+        "budgetTotalPaise": 50000,
+        "diet": [
+          "jain"
+        ],
+        "deliverBy": "20:00",
+        "deliverTo": "hostel_gate"
+      }
+    }
+  ]
+}
