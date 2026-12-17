@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useId, useRef } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "framer-motion";
 import { X } from "lucide-react";
 import { cn } from "./cn";
@@ -42,7 +43,10 @@ export function BottomSheet({
     }
   };
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  // On <body>, because a parent with a blur or a transform (the top bar) would move a fixed sheet off the screen.
+  return createPortal(
     <AnimatePresence>
       {open && (
         <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
@@ -126,6 +130,7 @@ export function BottomSheet({
           </motion.div>
         </div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
