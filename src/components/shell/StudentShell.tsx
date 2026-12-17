@@ -5,15 +5,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MapPin, Wallet } from "lucide-react";
-import { UserProfile, WalletSummary } from "@/contracts/engine";
-import {
-  apiGet,
-  ApiError,
-  useActivePersona,
-  useApi,
-} from "@/lib/client/api";
+import { useActivePersona } from "@/lib/client/api";
 import { formatINR } from "@/lib/client/format";
-import { getMockResponse } from "@/lib/client/mocks";
+import { useProfile, useWallet } from "@/lib/client/hooks";
 import { ToastProvider } from "@/components/ui";
 import { BottomNav } from "./BottomNav";
 import { PersonaSwitcher } from "./PersonaSwitcher";
@@ -28,45 +22,8 @@ function ShellInner({ children }: { children: React.ReactNode }) {
   const persona = useActivePersona();
   const [switcherOpen, setSwitcherOpen] = useState(false);
 
-  const { data: profile } = useApi<UserProfile>(
-    `me:${persona}`,
-    async () => {
-      try {
-        return await apiGet("/api/me", UserProfile);
-      } catch (err) {
-        if (
-          err instanceof ApiError &&
-          err.status === 404 &&
-          process.env.NEXT_PUBLIC_USE_MOCKS !== "false"
-        ) {
-          const fallback = getMockResponse("GET", "/api/me", persona);
-          if (fallback) return UserProfile.parse(fallback.data);
-        }
-        throw err;
-      }
-    },
-    { revalidateOnFocus: true },
-  );
-
-  const { data: wallet } = useApi<WalletSummary>(
-    `wallet:${persona}`,
-    async () => {
-      try {
-        return await apiGet("/api/wallet", WalletSummary);
-      } catch (err) {
-        if (
-          err instanceof ApiError &&
-          err.status === 404 &&
-          process.env.NEXT_PUBLIC_USE_MOCKS !== "false"
-        ) {
-          const fallback = getMockResponse("GET", "/api/wallet", persona);
-          if (fallback) return WalletSummary.parse(fallback.data);
-        }
-        throw err;
-      }
-    },
-    { revalidateOnFocus: true },
-  );
+  const { data: profile } = useProfile();
+  const { data: wallet } = useWallet();
 
   // Redirect first-time un-onboarded student personas to /onboarding
   useEffect(() => {
@@ -136,7 +93,7 @@ function ShellInner({ children }: { children: React.ReactNode }) {
             animate={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
             exit={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.15, ease: "easeOut" }}
-            className="flex-1 px-4 py-4"
+            className="flex flex-1 flex-col px-4 py-4"
           >
             {children}
           </motion.main>

@@ -13,15 +13,9 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
-import { UserProfile, WalletSummary } from "@/contracts/engine";
-import {
-  apiGet,
-  ApiError,
-  useActivePersona,
-  useApi,
-} from "@/lib/client/api";
+import { useActivePersona } from "@/lib/client/api";
 import { formatINR } from "@/lib/client/format";
-import { getMockResponse } from "@/lib/client/mocks";
+import { useProfile, useWallet } from "@/lib/client/hooks";
 import {
   Button,
   Card,
@@ -39,43 +33,8 @@ export default function MePage() {
   const persona = useActivePersona();
   const [switcherOpen, setSwitcherOpen] = useState(false);
 
-  const { data: profile, isLoading: profileLoading } = useApi<UserProfile>(
-    `me:${persona}`,
-    async () => {
-      try {
-        return await apiGet("/api/me", UserProfile);
-      } catch (err) {
-        if (
-          err instanceof ApiError &&
-          err.status === 404 &&
-          process.env.NEXT_PUBLIC_USE_MOCKS !== "false"
-        ) {
-          const fallback = getMockResponse("GET", "/api/me", persona);
-          if (fallback) return UserProfile.parse(fallback.data);
-        }
-        throw err;
-      }
-    },
-  );
-
-  const { data: wallet } = useApi<WalletSummary>(
-    `wallet:${persona}`,
-    async () => {
-      try {
-        return await apiGet("/api/wallet", WalletSummary);
-      } catch (err) {
-        if (
-          err instanceof ApiError &&
-          err.status === 404 &&
-          process.env.NEXT_PUBLIC_USE_MOCKS !== "false"
-        ) {
-          const fallback = getMockResponse("GET", "/api/wallet", persona);
-          if (fallback) return WalletSummary.parse(fallback.data);
-        }
-        throw err;
-      }
-    },
-  );
+  const { data: profile, isLoading: profileLoading } = useProfile();
+  const { data: wallet } = useWallet();
 
   const dietChip =
     profile?.diet && profile.diet !== "other" ? profile.diet : undefined;

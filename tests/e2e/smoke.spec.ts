@@ -5,5 +5,6 @@ test("home page and health endpoint respond", async ({ page, request }) => {
   const health = await request.get("/api/health");
   expect(health.ok()).toBeTruthy();
   await page.goto("/");
-  await expect(page.getByText("Swiggy Campus")).toBeVisible();
+  await expect(page).toHaveURL(/\/home$/);
+  await expect(page.getByRole("navigation", { name: "Primary student navigation" })).toBeVisible();
 });

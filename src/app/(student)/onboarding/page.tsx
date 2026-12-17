@@ -18,8 +18,9 @@ import {
   apiPatch,
   ApiError,
   getActivePersona,
-  invalidateApiCache,
+  setApiData,
 } from "@/lib/client/api";
+import { useProfile } from "@/lib/client/hooks";
 import { getMockResponse } from "@/lib/client/mocks";
 import { Button, Card, Chip, cn, useToast } from "@/components/ui";
 import { DIET_LABELS, RESIDENCE_LABELS } from "@/components/shell";
@@ -78,10 +79,14 @@ export default function OnboardingPage() {
   const prefersReducedMotion = useReducedMotion();
 
   const [step, setStep] = useState<0 | 1 | 2>(0);
-  const [residenceType, setResidenceType] = useState<ResidenceType>("pg_no_meals");
-  const [diet, setDiet] = useState<Diet>("veg");
-  const [proteinGoal, setProteinGoal] = useState<boolean>(true);
-  const [year, setYear] = useState<number>(2);
+  // Starts from the saved profile: otherwise "Finish" would turn a Jain student's diet back to Veg.
+  const { data: profile } = useProfile();
+  const [changes, setChanges] = useState<{ residenceType?: ResidenceType; diet?: Diet; proteinGoal?: boolean; year?: number }>({});
+  const residenceType = changes.residenceType ?? profile?.residenceType ?? "pg_no_meals";
+  const diet = changes.diet ?? profile?.diet ?? "veg";
+  const proteinGoal = changes.proteinGoal ?? profile?.proteinGoal ?? true;
+  const year = changes.year ?? profile?.year ?? 2;
+  const change = (next: typeof changes) => setChanges((c) => ({ ...c, ...next }));
   const [saving, setSaving] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
 
@@ -106,21 +111,23 @@ export default function OnboardingPage() {
     });
 
     try {
+      let saved: UserProfile;
       try {
-        await apiPatch("/api/me", UserProfile, payload);
+        saved = await apiPatch("/api/me", UserProfile, payload);
       } catch (err) {
         if (
           err instanceof ApiError &&
           err.status === 404 &&
           process.env.NEXT_PUBLIC_USE_MOCKS !== "false"
         ) {
-          getMockResponse("PATCH", "/api/me", getActivePersona(), payload);
+          saved = UserProfile.parse(getMockResponse("PATCH", "/api/me", getActivePersona(), payload)?.data);
         } else {
           throw err;
         }
       }
 
-      invalidateApiCache(`me:${getActivePersona()}`);
+      // The shell reads this too. With the old profile it would send a new student straight back here.
+      setApiData("me", saved);
       setCelebrating(true);
       toast({
         title: "You're all set!",
@@ -191,7 +198,7 @@ export default function OnboardingPage() {
                     key={opt.value}
                     type="button"
                     aria-pressed={selected}
-                    onClick={() => setResidenceType(opt.value)}
+                    onClick={() => change({ residenceType: opt.value })}
                     className={cn(
                       "flex min-h-[56px] items-center justify-between gap-3 rounded-lg border p-3.5 text-left transition-colors cursor-pointer",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
@@ -243,7 +250,7 @@ export default function OnboardingPage() {
                   key={item}
                   diet={item === "other" ? undefined : item}
                   selected={diet === item}
-                  onClick={() => setDiet(item)}
+                  onClick={() => change({ diet: item })}
                 >
                   {DIET_LABELS[item]}
                 </Chip>
@@ -286,7 +293,7 @@ export default function OnboardingPage() {
                   role="switch"
                   aria-checked={proteinGoal}
                   aria-label="Track protein goal"
-                  onClick={() => setProteinGoal((v) => !v)}
+                  onClick={() => change({ proteinGoal: !proteinGoal })}
                   className={cn(
                     "relative inline-flex h-8 w-14 shrink-0 items-center rounded-full p-1 transition-colors cursor-pointer",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",
@@ -313,7 +320,7 @@ export default function OnboardingPage() {
                       key={yr}
                       type="button"
                       aria-pressed={selected}
-                      onClick={() => setYear(yr)}
+                      onClick={() => change({ year: yr })}
                       className={cn(
                         "min-h-[44px] rounded-md border text-[14px] font-extrabold transition-colors cursor-pointer tnum",
                         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand",

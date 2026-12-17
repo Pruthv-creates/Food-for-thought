@@ -46,7 +46,7 @@ Checks before every PR: `npm run lint && npm run typecheck && npm test`
 | --- | --- |
 | `src/components/ui`, `src/app/(student)/home·swipe·protein·wrapped·reel·me`, `src/lib/client` | Aayush |
 | `src/lib/logistics`, `src/app/(student)/checkout·orders·drop·pool·squad·windows`, `src/app/api/checkout·windows·drop-points·rider-runs·pools·squads·clubs` | Shreyas |
-| `src/lib/swiggy`, `src/lib/ai`, `src/app/api/swiggy·ai·auth`, `src/app/(student)/ask·evals`, `fixtures/swiggy`, `scripts/run-evals.ts` | Pruthvi |
+| `src/lib/swiggy`, `src/lib/ai`, `src/app/api/swiggy·ai·auth`, `src/app/(student)/ask`, `src/app/evals`, `fixtures/swiggy`, `scripts/run-evals.ts` | Pruthvi |
 | `src/lib/engine`, `src/lib/db`, `supabase/`, `src/app/api/me·plans·subscriptions·plan-week·meals·wallet·dishes·wrapped·milestones·economics·ops·kitchens·admin·demo`, `src/app/(student)/plan·wallet`, `src/app/ops`, `src/app/admin`, `scripts/generate-synthetic.ts` | Arpita |
 | `src/contracts`, `src/lib/api`, `src/app/layout.tsx`, `src/app/globals.css` | Shared (change via DECISIONS.md) |
 

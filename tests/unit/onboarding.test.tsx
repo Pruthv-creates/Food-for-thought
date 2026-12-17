@@ -29,7 +29,7 @@ describe("OnboardingPage", () => {
   });
 
   it("collects residence, diet, proteinGoal, and year and saves via PATCH /api/me", async () => {
-    const fetchMock = vi.fn().mockResolvedValue(
+    const fetchMock = vi.fn().mockImplementation(async () =>
       new Response(
         JSON.stringify({
           ok: true,
@@ -74,8 +74,9 @@ describe("OnboardingPage", () => {
       fireEvent.click(screen.getByRole("button", { name: /finish setup/i }));
     });
 
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    const patches = (fetchMock.mock.calls as [string, RequestInit][]).filter(([, i]) => i.method === "PATCH");
+    expect(patches).toHaveLength(1);
+    const [url, init] = patches[0];
     expect(url).toBe("/api/me");
     expect(init.method).toBe("PATCH");
     expect(new Headers(init.headers).get("x-persona")).toBe("riya");
@@ -91,5 +92,20 @@ describe("OnboardingPage", () => {
       vi.advanceTimersByTime(700);
     });
     expect(pushMock).toHaveBeenCalledWith("/home");
+  });
+
+  it("starts from the saved profile, so a Jain student stays Jain", async () => {
+    window.localStorage.setItem("persona", "meera");
+    // /api/me does not exist yet: the mock profile answers.
+    global.fetch = vi.fn().mockImplementation(async () => new Response("not found", { status: 404 }));
+    render(
+      <ToastProvider>
+        <OnboardingPage />
+      </ToastProvider>,
+    );
+    await act(async () => {});
+    expect(screen.getByRole("button", { name: /hostel \(no mess\)/i })).toHaveAttribute("aria-pressed", "true");
+    fireEvent.click(screen.getByRole("button", { name: /continue/i }));
+    expect(screen.getByRole("button", { name: /jain/i })).toHaveAttribute("aria-pressed", "true");
   });
 });

@@ -7,8 +7,7 @@ import { z } from "zod";
 import type { Persona } from "@/contracts/common";
 import { PersonaSummary } from "@/contracts/engine";
 import {
-  apiGet,
-  ApiError,
+  apiGetOrMock,
   setActivePersona,
   useApi,
 } from "@/lib/client/api";
@@ -42,21 +41,7 @@ export function PersonaSwitcher({
 
   const { data, isLoading } = useApi<PersonaSummaryItem[]>(
     "demo:personas",
-    async () => {
-      try {
-        return await apiGet("/api/demo/personas", PersonaListSchema);
-      } catch (err) {
-        if (
-          err instanceof ApiError &&
-          err.status === 404 &&
-          process.env.NEXT_PUBLIC_USE_MOCKS !== "false"
-        ) {
-          const fallback = getMockResponse("GET", "/api/demo/personas", activePersona);
-          if (fallback) return PersonaListSchema.parse(fallback.data);
-        }
-        throw err;
-      }
-    },
+    () => apiGetOrMock("/api/demo/personas", PersonaListSchema),
     { revalidateOnFocus: false },
   );
 

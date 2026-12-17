@@ -49,7 +49,6 @@ export function setActivePersona(persona: Persona): void {
       // Ignore storage errors in restricted contexts
     }
   }
-  apiCache.clear();
   personaListeners.forEach((listener) => listener(persona));
 }
 
@@ -185,20 +184,60 @@ export function apiPatch<T>(
   return requestEnvelope("PATCH", path, schema, body, options);
 }
 
-interface CacheEntry<T> {
-  data: T;
-  updatedAt: number;
+/**
+ * GET that answers with mock data while the endpoint does not exist yet (404).
+ * Set NEXT_PUBLIC_USE_MOCKS=false to see the 404 instead.
+ */
+export async function apiGetOrMock<T>(path: string, schema: z.ZodType<T>): Promise<T> {
+  const persona = getActivePersona();
+  try {
+    return await apiGet(path, schema);
+  } catch (err) {
+    const missing = err instanceof ApiError && err.status === 404;
+    const fallback = missing && process.env.NEXT_PUBLIC_USE_MOCKS !== "false" ? getMockResponse("GET", path, persona) : null;
+    if (!fallback) throw err;
+    return schema.parse(fallback.data);
+  }
 }
 
-const apiCache = new Map<string, CacheEntry<unknown>>();
+/** Every entry belongs to one persona, so a switch can never show someone else's data. */
+interface CacheEntry {
+  data?: unknown;
+  error?: Error;
+}
 
-/** Clears the in-memory `useApi` cache (or a single key). */
+const apiCache = new Map<string, CacheEntry>();
+const inFlight = new Map<string, Promise<void>>();
+const cacheListeners = new Set<() => void>();
+const mounted = new Set<{ key: string; reload: () => void }>();
+
+const cacheKeyOf = (key: string, persona = getActivePersona()) => `${persona}|${key}`;
+
+function writeCache(cacheKey: string, entry: CacheEntry) {
+  apiCache.set(cacheKey, entry);
+  cacheListeners.forEach((listener) => listener());
+}
+
+function subscribeCache(listener: () => void): () => void {
+  cacheListeners.add(listener);
+  return () => {
+    cacheListeners.delete(listener);
+  };
+}
+
+/** Puts data you already have (for example a PATCH answer) into every `useApi(key)` of the active persona. */
+export function setApiData<T>(key: string, data: T): void {
+  writeCache(cacheKeyOf(key), { data });
+}
+
+/** Forgets cached data (one key, or all) and reloads the `useApi` hooks that are on screen. */
 export function invalidateApiCache(key?: string): void {
-  if (key) {
-    apiCache.delete(key);
-  } else {
-    apiCache.clear();
+  for (const cacheKey of [...apiCache.keys()]) {
+    if (!key || cacheKey.endsWith(`|${key}`)) apiCache.delete(cacheKey);
   }
+  mounted.forEach((hook) => {
+    if (!key || hook.key === key) hook.reload();
+  });
 }
 
 export interface UseApiOptions {
@@ -216,8 +255,8 @@ export interface UseApiResult<T> {
 }
 
 /**
- * Lightweight data-fetching hook with in-memory cache, focus revalidation,
- * and automatic refresh when the active persona changes.
+ * Lightweight data-fetching hook with in-memory cache and focus revalidation.
+ * The cache is kept per persona, so `key` does not need the persona in it, and switching persona reloads.
  */
 export function useApi<T>(
   key: string | null,
@@ -226,89 +265,76 @@ export function useApi<T>(
 ): UseApiResult<T> {
   const enabled = options?.enabled ?? true;
   const revalidateOnFocus = options?.revalidateOnFocus ?? true;
+  const persona = useActivePersona();
+  const cacheKey = key && enabled ? cacheKeyOf(key, persona) : null;
 
-  const cached = key ? (apiCache.get(key) as CacheEntry<T> | undefined) : undefined;
-  const [data, setData] = useState<T | undefined>(cached?.data);
-  const [error, setError] = useState<ApiError | Error | undefined>(undefined);
-  const [isLoading, setIsLoading] = useState<boolean>(Boolean(key && enabled && !cached));
-  const [isValidating, setIsValidating] = useState<boolean>(false);
+  const entry = useSyncExternalStore(
+    subscribeCache,
+    () => (cacheKey ? apiCache.get(cacheKey) : undefined),
+    () => undefined,
+  );
+  const [isValidating, setIsValidating] = useState(false);
 
   const fetcherRef = useRef(fetcher);
   useEffect(() => {
     fetcherRef.current = fetcher;
   }, [fetcher]);
 
-  const run = useCallback(async () => {
-    if (!key || !enabled) return;
-    const hasCached = apiCache.has(key);
-    if (!hasCached) setIsLoading(true);
-    setIsValidating(true);
-
-    try {
-      const next = await fetcherRef.current();
-      apiCache.set(key, { data: next, updatedAt: Date.now() });
-      setData(next);
-      setError(undefined);
-    } catch (err) {
-      setError(err instanceof Error ? err : new Error("Request failed"));
-    } finally {
-      setIsLoading(false);
-      setIsValidating(false);
-    }
-  }, [key, enabled]);
-
-  useEffect(() => {
-    if (!key || !enabled) return;
-    let cancelled = false;
-    fetcherRef
+  const load = useCallback((): Promise<void> => {
+    if (!cacheKey) return Promise.resolve();
+    const running = inFlight.get(cacheKey);
+    if (running) return running;
+    const request = fetcherRef
       .current()
-      .then((next) => {
-        if (cancelled) return;
-        apiCache.set(key, { data: next, updatedAt: Date.now() });
-        setData(next);
-        setError(undefined);
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        setError(err instanceof Error ? err : new Error("Request failed"));
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setIsLoading(false);
-          setIsValidating(false);
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [key, enabled]);
+      .then(
+        (data) => writeCache(cacheKey, { data }),
+        (err: unknown) =>
+          writeCache(cacheKey, {
+            data: apiCache.get(cacheKey)?.data,
+            error: err instanceof Error ? err : new Error("Request failed"),
+          }),
+      )
+      .finally(() => inFlight.delete(cacheKey));
+    inFlight.set(cacheKey, request);
+    return request;
+  }, [cacheKey]);
 
   useEffect(() => {
-    if (!revalidateOnFocus || !key || !enabled) return;
-    const onFocus = () => {
-      void run();
+    void load();
+    if (!key) return;
+    const hook = { key, reload: () => void load() };
+    mounted.add(hook);
+    return () => {
+      mounted.delete(hook);
     };
+  }, [key, load]);
+
+  useEffect(() => {
+    if (!revalidateOnFocus) return;
+    const onFocus = () => void load();
     window.addEventListener("focus", onFocus);
     return () => window.removeEventListener("focus", onFocus);
-  }, [revalidateOnFocus, key, enabled, run]);
+  }, [revalidateOnFocus, load]);
 
-  useEffect(() => {
-    return subscribePersona(() => {
-      if (key && enabled) {
-        void run();
-      }
-    });
-  }, [key, enabled, run]);
+  const refresh = useCallback(async () => {
+    setIsValidating(true);
+    await load();
+    setIsValidating(false);
+  }, [load]);
 
   const mutate = useCallback(
     (next: T) => {
-      if (key) {
-        apiCache.set(key, { data: next, updatedAt: Date.now() });
-      }
-      setData(next);
+      if (cacheKey) writeCache(cacheKey, { data: next });
     },
-    [key],
+    [cacheKey],
   );
 
-  return { data, error, isLoading, isValidating, refresh: run, mutate };
+  return {
+    data: entry?.data as T | undefined,
+    error: entry?.error,
+    isLoading: Boolean(cacheKey) && !entry,
+    isValidating,
+    refresh,
+    mutate,
+  };
 }

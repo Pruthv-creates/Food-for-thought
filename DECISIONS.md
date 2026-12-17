@@ -247,3 +247,14 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: aligns persona state with Pruthvi's `/ask` screen and gives a clean entry into `/home` and first-visit `/onboarding`.
 - Affects: `src/app/page.tsx`, `src/app/(student)/layout.tsx`, `src/app/(student)/home|me|onboarding/**`, `src/components/shell/**`, `src/components/ui/Toast.tsx`, `src/lib/client/api.ts`, `src/lib/client/mocks.ts`
 - Approved by: pending (Pruthvi)
+
+### D-024 · Fixes while merging the student shell (PR #7)
+- Date: 2026-12-17
+- Status: Accepted
+- Area: D1-UI, D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: (1) `/evals` moves from `(student)/evals` to `src/app/evals`: same address, but without the 430px phone frame, because it is a wide page for judges. (2) `/ask` drops its own frame and fits inside `StudentShell`, with its text box above the bottom nav. Switching persona starts a new conversation, because the cart belongs to the persona. (3) `useApi` keeps its cache per persona, so keys no longer contain the persona (`"me"`, not `"me:riya"`), and a late answer cannot show another persona's data. (4) New in `src/lib/client`: `useProfile()`, `useWallet()`, `apiGetOrMock()` (mock data only while an endpoint answers 404) and `setApiData()`. (5) Onboarding starts from the saved profile; before, "Finish" could turn a Jain student's diet into Veg. (6) `src/app/not-found.tsx` covers tabs whose page is not built yet.
+- Alternatives considered: Sending PR #7 back (no time before the merge on 18 Dec); widening the shell for one page.
+- Why: With the shell, the text box on `/ask` was hidden behind the bottom nav.
+- Affects: src/lib/client/**, src/components/shell/**, src/app/(student)/**, src/app/evals, src/components/ai/**. Everyone: use `useApi("key", ...)` without the persona in the key.
+- Approved by: pending (Pruthvi)

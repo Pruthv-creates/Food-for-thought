@@ -15,7 +15,7 @@ export default function HomePage() {
           Campus meals, sorted.
         </h1>
         <p className="text-[14px] text-muted">
-          Home feed (P1.3) lands next. Meanwhile, try Campus Concierge or manage your preferences.
+          Tell our AI how many you are and your budget, in English or Hinglish, and it finds food that fits.
         </p>
         <div className="flex flex-wrap gap-2 pt-1">
           <Link href="/ask">
