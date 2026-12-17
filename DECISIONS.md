@@ -140,6 +140,60 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Affects: every prompt, AGENTS.md, CLAUDE.md, GEMINI.md
 - Approved by: Pruthvi
 
+### D-012 · D2 ordering simulator while shared services are pending
+- Date: 2026-12-14
+- Status: Proposed
+- Area: D2-Ordering
+- Changed by: Codex on behalf of Shreyas
+- Decision: Keep fixture cart, tracking and Dineout server functions inside logistics until P3.1 lands. Use the existing checkout, window, shelf, rider, pool and squad schemas. Include display fields alongside the shared response fields. GET /api/squads/:id supports the live group screen.
+- Alternatives considered: Adding temporary /api/swiggy or /api/economics handlers in other domains.
+- Why: Keep ordering independently testable and leave the gateway and engine paths free. Wallet redemption remains zero-only. Credits are recorded locally.
+- Affects: Shreyas's logistics routes, ordering components and tests. Coordinate gateway replacement with Pruthvi and wallet and economics with Arpita.
+- Approved by: pending review.
+
+### D-013 · D2 mock assumptions for the demo
+- Date: 2026-12-14
+- Status: Proposed
+- Area: D2-Ordering
+- Changed by: Codex on behalf of Shreyas
+- Decision: Use a cap of 20 orders per restaurant per window, 5% mock food tax, ₹0 separate delivery, and either ₹17.58 platform fee or ₹5 window fee. The economics estimate uses ₹76 per batch and shows the ₹150 rider guarantee separately. Pool thresholds give 5% and 10%. Late squad cancellation starts two hours before the slot.
+- Alternatives considered: Using ₹150 as the batch cost in the PRD example.
+- Why: Preserve the PRD economics example and show the simulator's actual guaranteed pay.
+- Affects: Mock bill, window cap, pool tiers and squad cancellation in src/lib/logistics.
+- Approved by: pending review.
+
+### D-031 · Connect window checkout to the rider demo
+- Date: 2026-12-14
+- Status: Accepted
+- Area: D2-Ordering
+- Changed by: Codex on behalf of Shreyas
+- Decision: The existing demoBatch flag fills an open window to 12 while retaining student orders. Operations can still close below eight without adding fixtures. Tracking reflects rider progress and the selected order appears first at pickup.
+- Alternatives considered: A separate empty-window simulation.
+- Why: A student can demonstrate the entire lifecycle using one checkout and its original order ID. If every restaurant order splits, the empty run ends as cancelled.
+- Affects: D2 window, tracking, pickup and rider flows. No shared contract changes.
+
+### D-032 · Squad Table receipts and deposit accounting
+- Date: 2026-12-14
+- Status: Accepted
+- Area: D2-Ordering
+- Changed by: Codex on behalf of Shreyas
+- Decision: Apply each attendee's ₹100 deposit to their own share, record unused amounts as mock refunds, and show no-show and late cancellation amounts separately. Allocate equal-split remainder paise in booking order among attendees.
+- Alternatives considered: Combining all deposits into one group balance.
+- Why: Each student can reconcile their own payment. An absent guest's deposit cannot reduce another member's bill.
+- Affects: D2 squad service, receipt UI, local refund events and tests. Only members can reopen a booked squad with the demo persona selector. Shared contracts are unchanged.
+
+### D-033 · Fixes while merging ordering and logistics (PR #1)
+- Date: 2026-12-17
+- Status: Accepted
+- Area: D1-UI, D2-Ordering
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: (1) Shreyas's entries D-014 and D-015 are now D-031 and D-032, because those numbers were taken. (2) The ordering pages use the app shell's top bar, persona switcher and bottom nav. Their own links are a row of tabs. `/ops/runs` is outside the shell and keeps its own frame, without a persona switcher. (3) `(student)/layout.tsx` wraps the shell in `<Suspense>`, because the production build failed on pages like `/drop/[id]`. (4) `BottomSheet` is rendered on `<body>`. Inside the blurred top bar it opened off the screen on phones, so the persona could not be switched.
+- Not done: checkout, tracking and Dineout still use the D2 simulator (D-012), not the shared gateway. A cart made in `/ask` does not appear in `/checkout`.
+- Alternatives considered: Sending PR #1 back (no time before the merge on 18 Dec).
+- Why: The pages showed two headers and two bottom navs, and the build failed.
+- Affects: src/components/ordering/**, src/components/ui/BottomSheet.tsx, src/app/(student)/layout.tsx, tests/e2e/ordering.spec.ts
+- Approved by: pending (Pruthvi)
+
 ### D-014 · Only Pruthvi merges
 - Date: 2026-12-14
 - Status: Accepted
