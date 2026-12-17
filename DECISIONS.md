@@ -214,3 +214,25 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: keeps all light/dark surfaces, diet badges, and overlays token-driven with >=4.5:1 text contrast in light mode and aligns with Tailwind v4 (D-010).
 - Affects: `src/app/globals.css`, `src/app/layout.tsx`, `src/components/ui/*`, `src/app/ui-gallery/page.tsx`
 - Approved by: pending
+
+### D-021 · Live Swiggy: rules that differ from the P3.2 prompt
+- Date: 2026-12-16
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: Follows Swiggy's docs where they differ from the prompt. (1) We never create an address, because `create_address` needs the owner's name and phone number. We use the saved address named "College gate", else the one Swiggy suggests; a real order needs "College gate". Menus need a saved address too, although the docs say coordinates are enough. (2) Real orders are cash on delivery only, up to Swiggy's ₹1,000 limit. UPI needs a screen that shows Swiggy's payment link, and neither `Order` nor the checkout has one, so the `check_payment_status` and `confirm_order` step is not built. (3) `ALLOW_REAL_ORDERS` also guards Dineout bookings. (4) A live cart holds one restaurant, so the Concierge plans with one in live mode. (5) One Swiggy account is shared by all personas. (6) Token requests are sent as JSON, as Swiggy asks; the SDK sends a form. (7) Pricing a recipe replaces the account's real Instamart cart. (8) Only tools that change nothing are retried, not just the four named in the prompt. (9) `confirmToken` is a random token tied to the saved cart and total, not a hash. (10) Swiggy blocked the account for minutes after about 25 quick calls, so live mode caches searches and menus for 10 minutes and the Concierge reads 5 menus. (11) Swiggy offered our account no cash on delivery on 16 Dec, so a real order also needs the UPI step first.
+- Alternatives considered: Creating the address with a made-up name and phone (wrong data in a real account); waiting two minutes inside the order request for a UPI payment the student cannot see.
+- Why: A live call acts on a real account with real money.
+- Affects: src/lib/swiggy/**, src/app/api/swiggy/status, src/app/api/auth/swiggy/**, src/lib/ai/concierge/**. Aayush and Shreyas: show "switch to demo data" on `SWIGGY_UNAVAILABLE`.
+- Approved by: pending (Pruthvi)
+
+### D-022 · Evals: contract additions and rules that differ from the P3.6 prompt
+- Date: 2026-12-17
+- Status: Accepted
+- Area: D3-AI-MCP
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: `EvalRun` gains `mode`, `model`, `notRun`, `checks` and `inventedByModel` (additive, with defaults). Rules: (1) A run is scored with the main model only, without the Groq backup, so the score belongs to one model. (2) `--recorded` replaces the AI with a script that picks badly on purpose. It tests our rules, and `/evals` says so. (3) Cases the AI did not answer are counted in `notRun` and are in no rate. (4) Model answers are saved locally, because a free Gemini key needs many minutes for a full run. Time spent waiting for the limit is not counted as latency. (5) The last complete run with a real AI is committed as `evals/latest.json`, because reports are gitignored and the deployed page needs data. It moves to `eval_runs` when `src/lib/db` exists. (6) Clarify accuracy counts only the cases where the Concierge should ask or did ask, otherwise the many easy cases hide mistakes. (7) The invented-dish showcase is scripted, and the page says so. (8) `GET /api/ai/evals/latest` returns the failed cases, not all of them. Guardrail fix found by the evals: for "bina pyaaz aur lehsun ke" Gemini sometimes returned the Hindi words, which the allergy rule did not know, so a thali with onion passed. Hindi ingredient names are now understood. Second fix found by the evals: when a group budget looked too small ("team of 4, ₹250 for everyone"), Gemini reported it as per person, so the cart cost more than the student had. Telling the model in the prompt did not stop it, so code now accepts "per person" only when the student's words say it (per head, each, har ek, 150-150). An unknown phrase counts as a total, which can only make the cart cheaper. "No meat" next to a diet is no longer also listed as something to avoid. Gemini's thinking tokens now count as output tokens, because they are billed as output.
+- Alternatives considered: Letting the backup answer (a mixed score says nothing about either model); counting unanswered cases as failures (it would measure the quota); one combined score.
+- Why: The scorecard is shown to judges, so each number must say what it measured.
+- Affects: src/contracts/ai.ts, src/lib/ai/**, src/app/api/ai/evals/**, src/app/(student)/evals, evals/**, scripts/run-evals.ts. Arpita: `eval_runs.report` can hold the whole `EvalRun`.
+- Approved by: pending (Pruthvi)

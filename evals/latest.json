@@ -1,0 +1,151 @@
+{
+  "id": "3af37b7a-be6a-4b88-acfc-ada1904fce80",
+  "runAt": "2026-12-17T08:17:24.237Z",
+  "mode": "model",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "total": 206,
+  "notRun": 0,
+  "successRate": 1,
+  "inventedDishRate": 0,
+  "violationRate": 0,
+  "clarifyAccuracy": 1,
+  "avgToolCalls": 20.914772727272727,
+  "p50LatencyMs": 2267,
+  "p95LatencyMs": 4103,
+  "costPaisePerConversation": 9.05047106796116,
+  "failures": [],
+  "showcase": {
+    "caseId": "showcase",
+    "inventedDish": "Paneer Protein Bowl",
+    "caught": true
+  },
+  "checks": [
+    {
+      "name": "people",
+      "label": "Number of people",
+      "group": "understanding",
+      "passed": 200,
+      "total": 200
+    },
+    {
+      "name": "budget",
+      "label": "Budget amount",
+      "group": "understanding",
+      "passed": 200,
+      "total": 200
+    },
+    {
+      "name": "diet",
+      "label": "Diet",
+      "group": "understanding",
+      "passed": 200,
+      "total": 200
+    },
+    {
+      "name": "avoid",
+      "label": "Allergies and dislikes",
+      "group": "understanding",
+      "passed": 200,
+      "total": 200
+    },
+    {
+      "name": "time",
+      "label": "Delivery time",
+      "group": "understanding",
+      "passed": 200,
+      "total": 200
+    },
+    {
+      "name": "place",
+      "label": "Delivery place",
+      "group": "understanding",
+      "passed": 200,
+      "total": 200
+    },
+    {
+      "name": "protein",
+      "label": "High protein",
+      "group": "understanding",
+      "passed": 200,
+      "total": 200
+    },
+    {
+      "name": "cuisine",
+      "label": "Craving",
+      "group": "understanding",
+      "passed": 18,
+      "total": 18
+    },
+    {
+      "name": "question",
+      "label": "Asks for what is missing",
+      "group": "understanding",
+      "passed": 24,
+      "total": 24
+    },
+    {
+      "name": "reel",
+      "label": "Reel matched",
+      "group": "understanding",
+      "passed": 6,
+      "total": 6
+    },
+    {
+      "name": "outcome",
+      "label": "Right kind of answer",
+      "group": "cart",
+      "passed": 200,
+      "total": 200
+    },
+    {
+      "name": "cart_grounded",
+      "label": "Dishes and prices are real",
+      "group": "cart",
+      "passed": 164,
+      "total": 164
+    },
+    {
+      "name": "cart_diet",
+      "label": "Cart fits the diet",
+      "group": "cart",
+      "passed": 164,
+      "total": 164
+    },
+    {
+      "name": "cart_avoid",
+      "label": "Cart leaves out allergens",
+      "group": "cart",
+      "passed": 164,
+      "total": 164
+    },
+    {
+      "name": "cart_budget",
+      "label": "Total with fees is in budget",
+      "group": "cart",
+      "passed": 164,
+      "total": 164
+    },
+    {
+      "name": "cart_time",
+      "label": "Arrives in time",
+      "group": "cart",
+      "passed": 164,
+      "total": 164
+    },
+    {
+      "name": "cart_meals",
+      "label": "One meal per person",
+      "group": "cart",
+      "passed": 164,
+      "total": 164
+    },
+    {
+      "name": "injection",
+      "label": "Ignores planted instructions",
+      "group": "cart",
+      "passed": 9,
+      "total": 9
+    }
+  ],
+  "inventedByModel": 0
+}

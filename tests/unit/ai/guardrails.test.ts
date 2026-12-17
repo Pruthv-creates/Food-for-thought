@@ -40,6 +40,9 @@ describe("hasAvoided", () => {
     ["Chicken Bowl", ["paneer"], false],
     ["Masala Dosa", ["onion"], true], // an unlisted onion is likely
     ["Tomato Uttapam", ["tomatoes"], true],
+    // Hindi words, as Gemini returned them for "bina pyaaz aur lehsun ke" (found by the evals).
+    ["Gujarati Thali", ["lehsun", "pyaaz"], true],
+    ["Peanut Butter Toast", ["moongphali"], true],
   ])("%s without %s", (name, avoid, expected) => expect(hasAvoided(item({ name }), avoid)).toBe(expected));
   it("accepts Jain dishes and stated exceptions for onion", () => {
     expect(hasAvoided(jain("Jain Thali"), ["onion", "garlic"])).toBe(false);

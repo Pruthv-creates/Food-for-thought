@@ -1,0 +1,8 @@
+{
+  "_note": "USD per 1 million tokens, paid tier, checked 17 Dec 2026. We run on free tiers, so this is what it would cost, not what we paid. Update before quoting.",
+  "_sources": ["https://ai.google.dev/gemini-api/docs/pricing"],
+  "usdToInr": 93,
+  "models": {
+    "gemini:gemini-3.5-flash-lite": { "inputUsd": 0.3, "outputUsd": 2.5 }
+  }
+}

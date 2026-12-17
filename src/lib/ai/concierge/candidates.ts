@@ -7,6 +7,8 @@ import { hasAvoided, suitsDiet } from "../guardrails";
 
 const MIN_MEAL_KCAL = 300;
 const MAX_MENUS = 14;
+/** Swiggy limits how often we may call it. */
+const MAX_LIVE_MENUS = 5;
 /** Never a meal on its own, whatever the calories. */
 const EXTRAS = /\b(breads?|drinks?|beverages?|desserts?|sweets?|chai|tea|coffee|shakes?|sides?|accompaniments?)\b/i;
 /** Enough for a bite, not for a meal. */
@@ -40,8 +42,12 @@ export async function findDishes(gw: SwiggyGateway, card: ConstraintCard, at: { 
     Promise.all(queries.map((query) => gw.searchMenu({ query, ...at }))),
   ]);
   const restaurants = new Map([...byRestaurant.flat(), ...nearby].map((r) => [r.id, r]));
-  const open = [...restaurants.values()].filter((r) => r.isOpen).slice(0, MAX_MENUS);
-  const menus = await Promise.all(open.map((r) => gw.getMenu(r.id)));
+  const open = [...restaurants.values()].filter((r) => r.isOpen).slice(0, gw.mode === "live" ? MAX_LIVE_MENUS : MAX_MENUS);
+  const answers = await Promise.allSettled(open.map((r) => gw.getMenu(r.id)));
+  const menus = answers.flatMap((a) => (a.status === "fulfilled" ? [a.value] : []));
+  // One menu that does not load is no reason to give up. If none loads, the student should hear why.
+  const failed = answers.find((a) => a.status === "rejected");
+  if (failed && !menus.length) throw failed.reason;
 
   const known = new Map<string, MenuItem>();
   for (const i of [...byDish.flat(), ...menus.flatMap((m) => m.categories.flatMap((c) => c.items))]) known.set(i.id, i);

@@ -1,0 +1,139 @@
+{
+  "_meta": {
+    "slots": [
+      {
+        "displayTime": "08:00 AM",
+        "slotGroupName": "Breakfast",
+        "subText": "25% off",
+        "daySubtext": "25% off",
+        "dateStr": "2026-12-17",
+        "reservationTime": "1797474600",
+        "deals": [
+          {
+            "itemId": "945107-14260",
+            "slotId": 1,
+            "isFree": true,
+            "title": "Flat 10% off on total bill",
+            "bookingPrice": 0,
+            "dealCategory": "RESERVATION",
+            "discountPercentage": 10
+          },
+          {
+            "itemId": "945107-1450311",
+            "slotId": 1,
+            "isFree": false,
+            "title": "Flat 20% off on Total Bill",
+            "bookingPrice": 25,
+            "dealCategory": "Pre-Book",
+            "discountPercentage": 20
+          },
+          {
+            "itemId": "945107-1474219",
+            "slotId": 1,
+            "isFree": false,
+            "title": "Flat 15% off on Total Bill",
+            "bookingPrice": 25,
+            "dealCategory": "Pre-Book",
+            "discountPercentage": 15
+          },
+          {
+            "itemId": "945107-1510780",
+            "slotId": 1,
+            "isFree": false,
+            "title": "Flat 25% off on Total Bill",
+            "bookingPrice": 25,
+            "dealCategory": "Pre-Book",
+            "discountPercentage": 25
+          }
+        ]
+      },
+      {
+        "displayTime": "05:00 PM",
+        "slotGroupName": "Dinner",
+        "subText": "20% off",
+        "daySubtext": "25% off",
+        "dateStr": "2026-12-17",
+        "reservationTime": "1797507000",
+        "deals": [
+          {
+            "itemId": "945107-14260",
+            "slotId": 1,
+            "isFree": true,
+            "title": "Flat 10% off on total bill",
+            "bookingPrice": 0,
+            "dealCategory": "RESERVATION",
+            "discountPercentage": 10
+          },
+          {
+            "itemId": "945107-1450311",
+            "slotId": 1,
+            "isFree": false,
+            "title": "Flat 20% off on Total Bill",
+            "bookingPrice": 25,
+            "dealCategory": "Pre-Book",
+            "discountPercentage": 20
+          },
+          {
+            "itemId": "945107-1474219",
+            "slotId": 1,
+            "isFree": false,
+            "title": "Flat 15% off on Total Bill",
+            "bookingPrice": 25,
+            "dealCategory": "Pre-Book",
+            "discountPercentage": 15
+          }
+        ]
+      },
+      {
+        "displayTime": "08:00 AM",
+        "slotGroupName": "Breakfast",
+        "subText": "20% off",
+        "daySubtext": "20% off",
+        "dateStr": "2026-12-18",
+        "reservationTime": "1797561000",
+        "deals": [
+          {
+            "itemId": "945107-14260",
+            "slotId": 1,
+            "isFree": true,
+            "title": "Flat 10% off on total bill",
+            "bookingPrice": 0,
+            "dealCategory": "RESERVATION",
+            "discountPercentage": 10
+          },
+          {
+            "itemId": "945107-1450311",
+            "slotId": 1,
+            "isFree": false,
+            "title": "Flat 20% off on Total Bill",
+            "bookingPrice": 25,
+            "dealCategory": "Pre-Book",
+            "discountPercentage": 20
+          },
+          {
+            "itemId": "945107-1474219",
+            "slotId": 1,
+            "isFree": false,
+            "title": "Flat 15% off on Total Bill",
+            "bookingPrice": 25,
+            "dealCategory": "Pre-Book",
+            "discountPercentage": 15
+          }
+        ]
+      }
+    ]
+  },
+  "content": [
+    {
+      "type": "text",
+      "text": "Found 420 slot(s) across 7 day(s)."
+    }
+  ],
+  "structuredContent": {
+    "restaurantId": "945107",
+    "date": "2026-12-17",
+    "message": "Found 420 available slot(s) for 2026-12-17",
+    "latitude": 19.0646,
+    "longitude": 72.8355
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "restaurants": [
+    {
+      "id": "1429809",
+      "name": "ITC Aashirvaad Soul Creations",
+      "cuisines": [
+        "Indian",
+        "pure veg",
+        "Healthy Food",
+        "Home Food",
+        "South Indian",
+        "North Indian",
+        "Sweets"
+      ],
+      "avgRating": 4.2,
+      "totalRatings": "168",
+      "costForTwo": "₹500 for two",
+      "areaName": "Santacruz",
+      "distanceKm": 2.5,
+      "deliveryTimeMinutes": 28,
+      "deliveryTimeRange": "25-30 MINS",
+      "availabilityStatus": "OPEN"
+    },
+    {
+      "id": "331814",
+      "name": "Ohhdaily - Healthy & Homely Tiffins",
+      "cuisines": [
+        "Indian",
+        "North Indian",
+        "Home Food"
+      ],
+      "avgRating": 4.3,
+      "totalRatings": "14K+",
+      "costForTwo": "₹200 for two",
+      "areaName": "Mahim",
+      "distanceKm": 3.7,
+      "deliveryTimeMinutes": 30,
+      "deliveryTimeRange": "25-30 MINS",
+      "availabilityStatus": "OPEN"
+    },
+    {
+      "id": "650753",
+      "name": "Dabba Garam (Homestyle,Combo, Thali & More)",
+      "cuisines": [
+        "Home Food",
+        "North Indian",
+        "Thalis"
+      ],
+      "avgRating": 4.1,
+      "totalRatings": "10K+",
+      "costForTwo": "₹150 for two",
+      "areaName": "AZAD NAGAR",
+      "distanceKm": 5,
+      "deliveryTimeMinutes": 29,
+      "deliveryTimeRange": "25-30 MINS",
+      "availabilityStatus": "OPEN"
+    }
+  ],
+  "dishes": [],
+  "hasMore": true,
+  "nextOffset": 10,
+  "query": "thali"
+}

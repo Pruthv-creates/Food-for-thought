@@ -1,0 +1,35 @@
+{
+  "cartTotalAmount": "₹200",
+  "items": [
+    {
+      "spinId": "KHSF7TL2EE",
+      "skuId": "HW0ZXBBMQ2",
+      "itemName": "Amul Fresh Paneer",
+      "itemVariant": "2 Pieces",
+      "quantity": 1,
+      "isInStockAndAvailable": true,
+      "mrp": 190,
+      "discountedFinalPrice": 190
+    }
+  ],
+  "billBreakdown": {
+    "lineItems": [
+      {
+        "label": "Item Total",
+        "value": "₹190.00"
+      },
+      {
+        "label": "Handling Fee",
+        "value": "₹9.99"
+      },
+      {
+        "label": "Delivery Partner Fee",
+        "value": "FREE"
+      }
+    ],
+    "toPay": {
+      "label": "To Pay",
+      "value": "₹200"
+    }
+  }
+}

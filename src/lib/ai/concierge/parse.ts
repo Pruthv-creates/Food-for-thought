@@ -6,6 +6,7 @@
 import { z } from "zod";
 import type { ConciergeParseRequest, ConstraintCard } from "@/contracts/ai";
 import { Diet } from "@/contracts/common";
+import { inEnglish } from "../guardrails";
 import { generateJSON } from "../provider";
 import type { AIClient } from "../types";
 import { MAX_PEOPLE, refreshCard } from "./card";
@@ -32,6 +33,7 @@ Report only what the student said. If something was not said, use null or an emp
 
 Numbers in words: sau = 100, dedh sau = 150, dhai sau = 250, paanch sau = 500, hazaar = 1000, dedh hazaar = 1500, dhai hazaar = 2500. "1.5k" = 1500.
 Time words: saade aath = 8:30, sava aath = 8:15, paune aath = 7:45, aadha ghanta = 30 minutes, dedh ghanta = 90 minutes. "tak", "by" and "before" mark the deadline.
+Budget: one amount for the group is a total, also when it looks far too small for that many people. Report per_person only when the student's words say that each person has that amount. Never choose it because the total seems low; the app tells the student when a budget is too small.
 People: "hum 4 log" = 4. "Me and 3 friends" = 4. "Mere liye" = 1.
 Diet: veg, jain, egg (eats egg but no meat), nonveg, vegan, other. Jain is its own diet: for a Jain request report jain, not veg. If people in the group differ, list each diet. "No onion no garlic" without the word Jain is something to avoid, not a Jain diet.
 Places: hostel_gate (hostel or PG gate), college_gate (college or campus gate), drop_point (drop-point, shelf or locker), other (any other place that was said).
@@ -47,8 +49,23 @@ export async function parseConstraints(
   const escape = (s: string) => s.replace(/[<>]/g, " ");
   const earlier = history.length ? `<earlier>\n${history.map((h) => `${h.role}: ${escape(h.text)}`).join("\n")}\n</earlier>\n` : "";
   const user = `${earlier}<message>${escape(message)}</message>`;
-  return toCard(await generateJSON({ system: PARSE_SYSTEM, user, schema: Extraction, client }), now);
+  const x = await generateJSON({ system: PARSE_SYSTEM, user, schema: Extraction, client });
+  return toCard(saysPerPerson([message, ...history.map((h) => h.text)].join("\n")) ? x : { ...x, budgetBasis: "total" }, now);
 }
+
+/**
+ * Does the student say that the amount is for each person? Models turn "₹250 for everyone" into ₹250 each when
+ * ₹250 looks too small, whatever the prompt says, and the cart then costs several times the budget.
+ * A phrase missing here makes the budget a total: the cart is too cheap, never too expensive, and the card shows it.
+ */
+const saysPerPerson = (text: string) => PER_PERSON.some((re) => re.test(text));
+const PER_PERSON = [
+  /\b(per|each|apiece|individual(ly)?|prati|har|pp)\b/i,
+  /\b(a|an|every|ek|\/) ?(head|person|plate|student|friend|band[ae]|insaan|aadmi|jan[ae]?)\b|\/ ?(head|person)\b/i,
+  /\bevery(one|body) (pays?|has|gives?|puts?|can|contributes?|chips?)\b/i,
+  /\b(\w+)[\s-]+\1\b/i, // "150-150", "sau sau"
+  /प्रति|हर/,
+];
 
 const words = (xs: string[]) => [...new Set(xs.map((x) => x.trim().toLowerCase().slice(0, 40)).filter(Boolean))].slice(0, 10);
 
@@ -59,6 +76,8 @@ export function toCard(x: Extraction, now: number): ConstraintCard {
   const people = x.people !== null && x.people >= 1 && x.people <= MAX_PEOPLE ? x.people : null;
   const paise = x.budgetRupees !== null && x.budgetRupees > 0 && x.budgetRupees <= 100_000 ? Math.round(x.budgetRupees * 100) : null;
   const perPerson = x.budgetBasis === "per_person";
+  // "Eggs but no meat" is a diet. Models often list the meat a second time, as something to avoid.
+  const saysNoMeat = x.diet.length > 0 && !x.diet.includes("nonveg");
   return refreshCard({
     people,
     budgetTotalPaise: perPerson ? null : paise,
@@ -66,7 +85,7 @@ export function toCard(x: Extraction, now: number): ConstraintCard {
     budgetIncludesFees: true,
     diet: [...new Set(x.diet)],
     proteinPreference: x.highProtein ? "high" : "normal",
-    allergies: words(x.avoid),
+    allergies: [...new Set(words(x.avoid).map(inEnglish))].filter((a) => !(saysNoMeat && /^(meat|non.?veg)$/.test(a))),
     deliverBy: clockTime(x, now),
     deliverTo: x.deliverTo ?? "other",
     cuisineHints: words(x.cuisines).filter((c) => !NOT_A_CUISINE.test(c)),
