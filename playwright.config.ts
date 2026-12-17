@@ -10,6 +10,6 @@ export default defineConfig({
     url: "http://localhost:3000/api/health",
     reuseExistingServer: true,
     timeout: 120_000,
-    env: { SWIGGY_MODE: "mock", DB_MODE: "memory" },
+    env: { SWIGGY_MODE: "mock", DB_MODE: "memory", AI_PROVIDER: "stub" },
   },
 });
