@@ -67,6 +67,14 @@ const ALSO: Record<string, string> = {
   seafood: "fish|prawn|shrimp|crab",
 };
 const ALIASES: Record<string, string> = { milk: "dairy", lactose: "dairy", "tree nut": "nut", wheat: "gluten", soya: "soy", shellfish: "seafood", fish: "seafood" };
+/** Models sometimes report the Hindi word the student typed, and students type them into the card. */
+const HINDI: [RegExp, string][] = [
+  [/^(pyaa?z|kanda)$/, "onion"], [/^(leh?sun|lahsun|lasun)$/, "garlic"], [/^(aa?loo|batata)$/, "potato"], [/^(moongphali|mungfali|singdana)$/, "peanut"],
+  [/^(anda|ande)$/, "egg"], [/^(doodh|dudh)$/, "milk"], [/^dahi$/, "curd"], [/^kaju$/, "cashew"], [/^badam$/, "almond"], [/^(khumbi?|kukurmutta)$/, "mushroom"],
+  [/^(machh?i|machh?li)$/, "fish"], [/^(gehu|gehun)$/, "wheat"], [/^adrak$/, "ginger"], [/^gajar$/, "carrot"], [/^tamatar$/, "tomato"],
+];
+/** An ingredient's English name, or the word itself. */
+export const inEnglish = (word: string) => HINDI.find(([re]) => re.test(word))?.[1] ?? word;
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
@@ -75,7 +83,7 @@ const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
  */
 export function hasAvoided(item: MenuItem, avoid: string[]): boolean {
   return avoid.some((raw) => {
-    const word = raw.trim().toLowerCase();
+    const word = inEnglish(raw.trim().toLowerCase());
     if (!word) return false;
     const singular = word.length > 3 && word.endsWith("s") && !word.endsWith("ss") ? word.replace(/(?<=o)es$|s$/, "") : word;
     const key = ALIASES[singular] ?? singular;

@@ -43,7 +43,8 @@ export function geminiClient(model: string, { hasBackup = false } = {}): AIClien
       return {
         text: res.output_text ?? "",
         inputTokens: res.usage?.total_input_tokens ?? null,
-        outputTokens: res.usage?.total_output_tokens ?? null,
+        // Thinking is billed as output, but Gemini counts it separately.
+        outputTokens: res.usage?.total_output_tokens === undefined ? null : res.usage.total_output_tokens + (res.usage.total_thought_tokens ?? 0),
       };
     },
   };

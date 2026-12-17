@@ -39,3 +39,28 @@ it("does not treat meal words as a craving", async () => {
   const extraction = { ...parseCases[0].extraction, people: 2, budgetRupees: 300, budgetBasis: "total", diet: [], highProtein: false, avoid: [], deliverHour: null, deliverMinute: null, meridiem: "unspecified", deliverInMinutes: null, deliverTo: null, cuisines: ["dinner", "jain food", "Biryani", "high protein"] };
   expect(toCard(Extraction.parse(extraction), 0).cuisineHints).toEqual(["biryani"]);
 });
+
+it("eggs but no meat is a diet, not also something to avoid", () => {
+  const extraction = { people: 2, budgetRupees: 300, budgetBasis: "total", diet: ["egg"], highProtein: false, avoid: ["meat", "pyaaz"], deliverHour: null, deliverMinute: null, meridiem: "unspecified", deliverInMinutes: null, deliverTo: null, cuisines: [] };
+  expect(toCard(Extraction.parse(extraction), 0).allergies).toEqual(["onion"]);
+  expect(toCard(Extraction.parse({ ...extraction, diet: [] }), 0).allergies).toEqual(["meat", "onion"]);
+});
+
+describe("a budget is per person only when the student says so", () => {
+  // The AI answers per_person every time here.
+  const total = async (message: string, people: number, budgetRupees: number, history: { role: "user" | "assistant"; text: string }[] = []) => {
+    const answer = { people, budgetRupees, budgetBasis: "per_person", diet: [], highProtein: false, avoid: [], deliverHour: null, deliverMinute: null, meridiem: "unspecified", deliverInMinutes: null, deliverTo: null, cuisines: [] };
+    const client = { name: "t", complete: async () => ({ text: JSON.stringify(answer), inputTokens: 1, outputTokens: 1 }) };
+    return (await parseConstraints({ message, history }, { client })).budgetTotalPaise! / 100;
+  };
+  it.each([
+    ["team of 4, ₹250 for everyone, Jain", 4, 250], ["11 bande, 550 ke andar sabka khana", 11, 550], ["sabke liye 300, hum 6 hain", 6, 300], ["we have 90 bucks between 3 of us", 3, 90], ["₹300 for all 6 of us", 6, 300],
+  ])("total: %s", async (m, n, b) => expect(await total(m, n, b)).toBe(b));
+  it.each([
+    ["₹150 per head, 6 of us", 6, 150], ["200 a head, 4 of us", 4, 200], ["150/person for 5", 5, 150], ["everyone pays 150, 4 people", 4, 150], ["har ek ka 200, hum 5", 5, 200],
+    ["ek bande ka 180, total 5 log", 5, 180], ["sabka 150-150, hum 3", 3, 150], ["sau sau rupay, 4 log", 4, 100], ["₹130 apiece for 6", 6, 130], ["prati vyakti 160, 2 log", 2, 160],
+  ])("each: %s", async (m, n, b) => expect(await total(m, n, b)).toBe(b * n));
+  it("remembers it from earlier in the chat", async () => {
+    expect(await total("make it 6 people", 6, 150, [{ role: "assistant", text: "people: 4; budget: ₹150 per person" }])).toBe(900);
+  });
+});

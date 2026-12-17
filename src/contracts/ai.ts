@@ -108,10 +108,27 @@ export const ReelTextRequest = z.object({
 });
 export type ReelTextRequest = z.infer<typeof ReelTextRequest>;
 
+/** One kind of check, counted over every case it applies to (D-022). */
+export const EvalCheck = z.object({
+  name: z.string(),
+  label: z.string(),
+  /** understanding: did the AI read the request? cart: does the food keep the rules? */
+  group: z.enum(["understanding", "cart"]),
+  passed: z.number().int(),
+  total: z.number().int(),
+});
+export type EvalCheck = z.infer<typeof EvalCheck>;
+
 export const EvalRun = z.object({
   id: z.string(),
   runAt: IsoDateTime,
+  /** model: a real AI answered. recorded: scripted answers, so it only tests our own code (D-022). */
+  mode: z.enum(["model", "recorded"]).default("recorded"),
+  model: z.string().default(""),
+  /** Cases that were scored. */
   total: z.number().int(),
+  /** Cases the AI could not answer (busy or out of quota). They are not in any rate. */
+  notRun: z.number().int().default(0),
   successRate: z.number(),
   inventedDishRate: z.number(),
   violationRate: z.number(),
@@ -122,5 +139,8 @@ export const EvalRun = z.object({
   costPaisePerConversation: z.number(),
   failures: z.array(z.object({ caseId: z.string(), input: z.string(), reason: z.string() })),
   showcase: z.object({ caseId: z.string(), inventedDish: z.string(), caught: z.boolean() }).nullable(),
+  checks: z.array(EvalCheck).default([]),
+  /** Made-up dishes the AI answered with during the run. `inventedDishRate` counts the carts where one got through. */
+  inventedByModel: z.number().int().default(0),
 });
 export type EvalRun = z.infer<typeof EvalRun>;
