@@ -77,7 +77,13 @@ function ToastIcon({ variant }: { variant: ToastVariant }) {
 /**
  * Provides toast notifications via `useToast()`.
  */
-export function ToastProvider({ children }: { children: React.ReactNode }) {
+export function ToastProvider({
+  children,
+  bottomOffsetClassName = "bottom-5",
+}: {
+  children: React.ReactNode;
+  bottomOffsetClassName?: string;
+}) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const prefersReducedMotion = useReducedMotion();
 
@@ -104,7 +110,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       <div
         aria-live="polite"
         aria-atomic="true"
-        className="pointer-events-none fixed inset-x-0 bottom-5 z-50 flex flex-col items-center gap-2 px-4"
+        className={cn(
+          "pointer-events-none fixed inset-x-0 z-50 flex flex-col items-center gap-2 px-4",
+          bottomOffsetClassName,
+        )}
       >
         <AnimatePresence>
           {toasts.map((item) => (

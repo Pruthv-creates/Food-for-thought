@@ -5,6 +5,7 @@ import { ArrowUp } from "lucide-react";
 import { ConciergeProposal, ConstraintCard as CardSchema, type ConstraintCard as Card } from "@/contracts/ai";
 import type { Order } from "@/contracts/swiggy";
 import { describeCard, editCard } from "@/lib/ai/concierge/card";
+import { useActivePersona } from "@/lib/client/api";
 import { formatINR } from "@/lib/client/format";
 import { callApi, messageOf } from "./api";
 import { ConfirmSheet } from "./ConfirmSheet";
@@ -21,6 +22,11 @@ type History = { role: "user" | "assistant"; text: string }[];
 
 /** Campus Concierge: a sentence → editable constraints → a real cart → an explicit "Place order". */
 export function AskScreen() {
+  // The cart belongs to the persona, so a switch starts a new conversation.
+  return <Conversation key={useActivePersona()} />;
+}
+
+function Conversation() {
   const [messages, setMessages] = useState<string[]>([]);
   const [card, setCard] = useState<Card | null>(null);
   const [draft, setDraft] = useState("");
@@ -120,88 +126,87 @@ export function AskScreen() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#F3EAE3] text-[#1C1C1C] dark:bg-black dark:text-[#F5F5F5] dark:scheme-dark" style={{ fontFamily: "var(--font-jakarta), sans-serif" }}>
-      <main className="mx-auto flex min-h-dvh max-w-[430px] flex-col bg-[#FFF7F2] shadow-xl dark:bg-[#121212]">
-        <header className="px-5 pb-2 pt-6">
-          <h1 className="text-[28px] font-extrabold leading-tight">What are we eating?</h1>
-        </header>
+    // StudentShell draws the frame, the top bar and the bottom nav; this fills the space between them.
+    <div className="-mx-4 -mb-4 flex flex-1 flex-col text-[#1C1C1C] dark:text-[#F5F5F5] dark:scheme-dark">
+      <header className="px-5 pb-2 pt-2">
+        <h1 className="text-[28px] font-extrabold leading-tight">What are we eating?</h1>
+      </header>
 
-        <div className="flex-1 space-y-4 px-5 py-4" aria-live="polite" aria-busy={busy !== null}>
-          {!messages.length && (
-            <>
-              <p className="text-base leading-relaxed">
-                Tell me how many people, your budget, diet and when you need it. English, Hindi or Hinglish all work.
-              </p>
-              <ul className="space-y-2">
-                {EXAMPLES.map((x) => (
-                  <li key={x}>
-                    <button type="button" onClick={() => send(x)} className="min-h-11 w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-left text-[15px] leading-snug dark:border-white/15 dark:bg-[#1E1E1E]">
-                      {x}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-
-          {messages.map((m, i) => (
-            <p key={i} className="ml-auto w-fit max-w-[85%] break-words rounded-3xl rounded-br-md bg-[#FC8019] px-4 py-3 text-[15px] font-semibold leading-snug text-[#1C1C1C]">
-              {m}
+      <div className="flex-1 space-y-4 px-5 py-4" aria-live="polite" aria-busy={busy !== null}>
+        {!messages.length && (
+          <>
+            <p className="text-base leading-relaxed">
+              Tell me how many people, your budget, diet and when you need it. English, Hindi or Hinglish all work.
             </p>
-          ))}
+            <ul className="space-y-2">
+              {EXAMPLES.map((x) => (
+                <li key={x}>
+                  <button type="button" onClick={() => send(x)} className="min-h-11 w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-left text-[15px] leading-snug dark:border-white/15 dark:bg-[#1E1E1E]">
+                    {x}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
-          {card && busy !== "reading" && !order && (
-            <div inert={busy !== null || swapping !== null}>
-              <ConstraintCard
-                card={card}
-                onChange={(c) => {
-                  clearPlan();
-                  setCard(c);
-                }}
-                onConfirm={() => void plan(card)}
-              />
-            </div>
-          )}
+        {messages.map((m, i) => (
+          <p key={i} className="ml-auto w-fit max-w-[85%] break-words rounded-3xl rounded-br-md bg-[#FC8019] px-4 py-3 text-[15px] font-semibold leading-snug text-[#1C1C1C]">
+            {m}
+          </p>
+        ))}
 
-          <div ref={result} className="scroll-mt-4">
-            {busy ? (
-              <CardSkeleton label={busy === "reading" ? "Reading your request" : "Checking menus, prices and delivery times"} />
-            ) : error ? (
-              <div role="alert" className="rounded-3xl bg-white p-5 dark:bg-[#1E1E1E]">
-                <p className="text-[15px] leading-relaxed">{error.message}</p>
-                <button type="button" onClick={error.retry} className="mt-3 min-h-11 rounded-2xl border border-black/15 px-5 font-semibold dark:border-white/20">
-                  Try again
-                </button>
-              </div>
-            ) : order ? (
-              <OrderCard order={order} onAgain={startOver} />
-            ) : (
-              card && proposal && (
-                <ProposalCard card={card} proposal={proposal} swapping={swapping} stuck={stuck} onSwap={(id) => void swap(card, id)} onReview={() => setReviewing(true)} onReplan={(c) => void plan(c)} />
-              )
-            )}
+        {card && busy !== "reading" && !order && (
+          <div inert={busy !== null || swapping !== null}>
+            <ConstraintCard
+              card={card}
+              onChange={(c) => {
+                clearPlan();
+                setCard(c);
+              }}
+              onConfirm={() => void plan(card)}
+            />
           </div>
-          <div ref={end} className="scroll-mb-28" />
-        </div>
+        )}
 
-        <form onSubmit={submit} className="sticky bottom-0 flex items-end gap-2 border-t border-black/5 bg-[#FFF7F2] p-4 dark:border-white/10 dark:bg-[#121212]">
-          <textarea
-            aria-label="Your request"
-            rows={1}
-            maxLength={MAX}
-            value={draft}
-            placeholder={card ? "Try “make it 6 people”" : "₹400 for 2, veg, by 9 PM"}
-            onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) submit(e);
-            }}
-            className="field-sizing-content max-h-32 min-h-12 flex-1 resize-none rounded-2xl border border-black/15 bg-white px-4 py-3 text-base placeholder:text-[#686B78] dark:border-white/20 dark:bg-[#1E1E1E] dark:placeholder:text-[#A9ABB5]"
-          />
-          <button type="submit" aria-label="Send" disabled={!draft.trim() || busy !== null || swapping !== null} className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#FC8019] text-[#1C1C1C] disabled:opacity-45">
-            <ArrowUp size={22} />
-          </button>
-        </form>
-      </main>
+        <div ref={result} className="scroll-mt-20">
+          {busy ? (
+            <CardSkeleton label={busy === "reading" ? "Reading your request" : "Checking menus, prices and delivery times"} />
+          ) : error ? (
+            <div role="alert" className="rounded-3xl bg-white p-5 dark:bg-[#1E1E1E]">
+              <p className="text-[15px] leading-relaxed">{error.message}</p>
+              <button type="button" onClick={error.retry} className="mt-3 min-h-11 rounded-2xl border border-black/15 px-5 font-semibold dark:border-white/20">
+                Try again
+              </button>
+            </div>
+          ) : order ? (
+            <OrderCard order={order} onAgain={startOver} />
+          ) : (
+            card && proposal && (
+              <ProposalCard card={card} proposal={proposal} swapping={swapping} stuck={stuck} onSwap={(id) => void swap(card, id)} onReview={() => setReviewing(true)} onReplan={(c) => void plan(c)} />
+            )
+          )}
+        </div>
+        <div ref={end} className="scroll-mb-40" />
+      </div>
+
+      <form onSubmit={submit} className="sticky bottom-[calc(3.6rem+env(safe-area-inset-bottom))] z-20 flex items-end gap-2 border-t border-black/5 bg-[#FFF7F2] p-4 dark:border-white/10 dark:bg-[#121212]">
+        <textarea
+          aria-label="Your request"
+          rows={1}
+          maxLength={MAX}
+          value={draft}
+          placeholder={card ? "Try “make it 6 people”" : "₹400 for 2, veg, by 9 PM"}
+          onChange={(e) => setDraft(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) submit(e);
+          }}
+          className="field-sizing-content max-h-32 min-h-12 flex-1 resize-none rounded-2xl border border-black/15 bg-white px-4 py-3 text-base placeholder:text-[#686B78] dark:border-white/20 dark:bg-[#1E1E1E] dark:placeholder:text-[#A9ABB5]"
+        />
+        <button type="submit" aria-label="Send" disabled={!draft.trim() || busy !== null || swapping !== null} className="grid size-12 shrink-0 place-items-center rounded-2xl bg-[#FC8019] text-[#1C1C1C] disabled:opacity-45">
+          <ArrowUp size={22} />
+        </button>
+      </form>
       {reviewing && card && proposal?.cart && proposal.confirmToken && (
         <ConfirmSheet
           card={card}

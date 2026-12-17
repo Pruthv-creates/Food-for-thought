@@ -75,7 +75,7 @@ function CartProposal({ card, proposal, cart, swapping, stuck, onSwap, onReview 
             <h3 className="font-semibold">Who pays what</h3>
             <div role="group" aria-label="How to split" className="flex rounded-full border border-black/15 p-0.5 dark:border-white/20">
               {(["equal", "items"] as const).map((m) => (
-                <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={clsx("min-h-10 rounded-full px-3.5 text-[14px] font-semibold", mode === m && "bg-[#1C1C1C] text-white dark:bg-white dark:text-[#1C1C1C]")}>
+                <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={clsx("min-h-10 whitespace-nowrap rounded-full px-3.5 text-[14px] font-semibold", mode === m && "bg-[#1C1C1C] text-white dark:bg-white dark:text-[#1C1C1C]")}>
                   {m === "equal" ? "Equally" : "By dish"}
                 </button>
               ))}
