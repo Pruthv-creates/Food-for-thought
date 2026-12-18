@@ -1,0 +1,62 @@
+[
+  {
+    "id": "2f650ab9-6752-4749-aab0-5e1bcfb2dbeb",
+    "name": "TSEC Main Gate Smart Locker",
+    "kind": "locker",
+    "lat": 19.0646,
+    "lng": 72.8355,
+    "capacity": 48,
+    "staffed": false,
+    "isSynthetic": true
+  },
+  {
+    "id": "8e1372d5-1adf-4645-a3e5-99e3069d2004",
+    "name": "Bandra West Hostel Shelf",
+    "kind": "shelf",
+    "lat": 19.0621,
+    "lng": 72.8322,
+    "capacity": 40,
+    "staffed": true,
+    "isSynthetic": true
+  },
+  {
+    "id": "7eca127d-0ef5-45cc-a8e9-636033c93bdc",
+    "name": "Khar Road PG Shelf",
+    "kind": "shelf",
+    "lat": 19.0684,
+    "lng": 72.8374,
+    "capacity": 36,
+    "staffed": true,
+    "isSynthetic": true
+  },
+  {
+    "id": "568d3fde-6442-4f7a-aefd-21f6efe5511e",
+    "name": "Pali Hill Student Shelf",
+    "kind": "shelf",
+    "lat": 19.0612,
+    "lng": 72.8289,
+    "capacity": 32,
+    "staffed": false,
+    "isSynthetic": true
+  },
+  {
+    "id": "d6a54244-8bef-4d9a-a96b-8f1a976ae512",
+    "name": "Linking Road Annex Shelf",
+    "kind": "shelf",
+    "lat": 19.0659,
+    "lng": 72.8369,
+    "capacity": 36,
+    "staffed": true,
+    "isSynthetic": true
+  },
+  {
+    "id": "c5c9353e-f957-4db8-ae9a-22d1e34e15eb",
+    "name": "Carter Road Annex Shelf",
+    "kind": "shelf",
+    "lat": 19.0642,
+    "lng": 72.8255,
+    "capacity": 30,
+    "staffed": false,
+    "isSynthetic": true
+  }
+]

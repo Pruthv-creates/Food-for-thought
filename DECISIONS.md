@@ -391,3 +391,69 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Note: the prompt changed, so `evals/latest.json` was measured with the older prompt until the next full run.
 - Affects: src/lib/ai/concierge/parse.ts, src/lib/ai/providers/stub.ts, src/lib/ai/evals/clients.ts, src/components/ai/{AskScreen.tsx,api.ts}, fixtures/ai/parse/not-orders.json
 - Approved by: pending (Pruthvi)
+
+### D-035 · Prototype Postgres schema disables RLS; server-only service role
+- Date: 2026-12-18
+- Status: Accepted (prototype-only, per P4.1)
+- Area: D4-Engine
+- Changed by: Antigravity (AI) on behalf of Arpita
+- Decision: `supabase/migrations/0001_init.sql` disables RLS on prototype tables; all DB reads/writes run server-side via `src/lib/db/client.ts` (service-role key or `MemoryDb` when `DB_MODE=memory`). Added `db:reset` script in `package.json`.
+- Alternatives considered: per-user Supabase Auth JWT + RLS policies.
+- Why: prototype uses persona switcher (D-005) without real auth; fast local/CI testing via `MemoryDb`.
+- Affects: supabase/migrations/0001_init.sql, src/lib/db/*, package.json (`db:reset`)
+- Approved by: Arpita (pending PR review)
+
+### D-036 · Pass amortization, Dineout boost accounting, and standalone ranking fixture read
+- Date: 2026-12-18
+- Status: Accepted
+- Area: D4-Engine
+- Changed by: Antigravity (AI) on behalf of Arpita
+- Decision: (1) Pass monthly fee ₹99 is amortized over 40 meals/month (`defaultPassBatchSize = 12`) in `lib/engine/economics/constants.ts`, giving +₹16.0/meal on a ₹110 Pass meal. (2) Dineout +20% boost records `metadata.instantApplied = true` with 50/50 Swiggy/restaurant shares so it displays on the ledger without inflating spendable wallet balance. (3) `lib/engine/ranking/service.ts` parses `fixtures/swiggy/*.json` (`{ restaurants }`, `{ categories: [{ items }] }`) directly with a 10-min cache.
+- Alternatives considered: treat boost as redeemable credit; require live gateway calls on every ranking request.
+- Why: keeps wallet FIFO balance exact and ranking responsive in mock and live modes.
+- Affects: src/lib/engine/economics/*, src/lib/engine/wallet/*, src/lib/engine/ranking/*
+- Approved by: Arpita (pending PR review)
+
+### D-037 · Fix StudentShell hydration mismatch and PersonaSwitcher nested button
+- Date: 2026-12-18
+- Status: Proposed (touches Aayush's `src/components/shell/*`, awaiting approval in PR)
+- Area: D1-UI
+- Changed by: Antigravity (AI) on behalf of Arpita (runtime issues observed during local testing)
+- Decision: (1) In `StudentShell.tsx`, gate `useReducedMotion()` behind client mount via `useSyncExternalStore` and wrap with `<MotionConfig reducedMotion="user">` so SSR and first client render emit identical `motion.main` attributes. (2) In `PersonaSwitcher.tsx`, replace the non-interactive `<Chip>` inside the persona `<button>` with a `<span>` badge so `<button>` is never nested inside `<button>`.
+- Alternatives considered: leave Next.js hydration errors open in dev overlay until P1 merge.
+- Why: eliminates all 3 Next.js dev overlay hydration/DOM nesting errors on `/home`, `/plan`, and `/wallet`.
+- Affects: src/components/shell/StudentShell.tsx, src/components/shell/PersonaSwitcher.tsx
+- Approved by: pending Aayush in PR
+
+### D-038 · Skip-the-Line canteen pre-order (F24 / P4.7) built as P2 swap-in module
+- Date: 2026-12-18
+- Status: Accepted (extends D-007 without replacing Hostel Pass as P0 hero)
+- Area: D4-Engine
+- Changed by: Antigravity (AI) on behalf of Arpita
+- Decision: Implemented Skip-the-Line canteen pre-order (`src/lib/engine/canteen/service.ts`, `/api/canteen/*`, `/canteen`, `/canteen/orders/[id]`, `/ops/canteen`) reusing Shreyas's `placeBag`/`collect` shelf OTP service (`dropPointId = "b"`). Hostel Pass remains P0 hero under D-007 unless final campus survey shows <30% non-mess away-from-home.
+- Alternatives considered: wait to build until after final survey paste; supersede D-007 prematurely.
+- Why: makes F24 immediately testable and demo-ready if survey flips hero, with zero disruption to Hostel Pass.
+- Affects: src/lib/engine/canteen/*, src/app/api/canteen/*, src/app/(student)/canteen/*, src/app/ops/canteen/*, src/app/api/ops/drop-points/*
+- Approved by: Arpita (pending PR review)
+
+### D-039 · Cross-domain wiring to Swiggy gateway and campus logistics on test
+- Date: 2026-12-18
+- Status: Accepted
+- Area: D4-Engine
+- Changed by: Antigravity (AI) on behalf of Arpita
+- Decision: Wired Domain 4 services to merged `test` modules: (1) `economics/constants.ts` imports pool tier thresholds/discounts from `lib/logistics/pools`. (2) `ranking/service.ts` queries `getGateway(persona)` when `SWIGGY_MODE=live` with fixture fallback. (3) `wrapped/service.ts` includes `getGateway(persona).listOrders()` in Wrapped stats and ₹149+ biryani milestones. (4) `ops/service.ts` aggregates live `logistics/{pools,windows,riders}` state alongside synthetic DB history.
+- Alternatives considered: keep Domain 4 completely isolated from `lib/swiggy` and `lib/logistics`.
+- Why: satisfies P4.4–P4.6 integration dependencies now that Pruthvi and Shreyas are merged on `test`.
+- Affects: src/lib/engine/{economics/constants,ranking/service,wrapped/service,ops/service}.ts, src/app/api/dishes/ranked/route.ts
+- Approved by: Arpita (pending PR review)
+
+### D-040 · Fixes while merging the Hostel Pass engine (PR #9)
+- Date: 2026-12-18
+- Status: Accepted
+- Area: D4-Engine
+- Changed by: Claude, on behalf of Pruthvi (merging PR #9)
+- Decision: (1) A plan schedules exactly the meals it sells. The end date moves if needed. (2) A pause moves each meal to the next free weekday in its slot, and the later meals move along. (3) Switching tier refunds the old plan's remaining meals as credit, the same as a cancel. Buying the plan you already have is refused. (4) A pick can only change the dish of an upcoming planned meal. (5) Canteen slots that have started reopen for the next day and say "tomorrow". A sold-out order can be swapped once. Only a live order moves along the counter. Students see only their own canteen orders; ops sees all. (6) `/ops` shows today's batches or the next day that has any. The 10-campus totals on `/ops/economics` follow all the sliders. (7) The engine screens use the theme colours, so they can be read in dark mode. (8) `/api/plans` and `/api/demo/personas` run on each request instead of being fixed at build time.
+- Alternatives considered: send PR #9 back for changes (release is today).
+- Why: Before this, a 44-meal plan could schedule 41 meals. A pause put two lunches on one day. Switching tier left both plans' meals on the calendar with no refund. A skipped meal could be picked again while its credit stayed. A canteen order placed in the evening expired at once. Headings were black on black in dark mode.
+- Affects: src/lib/engine/{plans,wallet,canteen,ops,economics}/*, src/components/engine/*, src/app/api/{canteen/orders,plans,demo/personas}/*, the fallbacks in the new pages, tests/unit/engine/*
+- Approved by: pending (Arpita, Pruthvi)

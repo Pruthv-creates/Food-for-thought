@@ -1,0 +1,35 @@
+[
+  {
+    "id": "fac2734f-132e-44ae-a231-47d4d61f2c2c",
+    "userId": "33486504-5cc5-4f76-a152-bbb2d4d4060a",
+    "kind": "biryani_15",
+    "title": "15th Biryani This Year",
+    "progress": 11,
+    "target": 15,
+    "rewardText": "15% off next biryani",
+    "unlockedAt": null,
+    "isSynthetic": true
+  },
+  {
+    "id": "108da69b-b2c7-4080-a1a0-cdd205ebcf3f",
+    "userId": "33486504-5cc5-4f76-a152-bbb2d4d4060a",
+    "kind": "streak_7",
+    "title": "7-Day Pass Streak",
+    "progress": 5,
+    "target": 7,
+    "rewardText": "Surprise Campus Treat",
+    "unlockedAt": null,
+    "isSynthetic": true
+  },
+  {
+    "id": "6536c075-3c71-46db-afd0-f56b363a3129",
+    "userId": "33486504-5cc5-4f76-a152-bbb2d4d4060a",
+    "kind": "pass_10",
+    "title": "10 Hostel Pass Meals",
+    "progress": 10,
+    "target": 10,
+    "rewardText": "Free Dessert Unlocked",
+    "unlockedAt": "2026-12-15T20:30:00+05:30",
+    "isSynthetic": true
+  }
+]

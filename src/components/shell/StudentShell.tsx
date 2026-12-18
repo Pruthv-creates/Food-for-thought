@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, MotionConfig, useReducedMotion } from "framer-motion";
 import { MapPin, Wallet } from "lucide-react";
 import { useActivePersona } from "@/lib/client/api";
 import { formatINR } from "@/lib/client/format";
@@ -14,10 +14,14 @@ import { PersonaSwitcher } from "./PersonaSwitcher";
 
 const CAMPUS_NAME = process.env.NEXT_PUBLIC_CAMPUS_NAME ?? "TSEC";
 
+const emptySubscribe = () => () => {};
+
 function ShellInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const prefersReducedMotion = useReducedMotion();
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const systemReducedMotion = useReducedMotion();
+  const prefersReducedMotion = mounted && Boolean(systemReducedMotion);
 
   const persona = useActivePersona();
   const [switcherOpen, setSwitcherOpen] = useState(false);
@@ -111,8 +115,10 @@ function ShellInner({ children }: { children: React.ReactNode }) {
  */
 export function StudentShell({ children }: { children: React.ReactNode }) {
   return (
-    <ToastProvider bottomOffsetClassName="bottom-[calc(4.75rem+env(safe-area-inset-bottom))]">
-      <ShellInner>{children}</ShellInner>
-    </ToastProvider>
+    <MotionConfig reducedMotion="user">
+      <ToastProvider bottomOffsetClassName="bottom-[calc(4.75rem+env(safe-area-inset-bottom))]">
+        <ShellInner>{children}</ShellInner>
+      </ToastProvider>
+    </MotionConfig>
   );
 }

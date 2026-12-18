@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "evals": "tsx scripts/run-evals.ts",
-    "synth": "tsx scripts/generate-synthetic.ts"
+    "synth": "tsx scripts/generate-synthetic.ts",
+    "db:reset": "tsx scripts/db-reset.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.21.0",

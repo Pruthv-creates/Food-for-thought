@@ -1,0 +1,479 @@
+[
+  {
+    "squadId": "4db19868-6c97-4071-aba8-82a1e6ec4a58",
+    "userId": "1ddbbb6e-2e2a-49d0-a047-8e0dc38a9ea6",
+    "isStudent": true,
+    "sharePaise": null,
+    "paid": false,
+    "arrived": false,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "4db19868-6c97-4071-aba8-82a1e6ec4a58",
+    "userId": "5b296ca3-c586-49b1-a440-144c532d03ca",
+    "isStudent": true,
+    "sharePaise": null,
+    "paid": false,
+    "arrived": false,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "4db19868-6c97-4071-aba8-82a1e6ec4a58",
+    "userId": "cbdf7069-90b2-43f0-ad8b-86c0c4032602",
+    "isStudent": false,
+    "sharePaise": null,
+    "paid": false,
+    "arrived": false,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "4db19868-6c97-4071-aba8-82a1e6ec4a58",
+    "userId": "9ed2ab0c-0d7f-487b-a9b3-794cd3e1b39e",
+    "isStudent": true,
+    "sharePaise": null,
+    "paid": false,
+    "arrived": false,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "c3c9dba9-b49f-43a5-a13a-4bfb15c5d1bf",
+    "userId": "85fa6f5c-73d3-472f-aefc-aac72fa9b6c1",
+    "isStudent": false,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "c3c9dba9-b49f-43a5-a13a-4bfb15c5d1bf",
+    "userId": "0bc2a85b-00b6-4cd3-af10-77af00cdfc7f",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "c3c9dba9-b49f-43a5-a13a-4bfb15c5d1bf",
+    "userId": "b9c2e339-847b-45f4-a5d6-564b8f33d520",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "c3c9dba9-b49f-43a5-a13a-4bfb15c5d1bf",
+    "userId": "b21cf827-f52a-40a7-a5b2-c043e9fa67d5",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "c3c9dba9-b49f-43a5-a13a-4bfb15c5d1bf",
+    "userId": "29251cc6-e437-4bec-a548-8ed530a0e359",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "61e5de3e-5dc6-458d-a44b-f9b4c892955f",
+    "userId": "29251cc6-e437-4bec-a548-8ed530a0e359",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "61e5de3e-5dc6-458d-a44b-f9b4c892955f",
+    "userId": "ab873733-de54-464d-a2e8-a6927ca72729",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "61e5de3e-5dc6-458d-a44b-f9b4c892955f",
+    "userId": "fbe0f9d4-70c1-4aa3-aef6-246542390d12",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "61e5de3e-5dc6-458d-a44b-f9b4c892955f",
+    "userId": "2c5e6d1e-fe9e-4cf5-a6e3-02f1fef877fb",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "61e5de3e-5dc6-458d-a44b-f9b4c892955f",
+    "userId": "2b468235-d2cf-4b48-a2d8-bf45b8fdf6ad",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "61e5de3e-5dc6-458d-a44b-f9b4c892955f",
+    "userId": "6308a2d0-8f5e-4f6f-abe2-20abd6b8feba",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "dba4abeb-f465-421c-ac40-9676764014b2",
+    "userId": "2b468235-d2cf-4b48-a2d8-bf45b8fdf6ad",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "dba4abeb-f465-421c-ac40-9676764014b2",
+    "userId": "c5201c5f-36b1-4e29-ae2b-73aa1308230b",
+    "isStudent": false,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "dba4abeb-f465-421c-ac40-9676764014b2",
+    "userId": "9d201a99-e88e-4d8c-af31-d4e2de1c3b90",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "dba4abeb-f465-421c-ac40-9676764014b2",
+    "userId": "8378bb29-7d2a-4e37-afe7-a47b832f03f9",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "dba4abeb-f465-421c-ac40-9676764014b2",
+    "userId": "71e96d37-791b-4a17-a259-bc19b3199c49",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "dba4abeb-f465-421c-ac40-9676764014b2",
+    "userId": "d55c415c-7611-42bb-a3c7-83b8762f0a9c",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "dba4abeb-f465-421c-ac40-9676764014b2",
+    "userId": "fda6fcbe-8241-45b7-ae0f-7b174932e6aa",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "ef3d58c0-d42d-4a84-ae6b-93c2ed70a936",
+    "userId": "71e96d37-791b-4a17-a259-bc19b3199c49",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "ef3d58c0-d42d-4a84-ae6b-93c2ed70a936",
+    "userId": "fda6fcbe-8241-45b7-ae0f-7b174932e6aa",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "ef3d58c0-d42d-4a84-ae6b-93c2ed70a936",
+    "userId": "b40c2f70-19a9-40fb-a506-0fd3e04a2003",
+    "isStudent": false,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "ef3d58c0-d42d-4a84-ae6b-93c2ed70a936",
+    "userId": "a8de7753-235a-4fe9-aa5a-590ea2b61fe7",
+    "isStudent": false,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "fb6b646b-c1e9-4619-a40f-75099cb09d49",
+    "userId": "562a1f03-d8d2-46f3-aaea-bc66e02cde5a",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "fb6b646b-c1e9-4619-a40f-75099cb09d49",
+    "userId": "a72df9c1-2e76-4988-a8ff-e07200ffd792",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "fb6b646b-c1e9-4619-a40f-75099cb09d49",
+    "userId": "30743cbc-2933-4958-acda-73cb3de9faff",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "fb6b646b-c1e9-4619-a40f-75099cb09d49",
+    "userId": "2b2d715a-d429-42aa-a72e-0f28597e4267",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "fb6b646b-c1e9-4619-a40f-75099cb09d49",
+    "userId": "8d8b1aa7-6ed9-4f1f-ac34-fadf84b63d95",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "cb415e9b-514f-4cc2-ae05-4d31858e7383",
+    "userId": "8d8b1aa7-6ed9-4f1f-ac34-fadf84b63d95",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "cb415e9b-514f-4cc2-ae05-4d31858e7383",
+    "userId": "501751ea-2918-42eb-a8bd-e1bed01e9043",
+    "isStudent": false,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "cb415e9b-514f-4cc2-ae05-4d31858e7383",
+    "userId": "65b9fda4-5d72-4ebe-ae3c-5550577c27ea",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "cb415e9b-514f-4cc2-ae05-4d31858e7383",
+    "userId": "fad4f21d-20f7-409a-ae52-075bb9ef7749",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "cb415e9b-514f-4cc2-ae05-4d31858e7383",
+    "userId": "44ae43a8-37b8-4fc3-af60-95b00b287923",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "cb415e9b-514f-4cc2-ae05-4d31858e7383",
+    "userId": "bd9b8cb1-8518-428a-a9b0-6faa88584e45",
+    "isStudent": false,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "01efa9ee-8a2e-4f85-a302-96e670af9b87",
+    "userId": "44ae43a8-37b8-4fc3-af60-95b00b287923",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "01efa9ee-8a2e-4f85-a302-96e670af9b87",
+    "userId": "b40c2b19-de32-4281-af4e-5e9799a989bd",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "01efa9ee-8a2e-4f85-a302-96e670af9b87",
+    "userId": "53940809-6bc7-4e1b-ad77-4f199cb52e34",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "01efa9ee-8a2e-4f85-a302-96e670af9b87",
+    "userId": "d41ec4a9-6361-4156-a6e4-7434be80499a",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "01efa9ee-8a2e-4f85-a302-96e670af9b87",
+    "userId": "7ecc1912-8e85-44a2-acbc-8b181ca7791c",
+    "isStudent": false,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "01efa9ee-8a2e-4f85-a302-96e670af9b87",
+    "userId": "c71de479-a330-4f79-aa6a-34af4bc1aa1f",
+    "isStudent": false,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "01efa9ee-8a2e-4f85-a302-96e670af9b87",
+    "userId": "ced83e6e-5daa-441c-a479-ef8e3312ae74",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "ed532732-717a-4e7c-aaab-a30e73b8dee4",
+    "userId": "7ecc1912-8e85-44a2-acbc-8b181ca7791c",
+    "isStudent": false,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "ed532732-717a-4e7c-aaab-a30e73b8dee4",
+    "userId": "ced83e6e-5daa-441c-a479-ef8e3312ae74",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "ed532732-717a-4e7c-aaab-a30e73b8dee4",
+    "userId": "1ae541a5-b244-46f4-ac18-6c8ff69b7a46",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "ed532732-717a-4e7c-aaab-a30e73b8dee4",
+    "userId": "861ac296-b4ee-4ee2-afb5-3dd0ea7fa582",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "619a253e-093b-4953-a435-47e3485bfb13",
+    "userId": "a4a6230a-c03c-4c3c-a782-cc429254f078",
+    "isStudent": false,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "619a253e-093b-4953-a435-47e3485bfb13",
+    "userId": "53174174-d950-4fbf-a096-58b3d4ea2ceb",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "619a253e-093b-4953-a435-47e3485bfb13",
+    "userId": "db0585ca-488b-4740-ac02-298e523770ef",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "619a253e-093b-4953-a435-47e3485bfb13",
+    "userId": "6c2e00ac-492b-4ce0-ab6e-9542a46a39f1",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  },
+  {
+    "squadId": "619a253e-093b-4953-a435-47e3485bfb13",
+    "userId": "0a549c07-f937-41cf-a0d5-aaa8758609dc",
+    "isStudent": true,
+    "sharePaise": 42000,
+    "paid": true,
+    "arrived": true,
+    "isSynthetic": true
+  }
+]
