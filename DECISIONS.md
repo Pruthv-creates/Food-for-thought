@@ -468,3 +468,14 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: It is the closing scene of the video (F5), and no screen may claim something that did not happen.
 - Affects: src/app/(student)/wrapped, src/components/wrapped/**, src/lib/engine/wrapped/service.ts, tests/unit/wrapped.test.tsx, tests/unit/engine/ranking-wrapped.test.ts, tests/e2e/wrapped.spec.ts
 - Approved by: pending (Pruthvi)
+
+### D-042 · Home screen (P1.3) wired to real engine/logistics APIs and obsolete mocks removed
+- Date: 2026-12-18
+- Status: Accepted
+- Area: D1-UI
+- Changed by: Antigravity (AI) on behalf of Aayush
+- Decision: `src/components/home/**` and `src/app/(student)/home/page.tsx` implement all 6 P1.3 sections using real endpoints (`/api/me`, `/api/subscriptions/me` `{ subscription, plan }`, `/api/plans`, `/api/plan-week`, `/api/dishes/ranked`, `/api/windows`, `/api/pools/nearby` `{ pools }`, `/api/wallet`) via `apiGet`, `useProfile()`, `useWallet()`, and persona-scoped `useApi` keys (D-024). Removed obsolete home-only mock handlers from `src/lib/client/mocks.ts` and derived the unsubscribed Hostel Pass promo price from `GET /api/plans` rather than hardcoding ₹99.
+- Alternatives considered: keeping silent 404 mock fallbacks in `HomeScreen` or hardcoding promo pricing in UI copy.
+- Why: all 8 backend endpoints are now live on `test`; using real contracts ensures zero drift and accurate persona-specific data.
+- Affects: `src/app/(student)/home/page.tsx`, `src/components/home/**`, `src/lib/client/mocks.ts`, `tests/unit/home.test.tsx`
+- Approved by: pending (Pruthvi)
