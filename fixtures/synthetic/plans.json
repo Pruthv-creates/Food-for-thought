@@ -1,0 +1,46 @@
+[
+  {
+    "id": "1350485b-2ba0-401c-ae6b-7a061c3b9af7",
+    "slug": "basic-lunch-dinner",
+    "name": "Basic Pass · Lunch + Dinner",
+    "tier": "basic",
+    "slots": "lunch_dinner",
+    "mealsPerMonth": 44,
+    "pricePerMealPaise": 9900,
+    "passFeePaise": 9900,
+    "isSynthetic": true
+  },
+  {
+    "id": "2972c13e-08e7-454a-a737-95d675a2a895",
+    "slug": "basic-dinner-only",
+    "name": "Basic Pass · Dinner Only",
+    "tier": "basic",
+    "slots": "dinner_only",
+    "mealsPerMonth": 22,
+    "pricePerMealPaise": 9900,
+    "passFeePaise": 9900,
+    "isSynthetic": true
+  },
+  {
+    "id": "1382758e-c11d-4e4c-adb1-c850348bc243",
+    "slug": "protein-lunch-dinner",
+    "name": "Protein Pass · Lunch + Dinner",
+    "tier": "protein",
+    "slots": "lunch_dinner",
+    "mealsPerMonth": 44,
+    "pricePerMealPaise": 12900,
+    "passFeePaise": 9900,
+    "isSynthetic": true
+  },
+  {
+    "id": "0d0b826a-fd24-4e65-abe1-3285f3c04bbc",
+    "slug": "protein-dinner-only",
+    "name": "Protein Pass · Dinner Only",
+    "tier": "protein",
+    "slots": "dinner_only",
+    "mealsPerMonth": 22,
+    "pricePerMealPaise": 12900,
+    "passFeePaise": 9900,
+    "isSynthetic": true
+  }
+]

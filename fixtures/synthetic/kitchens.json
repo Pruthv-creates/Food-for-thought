@@ -1,0 +1,167 @@
+[
+  {
+    "id": "b38d5af4-f592-40d9-af42-3f4d35dbfda3",
+    "name": "Bandra Ghar Ka Khana",
+    "fssaiNumber": "11524001000101",
+    "licenceTier": "state",
+    "status": "live",
+    "dailyCap": 220,
+    "rating": 4.6,
+    "safetyComplaints7d": 0,
+    "isSynthetic": true
+  },
+  {
+    "id": "b825d901-63e3-4f9f-a8dc-07cdedc48ed3",
+    "name": "Pali Protein Kitchen",
+    "fssaiNumber": "11524001000102",
+    "licenceTier": "state",
+    "status": "live",
+    "dailyCap": 200,
+    "rating": 4.7,
+    "safetyComplaints7d": 0,
+    "isSynthetic": true
+  },
+  {
+    "id": "fd8b29a5-382e-46c7-a2c7-b7520a718ac6",
+    "name": "Jain Rasoi Bandra",
+    "fssaiNumber": "11524001000103",
+    "licenceTier": "state",
+    "status": "live",
+    "dailyCap": 160,
+    "rating": 4.5,
+    "safetyComplaints7d": 0,
+    "isSynthetic": true
+  },
+  {
+    "id": "bb441667-3557-4678-ab0a-be2782bd95cf",
+    "name": "Khar Tiffin Co.",
+    "fssaiNumber": "11524001000104",
+    "licenceTier": "basic",
+    "status": "live",
+    "dailyCap": 150,
+    "rating": 4.4,
+    "safetyComplaints7d": 0,
+    "isSynthetic": true
+  },
+  {
+    "id": "9ec58ce8-1b16-4eba-ae08-7191925d5c29",
+    "name": "TSEC Macro Bowls",
+    "fssaiNumber": "11524001000105",
+    "licenceTier": "state",
+    "status": "live",
+    "dailyCap": 180,
+    "rating": 4.8,
+    "safetyComplaints7d": 0,
+    "isSynthetic": true
+  },
+  {
+    "id": "bad2d21b-c649-4727-a3a0-4e2575b41e58",
+    "name": "Coastal Spice Meals",
+    "fssaiNumber": "11524001000106",
+    "licenceTier": "state",
+    "status": "live",
+    "dailyCap": 140,
+    "rating": 4.3,
+    "safetyComplaints7d": 1,
+    "isSynthetic": true
+  },
+  {
+    "id": "3dc9338f-250c-467b-a53b-ea85fa26711a",
+    "name": "Green Leaf Vegan Lab",
+    "fssaiNumber": "11524001000107",
+    "licenceTier": "basic",
+    "status": "live",
+    "dailyCap": 110,
+    "rating": 4.4,
+    "safetyComplaints7d": 0,
+    "isSynthetic": true
+  },
+  {
+    "id": "401c1db3-21bf-4ece-ac3d-0c5b98e2e499",
+    "name": "Sattvik Bhavan Kitchen",
+    "fssaiNumber": "11524001000108",
+    "licenceTier": "state",
+    "status": "live",
+    "dailyCap": 150,
+    "rating": 4.5,
+    "safetyComplaints7d": 0,
+    "isSynthetic": true
+  },
+  {
+    "id": "9908732f-d9f8-4b13-a957-d1e5c936e312",
+    "name": "Carter Road Bento",
+    "fssaiNumber": "11524001000109",
+    "licenceTier": "basic",
+    "status": "trial",
+    "dailyCap": 90,
+    "rating": 4.2,
+    "safetyComplaints7d": 0,
+    "isSynthetic": true
+  },
+  {
+    "id": "f469529c-5ec4-4499-afca-b1c089ed20e3",
+    "name": "Dadar Express Thali",
+    "fssaiNumber": "11524001000110",
+    "licenceTier": "basic",
+    "status": "trial",
+    "dailyCap": 80,
+    "rating": 3.8,
+    "safetyComplaints7d": 1,
+    "isSynthetic": true
+  },
+  {
+    "id": "0d416bd5-a960-4dcf-ab84-a10a17e3ceac",
+    "name": "Hill Road Wraps & Bowls",
+    "fssaiNumber": "11524001000111",
+    "licenceTier": "state",
+    "status": "audit",
+    "dailyCap": 100,
+    "rating": null,
+    "safetyComplaints7d": 0,
+    "isSynthetic": true
+  },
+  {
+    "id": "cefc09b0-1811-4aed-a07e-df4b24145064",
+    "name": "Santacruz Student Mess",
+    "fssaiNumber": "11524001000112",
+    "licenceTier": "basic",
+    "status": "audit",
+    "dailyCap": 120,
+    "rating": null,
+    "safetyComplaints7d": 0,
+    "isSynthetic": true
+  },
+  {
+    "id": "2d03207d-e5a9-4237-a807-dcca28a33255",
+    "name": "Bandra Night Bites",
+    "fssaiNumber": null,
+    "licenceTier": null,
+    "status": "applied",
+    "dailyCap": 80,
+    "rating": null,
+    "safetyComplaints7d": 0,
+    "isSynthetic": true
+  },
+  {
+    "id": "0ac2dc80-71e6-42a7-af3c-1261cd96c980",
+    "name": "Mahim Millet Kitchen",
+    "fssaiNumber": null,
+    "licenceTier": null,
+    "status": "applied",
+    "dailyCap": 70,
+    "rating": null,
+    "safetyComplaints7d": 0,
+    "isSynthetic": true
+  },
+  {
+    "id": "05bc5703-cc38-47fd-a99b-e6dd8277df94",
+    "name": "Old Station Canteen",
+    "fssaiNumber": "11524001000115",
+    "licenceTier": "basic",
+    "status": "paused",
+    "dailyCap": 90,
+    "rating": 3.5,
+    "safetyComplaints7d": 3,
+    "isSynthetic": true
+  }
+]

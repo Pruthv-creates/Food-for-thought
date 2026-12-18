@@ -1,0 +1,56 @@
+[
+  {
+    "id": "f35138db-d046-4039-a8da-32d1dc6e3b86",
+    "name": "TSEC Campus Boys & Girls Block",
+    "lat": 19.0646,
+    "lng": 72.8355,
+    "residents": 140,
+    "dropPointId": "2f650ab9-6752-4749-aab0-5e1bcfb2dbeb",
+    "isSynthetic": true
+  },
+  {
+    "id": "b5b2620e-2a8f-4c26-ab3e-76141917dc03",
+    "name": "Bandra West Scholars Residency",
+    "lat": 19.0621,
+    "lng": 72.8322,
+    "residents": 110,
+    "dropPointId": "8e1372d5-1adf-4645-a3e5-99e3069d2004",
+    "isSynthetic": true
+  },
+  {
+    "id": "2ea35025-67cc-46c2-a1fa-af96a3ca569c",
+    "name": "Khar Road Student PG Hub",
+    "lat": 19.0684,
+    "lng": 72.8374,
+    "residents": 90,
+    "dropPointId": "7eca127d-0ef5-45cc-a8e9-636033c93bdc",
+    "isSynthetic": true
+  },
+  {
+    "id": "33781264-9fe0-4173-a195-37fd7f2a1a8d",
+    "name": "Pali Hill Living Co-op",
+    "lat": 19.0612,
+    "lng": 72.8289,
+    "residents": 60,
+    "dropPointId": "568d3fde-6442-4f7a-aefd-21f6efe5511e",
+    "isSynthetic": true
+  },
+  {
+    "id": "155362ae-3e9b-4d02-a4bb-a8b49e98adef",
+    "name": "Linking Road Study House",
+    "lat": 19.0659,
+    "lng": 72.8369,
+    "residents": 55,
+    "dropPointId": "d6a54244-8bef-4d9a-a96b-8f1a976ae512",
+    "isSynthetic": true
+  },
+  {
+    "id": "5af8b1d8-971b-4d29-a47e-53532fee940a",
+    "name": "Carter Road Coastal PG",
+    "lat": 19.0642,
+    "lng": 72.8255,
+    "residents": 45,
+    "dropPointId": "c5c9353e-f957-4db8-ae9a-22d1e34e15eb",
+    "isSynthetic": true
+  }
+]

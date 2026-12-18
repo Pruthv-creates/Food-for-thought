@@ -1,0 +1,28 @@
+{
+  "campus": "TSEC, Mumbai",
+  "note": "Placeholder campus survey shares (D-007). Update when final campus survey results are pasted.",
+  "totalStudents": 500,
+  "residenceShares": {
+    "family": 0.38,
+    "hostel_mess": 0.14,
+    "hostel_no_mess": 0.22,
+    "pg_meals": 0.08,
+    "pg_no_meals": 0.12,
+    "flat": 0.06
+  },
+  "dietShares": {
+    "veg": 0.42,
+    "jain": 0.12,
+    "egg": 0.10,
+    "nonveg": 0.30,
+    "vegan": 0.04,
+    "other": 0.02
+  },
+  "proteinGoalShare": 0.34,
+  "yearShares": {
+    "1": 0.26,
+    "2": 0.28,
+    "3": 0.26,
+    "4": 0.20
+  }
+}

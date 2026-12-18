@@ -12,7 +12,7 @@ import {
   useApi,
 } from "@/lib/client/api";
 import { getMockResponse } from "@/lib/client/mocks";
-import { BottomSheet, Chip, cn, Skeleton, useToast } from "@/components/ui";
+import { BottomSheet, cn, Skeleton, useToast } from "@/components/ui";
 import { DIET_LABELS, RESIDENCE_LABELS } from "./labels";
 
 const PersonaListSchema = z.array(PersonaSummary);
@@ -159,15 +159,24 @@ export function PersonaSwitcher({
                           </span>
                         )}
                         {dietChip && (
-                          <Chip
-                            diet={dietChip}
-                            selected={false}
-                            className="min-h-[28px] px-2 py-0.5 text-[11px] pointer-events-none"
-                            tabIndex={-1}
+                          <span
                             aria-hidden="true"
+                            className="inline-flex min-h-[28px] items-center gap-1.5 rounded-xl border border-border-strong bg-surface px-2 py-0.5 text-[11px] font-semibold text-ink"
                           >
+                            <span
+                              className={cn(
+                                "h-2 w-2 rounded-full",
+                                dietChip === "nonveg"
+                                  ? "bg-diet-nonveg"
+                                  : dietChip === "jain"
+                                    ? "bg-diet-jain"
+                                    : dietChip === "egg"
+                                      ? "bg-diet-egg"
+                                      : "bg-diet-veg",
+                              )}
+                            />
                             {DIET_LABELS[item.diet!]}
-                          </Chip>
+                          </span>
                         )}
                       </div>
                     )}

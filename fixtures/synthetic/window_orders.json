@@ -1,0 +1,4392 @@
+[
+  {
+    "id": "8b87c7e7-96f8-4f1d-ad36-8bdf1c3fef7d",
+    "windowId": "2d1c04c2-adaa-4d78-ad0d-9e0c7c330e27",
+    "userId": "1ddbbb6e-2e2a-49d0-a047-8e0dc38a9ea6",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-18T11:40:00+05:30"
+  },
+  {
+    "id": "d0f84541-3218-43d5-ade3-270aa8d45131",
+    "windowId": "2d1c04c2-adaa-4d78-ad0d-9e0c7c330e27",
+    "userId": "e4e15255-4d01-4915-a1ce-359bcea64fbf",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-18T11:40:00+05:30"
+  },
+  {
+    "id": "96047a15-8479-49bc-a3d5-cd9f0869a005",
+    "windowId": "2d1c04c2-adaa-4d78-ad0d-9e0c7c330e27",
+    "userId": "5b296ca3-c586-49b1-a440-144c532d03ca",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-18T11:40:00+05:30"
+  },
+  {
+    "id": "11f4744b-d07a-4a6e-a1ac-9275b63a124d",
+    "windowId": "2d1c04c2-adaa-4d78-ad0d-9e0c7c330e27",
+    "userId": "cbdf7069-90b2-43f0-ad8b-86c0c4032602",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-18T11:40:00+05:30"
+  },
+  {
+    "id": "c5e136bc-4003-45f4-aba1-262327c54271",
+    "windowId": "2d1c04c2-adaa-4d78-ad0d-9e0c7c330e27",
+    "userId": "9ed2ab0c-0d7f-487b-a9b3-794cd3e1b39e",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-18T11:40:00+05:30"
+  },
+  {
+    "id": "5cb2b671-6667-483f-a258-4eb2deafd69a",
+    "windowId": "2d1c04c2-adaa-4d78-ad0d-9e0c7c330e27",
+    "userId": "85fa6f5c-73d3-472f-aefc-aac72fa9b6c1",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-18T11:40:00+05:30"
+  },
+  {
+    "id": "d38cfc28-61db-40c6-a542-10969ea5049c",
+    "windowId": "44b578da-21fd-465d-a5fa-30fed2f9ce88",
+    "userId": "0fa0745b-f0ed-4f7c-a99b-789f6758a363",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-18T15:40:00+05:30"
+  },
+  {
+    "id": "54649015-5487-40b4-a4aa-fc6d58521daf",
+    "windowId": "44b578da-21fd-465d-a5fa-30fed2f9ce88",
+    "userId": "ab873733-de54-464d-a2e8-a6927ca72729",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-18T15:40:00+05:30"
+  },
+  {
+    "id": "b63cf142-42b8-4138-a1f3-1a40d38230ed",
+    "windowId": "44b578da-21fd-465d-a5fa-30fed2f9ce88",
+    "userId": "fbe0f9d4-70c1-4aa3-aef6-246542390d12",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-18T15:40:00+05:30"
+  },
+  {
+    "id": "a2dee2ce-851b-4af1-a6a3-56efa6b133c2",
+    "windowId": "44b578da-21fd-465d-a5fa-30fed2f9ce88",
+    "userId": "2c5e6d1e-fe9e-4cf5-a6e3-02f1fef877fb",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-18T15:40:00+05:30"
+  },
+  {
+    "id": "ed722cf1-171e-42d8-ac33-741b34d1260f",
+    "windowId": "44b578da-21fd-465d-a5fa-30fed2f9ce88",
+    "userId": "2b468235-d2cf-4b48-a2d8-bf45b8fdf6ad",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-18T15:40:00+05:30"
+  },
+  {
+    "id": "ab073301-1e8e-4fb5-a4af-ef30d28bd601",
+    "windowId": "44b578da-21fd-465d-a5fa-30fed2f9ce88",
+    "userId": "6308a2d0-8f5e-4f6f-abe2-20abd6b8feba",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-18T15:40:00+05:30"
+  },
+  {
+    "id": "a8bc711c-2ef1-45be-aeb5-2e3eb5eba896",
+    "windowId": "d54240ae-6ecb-4cb2-acbe-59a806122a20",
+    "userId": "fda6fcbe-8241-45b7-ae0f-7b174932e6aa",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T11:40:00+05:30"
+  },
+  {
+    "id": "fb922819-fccb-4ce0-a139-fd8a7f53d5e5",
+    "windowId": "d54240ae-6ecb-4cb2-acbe-59a806122a20",
+    "userId": "b40c2f70-19a9-40fb-a506-0fd3e04a2003",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T11:40:00+05:30"
+  },
+  {
+    "id": "fc67f61f-c026-4223-a408-42b1a3eef638",
+    "windowId": "d54240ae-6ecb-4cb2-acbe-59a806122a20",
+    "userId": "a8de7753-235a-4fe9-aa5a-590ea2b61fe7",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T11:40:00+05:30"
+  },
+  {
+    "id": "b3c7adc6-7257-40f3-ab36-baacdd911062",
+    "windowId": "d54240ae-6ecb-4cb2-acbe-59a806122a20",
+    "userId": "562a1f03-d8d2-46f3-aaea-bc66e02cde5a",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T11:40:00+05:30"
+  },
+  {
+    "id": "933b12f8-b5b9-49cc-a4ce-2b9af27e7a43",
+    "windowId": "d54240ae-6ecb-4cb2-acbe-59a806122a20",
+    "userId": "b1579c1e-6524-43cd-aee1-999f11ebfa1d",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T11:40:00+05:30"
+  },
+  {
+    "id": "781df262-b4c7-4f94-a27d-ddba1741feb3",
+    "windowId": "d54240ae-6ecb-4cb2-acbe-59a806122a20",
+    "userId": "a72df9c1-2e76-4988-a8ff-e07200ffd792",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T11:40:00+05:30"
+  },
+  {
+    "id": "69ac13b4-49de-4c31-a9d5-e93f94b29e73",
+    "windowId": "d54240ae-6ecb-4cb2-acbe-59a806122a20",
+    "userId": "30743cbc-2933-4958-acda-73cb3de9faff",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T11:40:00+05:30"
+  },
+  {
+    "id": "996621f1-af47-4edd-a856-83937682dae0",
+    "windowId": "d54240ae-6ecb-4cb2-acbe-59a806122a20",
+    "userId": "2b2d715a-d429-42aa-a72e-0f28597e4267",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T11:40:00+05:30"
+  },
+  {
+    "id": "b600a174-8349-474d-acab-561ced32a4cf",
+    "windowId": "d54240ae-6ecb-4cb2-acbe-59a806122a20",
+    "userId": "8d8b1aa7-6ed9-4f1f-ac34-fadf84b63d95",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T11:40:00+05:30"
+  },
+  {
+    "id": "3d9d5220-ce0e-4074-a4b0-eb20fe562183",
+    "windowId": "d54240ae-6ecb-4cb2-acbe-59a806122a20",
+    "userId": "8be7b525-6439-4276-adc4-f3e708c650ed",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T11:40:00+05:30"
+  },
+  {
+    "id": "116c5ebe-9402-46a7-a444-4a877e92bd04",
+    "windowId": "d54240ae-6ecb-4cb2-acbe-59a806122a20",
+    "userId": "501751ea-2918-42eb-a8bd-e1bed01e9043",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T11:40:00+05:30"
+  },
+  {
+    "id": "aff04f44-bb77-424d-a43a-587245f94011",
+    "windowId": "f51ff249-014f-487b-a654-01972803a169",
+    "userId": "65b9fda4-5d72-4ebe-ae3c-5550577c27ea",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T15:40:00+05:30"
+  },
+  {
+    "id": "cf84856c-7665-4068-ab4f-1556e45791dc",
+    "windowId": "f51ff249-014f-487b-a654-01972803a169",
+    "userId": "fad4f21d-20f7-409a-ae52-075bb9ef7749",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T15:40:00+05:30"
+  },
+  {
+    "id": "5290ff3b-9d94-4d19-afe0-be95906144be",
+    "windowId": "f51ff249-014f-487b-a654-01972803a169",
+    "userId": "44ae43a8-37b8-4fc3-af60-95b00b287923",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T15:40:00+05:30"
+  },
+  {
+    "id": "1f1a0d19-c32f-485c-a828-0a18e2c6621d",
+    "windowId": "f51ff249-014f-487b-a654-01972803a169",
+    "userId": "bd9b8cb1-8518-428a-a9b0-6faa88584e45",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T15:40:00+05:30"
+  },
+  {
+    "id": "67a61e6b-da01-4f8c-ae6b-75b2c58d8b55",
+    "windowId": "f51ff249-014f-487b-a654-01972803a169",
+    "userId": "b40c2b19-de32-4281-af4e-5e9799a989bd",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T15:40:00+05:30"
+  },
+  {
+    "id": "3bd08178-ed9e-47f1-ad97-90abde945ff5",
+    "windowId": "f51ff249-014f-487b-a654-01972803a169",
+    "userId": "53940809-6bc7-4e1b-ad77-4f199cb52e34",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T15:40:00+05:30"
+  },
+  {
+    "id": "481fb4ae-bd38-4a41-a095-9e9e1feb23ba",
+    "windowId": "f51ff249-014f-487b-a654-01972803a169",
+    "userId": "d41ec4a9-6361-4156-a6e4-7434be80499a",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T15:40:00+05:30"
+  },
+  {
+    "id": "b8b557e7-ff09-4cb8-a551-d9da08385c5a",
+    "windowId": "f51ff249-014f-487b-a654-01972803a169",
+    "userId": "7ecc1912-8e85-44a2-acbc-8b181ca7791c",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T15:40:00+05:30"
+  },
+  {
+    "id": "29217bb5-4049-463e-acd1-70e95a4cd678",
+    "windowId": "f51ff249-014f-487b-a654-01972803a169",
+    "userId": "c71de479-a330-4f79-aa6a-34af4bc1aa1f",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T15:40:00+05:30"
+  },
+  {
+    "id": "c8638e32-eb5a-4dd3-af76-d65dcdc0640e",
+    "windowId": "f51ff249-014f-487b-a654-01972803a169",
+    "userId": "ced83e6e-5daa-441c-a479-ef8e3312ae74",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T15:40:00+05:30"
+  },
+  {
+    "id": "19aa2488-7224-4bf9-a451-b378f7440ca6",
+    "windowId": "f51ff249-014f-487b-a654-01972803a169",
+    "userId": "1ae541a5-b244-46f4-ac18-6c8ff69b7a46",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T15:40:00+05:30"
+  },
+  {
+    "id": "341ef187-4b21-4811-adfb-f03029c6e6d7",
+    "windowId": "f51ff249-014f-487b-a654-01972803a169",
+    "userId": "861ac296-b4ee-4ee2-afb5-3dd0ea7fa582",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-17T15:40:00+05:30"
+  },
+  {
+    "id": "95eb908c-e14a-41b5-a81e-4f6d6b7f009d",
+    "windowId": "7d0d2dd4-8b2f-4f75-a3df-735ad243495b",
+    "userId": "861ac296-b4ee-4ee2-afb5-3dd0ea7fa582",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T11:40:00+05:30"
+  },
+  {
+    "id": "e92e5329-7130-4617-a28d-0d9127fb1b1c",
+    "windowId": "7d0d2dd4-8b2f-4f75-a3df-735ad243495b",
+    "userId": "a4a6230a-c03c-4c3c-a782-cc429254f078",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T11:40:00+05:30"
+  },
+  {
+    "id": "202c8545-c49c-4caa-a663-cac6ab5bcfd0",
+    "windowId": "7d0d2dd4-8b2f-4f75-a3df-735ad243495b",
+    "userId": "7797db99-c8e3-43b2-a5ac-66fa64deeafd",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T11:40:00+05:30"
+  },
+  {
+    "id": "5c69bab3-9bd6-4038-aa1a-3d0b0c7cbee9",
+    "windowId": "7d0d2dd4-8b2f-4f75-a3df-735ad243495b",
+    "userId": "53174174-d950-4fbf-a096-58b3d4ea2ceb",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T11:40:00+05:30"
+  },
+  {
+    "id": "607d9c65-20a2-4a36-a525-11132dd02e06",
+    "windowId": "7d0d2dd4-8b2f-4f75-a3df-735ad243495b",
+    "userId": "db0585ca-488b-4740-ac02-298e523770ef",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T11:40:00+05:30"
+  },
+  {
+    "id": "bd8e6acb-5c3e-4234-af87-877c94d3df33",
+    "windowId": "7d0d2dd4-8b2f-4f75-a3df-735ad243495b",
+    "userId": "6c2e00ac-492b-4ce0-ab6e-9542a46a39f1",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T11:40:00+05:30"
+  },
+  {
+    "id": "d2be2a02-fa69-4341-a8d8-c1b5463569e9",
+    "windowId": "7d0d2dd4-8b2f-4f75-a3df-735ad243495b",
+    "userId": "0a549c07-f937-41cf-a0d5-aaa8758609dc",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T11:40:00+05:30"
+  },
+  {
+    "id": "aa35441b-d24d-41d7-a8e2-624947830d8a",
+    "windowId": "7d0d2dd4-8b2f-4f75-a3df-735ad243495b",
+    "userId": "95b8971f-7fe6-4dfb-a2bb-13d09a6de272",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T11:40:00+05:30"
+  },
+  {
+    "id": "892e9d33-f545-432d-aba2-634185c527c6",
+    "windowId": "7d0d2dd4-8b2f-4f75-a3df-735ad243495b",
+    "userId": "ce8969dd-f30d-4515-a4aa-92e746e8dcde",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T11:40:00+05:30"
+  },
+  {
+    "id": "ffe93fff-dd0e-493f-a4fb-6465cd7f3ff4",
+    "windowId": "7d0d2dd4-8b2f-4f75-a3df-735ad243495b",
+    "userId": "bbb93b50-fa4f-42e9-a08e-cd507b674d05",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T11:40:00+05:30"
+  },
+  {
+    "id": "90384573-b8cf-493d-aca6-d345a9ee2027",
+    "windowId": "7d0d2dd4-8b2f-4f75-a3df-735ad243495b",
+    "userId": "80b24a6f-73fc-4f69-a628-4e0393cd6157",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T11:40:00+05:30"
+  },
+  {
+    "id": "637e5ded-60ca-4b4a-a5c3-5222e434c543",
+    "windowId": "7d0d2dd4-8b2f-4f75-a3df-735ad243495b",
+    "userId": "bb3d8f55-5508-4943-a8ad-841908b150ad",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T11:40:00+05:30"
+  },
+  {
+    "id": "17d58022-8280-4077-a4b2-e03a2e82d6fa",
+    "windowId": "7d0d2dd4-8b2f-4f75-a3df-735ad243495b",
+    "userId": "7a336c09-b5c1-4ae0-ad3d-315e9e1d4fb8",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T11:40:00+05:30"
+  },
+  {
+    "id": "5be31816-66ac-4641-acc0-511bc0a32c61",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "bb3d8f55-5508-4943-a8ad-841908b150ad",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "432efef4-d9a3-4d2e-a702-1ed972dc49a3",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "7a336c09-b5c1-4ae0-ad3d-315e9e1d4fb8",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "0296ed5c-3a28-4120-a8b9-791400c60f93",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "fb411272-4fb5-4512-a83f-6dfbf3fa78b2",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "d10f5a19-ba6a-4c2a-a267-6d3b45922a04",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "a77b1d81-f962-4ef4-a4e7-3e78b6176d0c",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "b4ce9814-8d2d-4bd7-a261-4fac33a97d99",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "b9480449-7e20-423f-acec-14830fb11047",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "fb3c18de-bac9-42ef-af65-81e1a39d16b7",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "dc0a27e4-5b9c-4769-a26b-f1fcb4340e26",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "5652dc37-9bc2-4597-a4a5-dc8bfefcbf79",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "5450a4f6-932d-4b5b-a9db-0c0d05d779f0",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "544a03fc-6202-4213-a65a-53689f7baafb",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "4b113ea3-0e47-4e29-a8f6-0efe985426e8",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "d0bce3ea-7a15-4d7d-a09f-eebbfc4acd48",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "dcc7cfab-5973-4f10-a2c4-63835a60b07c",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "9f3a9f6c-23c5-43be-a874-5afd2f133074",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "fdc1ea7e-87da-484f-a62a-5431b182ca30",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "7103ff76-2c92-498b-aff7-204ccc09bb42",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "6b5e487b-2594-4648-a288-97f334f01d46",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "eb86fd7e-c22f-4e4a-aa11-29118e563ee7",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "856d7ae3-c132-4276-aadf-d5bbf052ad0b",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "58f8a7d9-f840-4bc8-a077-b05d729c8e9e",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "e64dc7a8-61aa-4b67-a3be-699e92700768",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "3a5b9b77-7d05-48db-ad00-a854ba22d8e8",
+    "windowId": "a34fb76e-464e-45fc-a813-bbc5ffdcb624",
+    "userId": "2b3c7fc0-f279-4cd0-a1c4-09ff64c54ce0",
+    "restaurantId": "rest-2",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-16T15:40:00+05:30"
+  },
+  {
+    "id": "2286e525-e58e-4b47-ac87-1f504747b3de",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "856d7ae3-c132-4276-aadf-d5bbf052ad0b",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "f6c20f19-a0a2-4e21-a225-1d7d2f891cf5",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "e64dc7a8-61aa-4b67-a3be-699e92700768",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "a274493d-e076-4e3b-aa1c-316f2dee2da0",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "2b3c7fc0-f279-4cd0-a1c4-09ff64c54ce0",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "0567943d-92f7-4ef6-a759-f2a43b0debe9",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "de843839-2f78-4666-a97f-ea5b7c347c99",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "be20c3ef-8844-47fd-a625-c5e05edc8f2a",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "c12b9f05-3a6c-4adc-ae9f-354e33ce9bb8",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "2e67ea65-4902-4dbf-ace3-0f85264f3d5f",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "4c413c8e-3bdb-4aa6-a300-6f5ec1a6bfe6",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "e5a954db-5b38-4f0a-ad56-319bc21790de",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "40af969d-b76d-41e2-a34d-c52cb56b2fbc",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "43732d15-b344-447e-af18-9270a4ddb5aa",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "ab111e16-d689-48cf-a1db-0690246788da",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "9e03e11c-c4c2-401e-a611-9922d779eb0e",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "3fc667ea-96d4-4759-a4a4-ca5f598aae57",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "2369d3a7-5891-4841-a120-20909ae061b3",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "b84250b7-ee20-4918-ad1c-0349faf1a025",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "5df4ccf0-7786-4339-a527-8abc17c99f1f",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "1c75b709-f94f-495f-ac7d-17cb9545c566",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "f90ecb59-2ff7-4158-a0ea-dc561a24fd0f",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "7fa165a6-cbef-4c6c-a79b-84f022f5d45e",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "46e4d8a0-c74c-412a-aba3-1ce33b97ba43",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "a7c407a3-1698-424d-a032-e687c261e3e0",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "49af6685-8127-4c00-ace5-c3524c4f2515",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "09ae366e-d8a5-4047-af24-a11c5b5a503c",
+    "restaurantId": "rest-2",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "befff16e-ed1d-4b71-a4b0-c8a278f44ed8",
+    "windowId": "5123e47b-999b-4a61-a479-43549ce31ef9",
+    "userId": "02b5ed28-d337-4968-af63-97fd06ce62b8",
+    "restaurantId": "rest-3",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T11:40:00+05:30"
+  },
+  {
+    "id": "eab7a162-8721-4435-ab69-2aee83c21beb",
+    "windowId": "28ca31bd-9fbe-486b-aa47-b38c30fc1f13",
+    "userId": "7fa165a6-cbef-4c6c-a79b-84f022f5d45e",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T15:40:00+05:30"
+  },
+  {
+    "id": "edc47dce-3636-4da1-aa41-4df91693914b",
+    "windowId": "28ca31bd-9fbe-486b-aa47-b38c30fc1f13",
+    "userId": "a7c407a3-1698-424d-a032-e687c261e3e0",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T15:40:00+05:30"
+  },
+  {
+    "id": "8372286b-8ed6-4c9e-a3cd-8ac60056e300",
+    "windowId": "28ca31bd-9fbe-486b-aa47-b38c30fc1f13",
+    "userId": "09ae366e-d8a5-4047-af24-a11c5b5a503c",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T15:40:00+05:30"
+  },
+  {
+    "id": "0e005db8-42d8-41e7-ad6e-d2f0c5f36c98",
+    "windowId": "28ca31bd-9fbe-486b-aa47-b38c30fc1f13",
+    "userId": "02b5ed28-d337-4968-af63-97fd06ce62b8",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T15:40:00+05:30"
+  },
+  {
+    "id": "8029fe7b-5b75-428c-a951-7e3e8add27db",
+    "windowId": "28ca31bd-9fbe-486b-aa47-b38c30fc1f13",
+    "userId": "fb6b8440-cd2d-4505-a11b-3134e00bf851",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T15:40:00+05:30"
+  },
+  {
+    "id": "b4e49d35-f350-4e16-af16-515873b2f491",
+    "windowId": "28ca31bd-9fbe-486b-aa47-b38c30fc1f13",
+    "userId": "ae3b72fa-2ea7-416c-ab74-90c74186c7c3",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T15:40:00+05:30"
+  },
+  {
+    "id": "29a53ea5-6517-4286-aafe-71dcc34dc554",
+    "windowId": "28ca31bd-9fbe-486b-aa47-b38c30fc1f13",
+    "userId": "96a4b6e0-1bc0-41b9-a4e3-c1f8c685398b",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T15:40:00+05:30"
+  },
+  {
+    "id": "b65afc7a-d831-4bd9-a10d-57cf8ece441d",
+    "windowId": "28ca31bd-9fbe-486b-aa47-b38c30fc1f13",
+    "userId": "9f6ce76a-5ba7-4cab-a11c-587f90fce858",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T15:40:00+05:30"
+  },
+  {
+    "id": "5e469fa9-8c9c-4986-a02b-553783ac3d65",
+    "windowId": "28ca31bd-9fbe-486b-aa47-b38c30fc1f13",
+    "userId": "060108e9-c731-4b23-a1ce-0478e750b85a",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-15T15:40:00+05:30"
+  },
+  {
+    "id": "56ef32f6-16ba-464e-ac55-192188c40c14",
+    "windowId": "383c48b2-5813-42cf-a6c4-1fe511a66b98",
+    "userId": "6ef13bb4-37bb-48f3-a9a3-af9fdc96bf45",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T11:40:00+05:30"
+  },
+  {
+    "id": "4902be47-ffff-412e-af7d-2c30a98af62f",
+    "windowId": "383c48b2-5813-42cf-a6c4-1fe511a66b98",
+    "userId": "4753296f-8d26-473e-adf8-68d252754c2b",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T11:40:00+05:30"
+  },
+  {
+    "id": "079ec17e-a449-4da5-a1a2-ee33f48a4547",
+    "windowId": "383c48b2-5813-42cf-a6c4-1fe511a66b98",
+    "userId": "cb1a86a2-1f9c-4e77-a8cc-e27a2be2a354",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T11:40:00+05:30"
+  },
+  {
+    "id": "1be8576e-54ef-43f1-a800-f92aaec32f33",
+    "windowId": "383c48b2-5813-42cf-a6c4-1fe511a66b98",
+    "userId": "2ba7efdf-1984-4ce8-aca3-944fbd5cfcdb",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T11:40:00+05:30"
+  },
+  {
+    "id": "7b6e263a-2e12-419c-a787-36f0882f89ec",
+    "windowId": "383c48b2-5813-42cf-a6c4-1fe511a66b98",
+    "userId": "548d7429-e14a-4dbc-ad35-d1e0a11a1d39",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T11:40:00+05:30"
+  },
+  {
+    "id": "f376a899-df74-4816-a490-f4ecd4427cba",
+    "windowId": "383c48b2-5813-42cf-a6c4-1fe511a66b98",
+    "userId": "7f515dda-5d3f-4e5a-a79b-99308e98c9ed",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T11:40:00+05:30"
+  },
+  {
+    "id": "9714f469-7bfa-4791-ae11-64853457780b",
+    "windowId": "383c48b2-5813-42cf-a6c4-1fe511a66b98",
+    "userId": "59c07e7d-655b-46c3-a354-7832da240b86",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T11:40:00+05:30"
+  },
+  {
+    "id": "cc807dbf-5c15-47f6-ac32-371690b79585",
+    "windowId": "383c48b2-5813-42cf-a6c4-1fe511a66b98",
+    "userId": "b901e98d-6d32-4b5c-a3be-dcf337d34708",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T11:40:00+05:30"
+  },
+  {
+    "id": "eae9f3f5-f104-4a84-aa1d-603687786cc7",
+    "windowId": "383c48b2-5813-42cf-a6c4-1fe511a66b98",
+    "userId": "8c649adc-f3f6-42c3-a86a-1a77943bae1b",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T11:40:00+05:30"
+  },
+  {
+    "id": "9c870d58-2997-4e92-a746-2616e81e6a4f",
+    "windowId": "383c48b2-5813-42cf-a6c4-1fe511a66b98",
+    "userId": "b18a5a4f-4bd9-4a61-aa46-c65b7fcc4ad2",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T11:40:00+05:30"
+  },
+  {
+    "id": "19f31eab-f6bb-46b7-a459-3e1e8cb05bb0",
+    "windowId": "9e1d9ec7-1cc0-4e5d-a604-47980f0758a8",
+    "userId": "5d5d7a54-da66-4e40-aa30-dbc4b9fa32a0",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T15:40:00+05:30"
+  },
+  {
+    "id": "41592e7a-673d-4034-a06a-140b87449439",
+    "windowId": "9e1d9ec7-1cc0-4e5d-a604-47980f0758a8",
+    "userId": "89dd5cd1-f4b8-4ef8-abb2-8fef2d9b43e1",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T15:40:00+05:30"
+  },
+  {
+    "id": "9603d41a-39de-4686-a4ac-ffc36f660eaf",
+    "windowId": "9e1d9ec7-1cc0-4e5d-a604-47980f0758a8",
+    "userId": "b7dc6a22-e648-47a9-a128-2a4c07e52a57",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T15:40:00+05:30"
+  },
+  {
+    "id": "4a8d2582-7cc0-41cc-a5b4-8e3d8a37ca45",
+    "windowId": "9e1d9ec7-1cc0-4e5d-a604-47980f0758a8",
+    "userId": "ba6dd4ed-f94c-466a-adec-0673e0628527",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T15:40:00+05:30"
+  },
+  {
+    "id": "151db5fd-a5c6-401c-abcf-9b351f28a386",
+    "windowId": "9e1d9ec7-1cc0-4e5d-a604-47980f0758a8",
+    "userId": "8d428ee8-1253-418a-ac77-122f418c6c84",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-14T15:40:00+05:30"
+  },
+  {
+    "id": "6cbde4b8-5b1e-449e-aa3d-11f2a2d03504",
+    "windowId": "50baae05-cf37-4692-ae1e-9f63b9f33cfc",
+    "userId": "dae6df52-dfe7-4f52-a673-ffe5dfa43577",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T11:40:00+05:30"
+  },
+  {
+    "id": "d8799ea0-51dc-4e7e-aa4c-89a138a7b2e6",
+    "windowId": "50baae05-cf37-4692-ae1e-9f63b9f33cfc",
+    "userId": "6109d7ab-5a9e-4d86-a25a-50ded264a2a5",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T11:40:00+05:30"
+  },
+  {
+    "id": "2bb24272-446a-45a0-abbf-e25e67e61299",
+    "windowId": "50baae05-cf37-4692-ae1e-9f63b9f33cfc",
+    "userId": "18c41191-5183-4232-adbc-93799f4d6094",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T11:40:00+05:30"
+  },
+  {
+    "id": "14f1156a-423b-45e8-a302-24b38a0efac7",
+    "windowId": "50baae05-cf37-4692-ae1e-9f63b9f33cfc",
+    "userId": "ce644057-4985-4980-acbc-6b8db065da47",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T11:40:00+05:30"
+  },
+  {
+    "id": "7f4bbeb4-95eb-4c18-a173-7f8962d2f9ea",
+    "windowId": "50baae05-cf37-4692-ae1e-9f63b9f33cfc",
+    "userId": "035b5059-f3cd-4c00-a73b-a9be6e40912c",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T11:40:00+05:30"
+  },
+  {
+    "id": "b6ca660f-9b73-4c7a-a80a-13bf9429eb12",
+    "windowId": "50baae05-cf37-4692-ae1e-9f63b9f33cfc",
+    "userId": "46a7d45e-96fd-4dc5-a0c8-0f34f670470c",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T11:40:00+05:30"
+  },
+  {
+    "id": "48f808a9-6596-4bb7-a5d9-c83d391b2a4e",
+    "windowId": "50baae05-cf37-4692-ae1e-9f63b9f33cfc",
+    "userId": "5204d24b-9e29-4180-ada5-6b1efb548793",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T11:40:00+05:30"
+  },
+  {
+    "id": "0506dd98-d268-414a-a4e2-e1ed8a8edc79",
+    "windowId": "50baae05-cf37-4692-ae1e-9f63b9f33cfc",
+    "userId": "3e6440d6-ecfa-474a-ac8a-c7cf62d254f0",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T11:40:00+05:30"
+  },
+  {
+    "id": "28c49ae6-ab98-40ad-ab20-a8f80ab5b498",
+    "windowId": "50baae05-cf37-4692-ae1e-9f63b9f33cfc",
+    "userId": "a6f0be78-1297-410f-aae7-d897d474b52b",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T11:40:00+05:30"
+  },
+  {
+    "id": "6467eabe-376d-4e2d-a14f-c265d38fcbab",
+    "windowId": "50baae05-cf37-4692-ae1e-9f63b9f33cfc",
+    "userId": "fb934bbb-01f5-4ad7-a211-aca91afb3f39",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T11:40:00+05:30"
+  },
+  {
+    "id": "cf82c3d4-49a8-4485-abb9-5f0fcf1cabec",
+    "windowId": "50baae05-cf37-4692-ae1e-9f63b9f33cfc",
+    "userId": "9563ea08-ce87-4101-a8a7-9fca0f3415a0",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T11:40:00+05:30"
+  },
+  {
+    "id": "088894a1-622d-4011-a109-b1a107196119",
+    "windowId": "50baae05-cf37-4692-ae1e-9f63b9f33cfc",
+    "userId": "38bf5624-8177-4331-a48c-ed2f9a628af2",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T11:40:00+05:30"
+  },
+  {
+    "id": "2ab650e2-1731-4c8e-abb4-6d125237230a",
+    "windowId": "3ba998d7-aee6-4a46-ab74-0dd4efe7062e",
+    "userId": "38bf5624-8177-4331-a48c-ed2f9a628af2",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T15:40:00+05:30"
+  },
+  {
+    "id": "309bd344-66b6-4a58-a150-b78f9f803a7e",
+    "windowId": "3ba998d7-aee6-4a46-ab74-0dd4efe7062e",
+    "userId": "3653744a-453a-428b-ac1a-7f15433e4c8c",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T15:40:00+05:30"
+  },
+  {
+    "id": "2521a7d0-7ef3-4fdb-ad14-afacc28442b1",
+    "windowId": "3ba998d7-aee6-4a46-ab74-0dd4efe7062e",
+    "userId": "f02ad508-4d4f-4cb9-a0d5-995fe485e0b8",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T15:40:00+05:30"
+  },
+  {
+    "id": "b0ff4621-85f3-4503-a510-280874f7618c",
+    "windowId": "3ba998d7-aee6-4a46-ab74-0dd4efe7062e",
+    "userId": "3470487e-cf6d-4226-a135-7900785e79e9",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T15:40:00+05:30"
+  },
+  {
+    "id": "820483df-8f23-40f8-a208-d68d5136de3c",
+    "windowId": "3ba998d7-aee6-4a46-ab74-0dd4efe7062e",
+    "userId": "610fdf00-c27f-4169-a93b-34dcda92b381",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T15:40:00+05:30"
+  },
+  {
+    "id": "a844da37-4e63-4042-a4d2-a544d1fa5149",
+    "windowId": "3ba998d7-aee6-4a46-ab74-0dd4efe7062e",
+    "userId": "3b700bab-d15a-4fc5-a8d2-474881f62a34",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T15:40:00+05:30"
+  },
+  {
+    "id": "8ad68501-f7f4-4313-a173-ce971bb59f00",
+    "windowId": "3ba998d7-aee6-4a46-ab74-0dd4efe7062e",
+    "userId": "fe38eece-684f-4742-a1f3-689878ab6aa6",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T15:40:00+05:30"
+  },
+  {
+    "id": "6f8dedc3-44ac-4411-a52b-1451724e45bd",
+    "windowId": "3ba998d7-aee6-4a46-ab74-0dd4efe7062e",
+    "userId": "cdb3bd93-21ad-436e-a3b9-47a8bbd5d190",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T15:40:00+05:30"
+  },
+  {
+    "id": "465b5b66-766e-415c-a99c-b21fc87f532c",
+    "windowId": "3ba998d7-aee6-4a46-ab74-0dd4efe7062e",
+    "userId": "e4684158-791b-49fa-a16f-ea96a3660048",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T15:40:00+05:30"
+  },
+  {
+    "id": "f4773053-ce7b-4559-acfc-eafbea19fc6c",
+    "windowId": "3ba998d7-aee6-4a46-ab74-0dd4efe7062e",
+    "userId": "e3aee0d4-d8de-416d-ae04-fdaec8d98785",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T15:40:00+05:30"
+  },
+  {
+    "id": "67b0e795-920a-4562-a093-4e5646f39c75",
+    "windowId": "3ba998d7-aee6-4a46-ab74-0dd4efe7062e",
+    "userId": "ff410bd0-3633-4ab3-a8e2-48a387468e8e",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T15:40:00+05:30"
+  },
+  {
+    "id": "594e044b-82c1-4f8e-ac97-c5ad8c280ce2",
+    "windowId": "3ba998d7-aee6-4a46-ab74-0dd4efe7062e",
+    "userId": "19c23c3b-de06-45ad-a3fa-14b730276d27",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T15:40:00+05:30"
+  },
+  {
+    "id": "f6dd478d-67d4-45a5-ad07-76cf4f39734f",
+    "windowId": "3ba998d7-aee6-4a46-ab74-0dd4efe7062e",
+    "userId": "444adfaa-e46b-4fa8-abc3-79f8db9695af",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-13T15:40:00+05:30"
+  },
+  {
+    "id": "ca908fd3-f64f-4757-ab73-9613e6373a2e",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "19c23c3b-de06-45ad-a3fa-14b730276d27",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "9e3b428a-ed9a-4e45-a0f0-8a172a80c8a4",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "444adfaa-e46b-4fa8-abc3-79f8db9695af",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "527baa5f-fb81-4b65-aff8-c6bff736d8b8",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "8cf743bd-eac8-4d9f-a962-8ee64f616e8f",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "20baf34c-c704-46b0-ab87-03d016e0381d",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "383f1344-5581-4915-ac33-b72fed3ccbf5",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "c1c1ab7a-23e0-4373-a1aa-683922f57540",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "9a9e73e9-2ddc-4dd5-aad9-d7f19f264caa",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "dc95be0f-94f9-4743-a9f7-be9c29b3a99c",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "9677fab3-7e65-45cd-a2e4-440e3b9117c7",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "edb72a8c-0f60-4fd2-a705-edd6cf57005c",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "c8ad521f-5cd1-41ba-a8c9-8acb015db9b8",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "2589137f-07c1-4939-ac2c-8c0d2b60e7c0",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "cf807f74-a01a-4a9f-a5e8-121fcfca222f",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "34ac2b43-b14e-485b-a380-d0457549e983",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "5e5b19bb-62b4-4c10-a49c-c3b469f6812f",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "e35c8e97-aa0b-49b0-a387-9129722d089d",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "549fccd8-73ce-4377-a5d4-91fe4f989327",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "04b2c40a-b1cb-4e03-a50a-3a0ac3c5d50b",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "b4c755f4-7d0e-4f30-a4c9-340951be3025",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "69087295-bc5e-4dc5-ad01-c59913fbb1fa",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "054f6214-c9fd-4682-a490-55faca6b805c",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "157794c7-ae39-47d3-a81e-e991a1fdabf1",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "ce88cc22-d905-45ad-a76a-f21c00911854",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "33938697-fe52-4a23-ab9d-2bed16be7634",
+    "windowId": "fb41c9be-3ca5-447b-a14a-f6ff0479be10",
+    "userId": "ba18daa9-3108-4d2a-a97c-5b748aec4186",
+    "restaurantId": "rest-2",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T11:40:00+05:30"
+  },
+  {
+    "id": "1a58affe-caa7-4f64-a8c8-d3bdafabc878",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "054f6214-c9fd-4682-a490-55faca6b805c",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "faf94185-4391-46b0-abfd-dcb85ffca37c",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "ce88cc22-d905-45ad-a76a-f21c00911854",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "c8b8b712-ef53-4af8-a6e1-2f4c3a83dac6",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "ba18daa9-3108-4d2a-a97c-5b748aec4186",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "1c6b2215-60cd-4380-aa68-e439fa26689e",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "f5e8bdee-2aaa-4efb-aef5-0a939db8c59b",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "596d87d0-a8eb-4bcb-a836-0cfcf6f65825",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "c35a4d6c-bae5-4ce0-a50b-1e7647230ea1",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "a85f7493-b09f-43bb-a9ff-f09d4c24d37a",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "9feabc63-3969-42b9-a018-2fde4538ccc2",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "eb0302e9-277a-4583-a95e-688631212dc8",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "1d17563d-30e6-4b87-ab10-813d6b108bf5",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "c7796346-422e-461b-acb6-82d2622eb695",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "c2cdcd83-b291-4e7f-a791-ca64f13bb415",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "6498f210-ea29-4c83-a4c5-b5ee06a3a99f",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "ca4fe203-1c21-486e-a138-008c9333c809",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "dca61327-2acf-49b5-a2dd-a391255bfa78",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "05633595-de15-4042-a881-c2b6cb12781d",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "80854b15-10d3-45e3-a6f9-91e3d94e82d5",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "45b4e710-d444-4b01-a573-d1ed81593f97",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "c9490486-acea-4285-a1fb-ebaf91da60af",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "cfb4c5aa-0a85-45d4-a94b-cc7ecc633d34",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "62877322-13c6-4f4c-aaa8-23d0602b9ce8",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "0a64183a-05ad-4676-ace2-c4d710940202",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "423d89c5-290e-4aae-a040-6f7dd6a04655",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "02a910cb-74c8-434c-a050-e92e247508bb",
+    "restaurantId": "rest-2",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "4b3ba4d1-0f31-4d53-ae81-1c11d9ee4c99",
+    "windowId": "62c06a2d-7894-42e6-afa0-c1a30a39759e",
+    "userId": "8c8d1631-e381-47dd-a13e-f2ce29c9b956",
+    "restaurantId": "rest-3",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-12T15:40:00+05:30"
+  },
+  {
+    "id": "235775b5-d0ce-40a6-aa4b-4a15185df47f",
+    "windowId": "dff68055-d938-4cb6-a814-55378d3ba5c0",
+    "userId": "cfb4c5aa-0a85-45d4-a94b-cc7ecc633d34",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T11:40:00+05:30"
+  },
+  {
+    "id": "f080e6cb-6c62-4552-a8d3-8f0b79343538",
+    "windowId": "dff68055-d938-4cb6-a814-55378d3ba5c0",
+    "userId": "0a64183a-05ad-4676-ace2-c4d710940202",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T11:40:00+05:30"
+  },
+  {
+    "id": "a5d56f09-9b83-4927-af88-de7c388cbeb3",
+    "windowId": "dff68055-d938-4cb6-a814-55378d3ba5c0",
+    "userId": "02a910cb-74c8-434c-a050-e92e247508bb",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T11:40:00+05:30"
+  },
+  {
+    "id": "8b442468-fc53-4e07-a0fb-d18ef656dfb5",
+    "windowId": "dff68055-d938-4cb6-a814-55378d3ba5c0",
+    "userId": "8c8d1631-e381-47dd-a13e-f2ce29c9b956",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T11:40:00+05:30"
+  },
+  {
+    "id": "ee09086e-90f0-473f-a0ca-ba7e719a11a0",
+    "windowId": "dff68055-d938-4cb6-a814-55378d3ba5c0",
+    "userId": "a80888f7-4b75-4ff0-ac7e-ee02977fe6fc",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T11:40:00+05:30"
+  },
+  {
+    "id": "a3e38035-5086-45c5-afc4-0bbf53466811",
+    "windowId": "dff68055-d938-4cb6-a814-55378d3ba5c0",
+    "userId": "a9fef90a-5f32-4d22-a8c1-0e8dc295bf32",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T11:40:00+05:30"
+  },
+  {
+    "id": "460ce07d-1f7e-43a8-ad14-b42d17556550",
+    "windowId": "dff68055-d938-4cb6-a814-55378d3ba5c0",
+    "userId": "406a1196-baa2-4f53-a5bb-9d9da3954253",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T11:40:00+05:30"
+  },
+  {
+    "id": "49bb1250-8c54-4182-a3d1-c186a1625348",
+    "windowId": "dff68055-d938-4cb6-a814-55378d3ba5c0",
+    "userId": "62768d12-0ef7-4350-abff-e4972f430ccf",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T11:40:00+05:30"
+  },
+  {
+    "id": "032205fc-7b68-4b48-aab7-f98caa292cca",
+    "windowId": "dff68055-d938-4cb6-a814-55378d3ba5c0",
+    "userId": "33fc9a0c-560c-47f9-a5df-84be4608cb7c",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T11:40:00+05:30"
+  },
+  {
+    "id": "bb8bc10a-5000-4327-af89-e036b60175e2",
+    "windowId": "f6ce730d-7c17-410e-abdf-c0b0495e0315",
+    "userId": "6e106c6c-5817-42fb-aeaa-e06acab6732e",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T15:40:00+05:30"
+  },
+  {
+    "id": "df82a4f6-fde4-4c76-a1d6-dd86f0ea5537",
+    "windowId": "f6ce730d-7c17-410e-abdf-c0b0495e0315",
+    "userId": "0ad4740b-b3a6-4ca1-a544-eaa3d7442438",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T15:40:00+05:30"
+  },
+  {
+    "id": "30157ae5-22af-4fb6-aa1b-c5dd59e023c8",
+    "windowId": "f6ce730d-7c17-410e-abdf-c0b0495e0315",
+    "userId": "50bef706-c33b-480f-ad89-3f8cd9a0c586",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T15:40:00+05:30"
+  },
+  {
+    "id": "4507b443-f69e-46d5-acca-c8ff98d9e803",
+    "windowId": "f6ce730d-7c17-410e-abdf-c0b0495e0315",
+    "userId": "13bf464a-e8c3-4e6b-a57e-61aec2ad4c49",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T15:40:00+05:30"
+  },
+  {
+    "id": "21fbe4ae-9477-44c5-aeaf-fc23520c1640",
+    "windowId": "f6ce730d-7c17-410e-abdf-c0b0495e0315",
+    "userId": "c112966a-3ebf-40fc-ac2f-0d9a2d11428a",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T15:40:00+05:30"
+  },
+  {
+    "id": "48472280-15db-4e61-a8cd-2b23a049b85b",
+    "windowId": "f6ce730d-7c17-410e-abdf-c0b0495e0315",
+    "userId": "6f8bd016-71a3-4b3e-a4d3-c82bdb0c8a44",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T15:40:00+05:30"
+  },
+  {
+    "id": "b72dd315-9f21-4b1b-ae4b-e9f71199d10c",
+    "windowId": "f6ce730d-7c17-410e-abdf-c0b0495e0315",
+    "userId": "9998e764-d4e5-4bd7-a7d9-42b71122c82c",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T15:40:00+05:30"
+  },
+  {
+    "id": "b039b20a-85f9-4cd9-acec-45779a4635cc",
+    "windowId": "f6ce730d-7c17-410e-abdf-c0b0495e0315",
+    "userId": "a6db7745-d614-4630-aae8-40749737855f",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T15:40:00+05:30"
+  },
+  {
+    "id": "4bf41b86-3a13-4e34-af75-7fe67665eaa8",
+    "windowId": "f6ce730d-7c17-410e-abdf-c0b0495e0315",
+    "userId": "bcb5f531-6276-4b33-a4d0-d6c9d1855769",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T15:40:00+05:30"
+  },
+  {
+    "id": "2749c92d-5992-4b0b-a86b-c7a6d0905496",
+    "windowId": "f6ce730d-7c17-410e-abdf-c0b0495e0315",
+    "userId": "65f7593e-b9f9-473c-acd4-6989a919ad9b",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-11T15:40:00+05:30"
+  },
+  {
+    "id": "cab0ee06-472a-486d-afe7-65b248c2bb52",
+    "windowId": "eac3b7f9-e989-4126-ac0e-1b776f02305d",
+    "userId": "0f76d813-1e3d-421f-a395-310ef13db282",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T11:40:00+05:30"
+  },
+  {
+    "id": "83f039ea-4745-4b8f-a110-1dbf9b5f093c",
+    "windowId": "eac3b7f9-e989-4126-ac0e-1b776f02305d",
+    "userId": "e9db8f46-73bb-4095-a91e-0b2bf3a46706",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T11:40:00+05:30"
+  },
+  {
+    "id": "8d64ebff-4eb8-4d7c-aeab-f40ac131b0a0",
+    "windowId": "eac3b7f9-e989-4126-ac0e-1b776f02305d",
+    "userId": "37f30566-e3ce-4f85-af63-b9f50b5b4801",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T11:40:00+05:30"
+  },
+  {
+    "id": "25411fa6-959c-49f5-ad45-598ceb425342",
+    "windowId": "eac3b7f9-e989-4126-ac0e-1b776f02305d",
+    "userId": "df575ea3-65da-4bf7-a53e-87758a6c2acd",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T11:40:00+05:30"
+  },
+  {
+    "id": "7d00a25a-8b91-4fad-a29a-7e9cc9f5dd5a",
+    "windowId": "eac3b7f9-e989-4126-ac0e-1b776f02305d",
+    "userId": "948cbd2e-226e-420e-ae3c-a7ef9e0a29e9",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T11:40:00+05:30"
+  },
+  {
+    "id": "f854f340-c588-4af3-a39e-d89ae2397ea1",
+    "windowId": "eac3b7f9-e989-4126-ac0e-1b776f02305d",
+    "userId": "64bd6bd5-26bf-4f45-a675-7595fbdc50db",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T11:40:00+05:30"
+  },
+  {
+    "id": "5fe96794-390d-466f-a9d0-37c799d31057",
+    "windowId": "eac3b7f9-e989-4126-ac0e-1b776f02305d",
+    "userId": "305d2376-d34b-4e88-a0c4-a15bf24d4972",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T11:40:00+05:30"
+  },
+  {
+    "id": "06206184-70a1-4c00-a5b5-eb7ea6cc697d",
+    "windowId": "eac3b7f9-e989-4126-ac0e-1b776f02305d",
+    "userId": "b7c9dc48-6821-455b-a2ae-da50e3d66c15",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T11:40:00+05:30"
+  },
+  {
+    "id": "c7a7078c-d586-453a-aa1b-7056e8edc3a6",
+    "windowId": "eac3b7f9-e989-4126-ac0e-1b776f02305d",
+    "userId": "4c79d999-4005-47ae-ac41-ca7fc37931c2",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T11:40:00+05:30"
+  },
+  {
+    "id": "bc4d5f72-e7a7-45d0-acfb-da541b316525",
+    "windowId": "eac3b7f9-e989-4126-ac0e-1b776f02305d",
+    "userId": "0280c4a3-4293-4cab-ab03-757368bfebb0",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T11:40:00+05:30"
+  },
+  {
+    "id": "70a60134-4594-4577-ab9d-40a2288860b5",
+    "windowId": "eac3b7f9-e989-4126-ac0e-1b776f02305d",
+    "userId": "5cb24e80-eb8d-4f91-a807-00fbbb76f560",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T11:40:00+05:30"
+  },
+  {
+    "id": "9d37135d-b155-46c9-a4d7-1c00263811c6",
+    "windowId": "a811268b-27b4-4bf8-a107-0661ce717936",
+    "userId": "aeac21dc-dfbc-4478-abb0-f29bfdc6420a",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T15:40:00+05:30"
+  },
+  {
+    "id": "7919c169-c9ff-4b11-a5ce-ca6daa8155a1",
+    "windowId": "a811268b-27b4-4bf8-a107-0661ce717936",
+    "userId": "fbf74e97-23b3-40a9-adb6-82e31f694ac4",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T15:40:00+05:30"
+  },
+  {
+    "id": "cc115fb0-41cd-4d46-a9eb-2fe6626f1567",
+    "windowId": "a811268b-27b4-4bf8-a107-0661ce717936",
+    "userId": "92f16070-6bb1-49fe-a41c-86ed1fc85f82",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T15:40:00+05:30"
+  },
+  {
+    "id": "16b7e832-d216-4abc-a23a-589ca9e77612",
+    "windowId": "a811268b-27b4-4bf8-a107-0661ce717936",
+    "userId": "a46748e9-d53d-4cd5-a618-f2a3e834564c",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T15:40:00+05:30"
+  },
+  {
+    "id": "4821ffa8-ae5e-4444-a99c-a1a3c3d44a9e",
+    "windowId": "a811268b-27b4-4bf8-a107-0661ce717936",
+    "userId": "4e40bd43-3cf2-4fb6-a158-61ab4fb51e4a",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T15:40:00+05:30"
+  },
+  {
+    "id": "2b9562b5-a9fc-4819-a4bb-fee9a1df020f",
+    "windowId": "a811268b-27b4-4bf8-a107-0661ce717936",
+    "userId": "66ef6835-707a-4121-a352-16da48f71b04",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T15:40:00+05:30"
+  },
+  {
+    "id": "f4829130-c1fc-4397-ad84-690d25612ae9",
+    "windowId": "a811268b-27b4-4bf8-a107-0661ce717936",
+    "userId": "80bc5cb8-b905-4027-aa11-6ee18805bea0",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T15:40:00+05:30"
+  },
+  {
+    "id": "a5f248f4-9c85-41e5-a646-690d0cec6222",
+    "windowId": "a811268b-27b4-4bf8-a107-0661ce717936",
+    "userId": "34e809e2-78ca-4528-ade8-7d3b1c5b7a0b",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T15:40:00+05:30"
+  },
+  {
+    "id": "a3529dce-a3af-405b-a3d0-60538d8059bf",
+    "windowId": "a811268b-27b4-4bf8-a107-0661ce717936",
+    "userId": "c8c4db41-98f4-4c24-af7a-03ddfa27eb87",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T15:40:00+05:30"
+  },
+  {
+    "id": "f1646182-9fd8-435e-a7e1-584a9fd2859a",
+    "windowId": "a811268b-27b4-4bf8-a107-0661ce717936",
+    "userId": "f68e79a2-aad4-4a2c-a7a9-482e13ee5081",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T15:40:00+05:30"
+  },
+  {
+    "id": "8d78b89a-35d7-4a4a-a781-cc21109353e4",
+    "windowId": "a811268b-27b4-4bf8-a107-0661ce717936",
+    "userId": "6bfc3bf4-52af-447b-abcb-ebb0af2f2d4b",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T15:40:00+05:30"
+  },
+  {
+    "id": "1ca34b44-28bd-4f53-a32f-eab6512248b1",
+    "windowId": "a811268b-27b4-4bf8-a107-0661ce717936",
+    "userId": "d796c10c-2ad9-4313-a00f-69e1cf52d35d",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-10T15:40:00+05:30"
+  },
+  {
+    "id": "bed0f862-e526-448c-af04-5f1f5f48c7f8",
+    "windowId": "c04834da-e415-42bf-a138-d042c56e8a64",
+    "userId": "d796c10c-2ad9-4313-a00f-69e1cf52d35d",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T11:40:00+05:30"
+  },
+  {
+    "id": "6e47e9b2-117f-4849-ac12-bc191191329a",
+    "windowId": "c04834da-e415-42bf-a138-d042c56e8a64",
+    "userId": "5c37ec57-178b-4cae-a1b1-10d7f4f587b4",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T11:40:00+05:30"
+  },
+  {
+    "id": "0b5015c0-b260-4517-a2f1-1c53c27b57af",
+    "windowId": "c04834da-e415-42bf-a138-d042c56e8a64",
+    "userId": "dce46ee4-97c9-4a06-abb9-c1086d34f8a6",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T11:40:00+05:30"
+  },
+  {
+    "id": "49ba1c8c-dc2e-4d86-a075-c1774f5e2262",
+    "windowId": "c04834da-e415-42bf-a138-d042c56e8a64",
+    "userId": "430dfc53-ca5a-4296-af84-21d6198a86e2",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T11:40:00+05:30"
+  },
+  {
+    "id": "95d7cd28-d37b-408e-a7aa-9b7d2f7a492a",
+    "windowId": "c04834da-e415-42bf-a138-d042c56e8a64",
+    "userId": "18daa08c-03b7-4968-aeb4-8b98cd753531",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T11:40:00+05:30"
+  },
+  {
+    "id": "1e31e5bd-c37c-4f3b-a030-9c1c165f824a",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "3f78ea4c-0d7b-41f1-a744-5b101aebbc3a",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "b12610e5-5058-4878-ab75-2295bb247dd6",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "c8825634-7cdb-4b3c-a5f1-a1d93a87ef14",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "863742bf-af2c-4784-aebb-84fc3ac3bdc5",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "274543fc-da47-4336-a663-cba7cdbba8d6",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "f39b20dc-19bb-40c3-a612-86ed80726371",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "4f6ffefe-6c12-49c1-a837-ec3ab1c03afe",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "6ce9ae20-5387-4ef7-a089-015f25f8927e",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "51e0ad32-9bc2-41ab-a7dc-c3eb5852ce78",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "c41068c4-4c66-4175-af45-2d04fe391592",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "a93bd806-cdeb-424d-a25e-8a1be9d6df8d",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "9b60e8c5-31b7-440c-ad5d-633e0c20d4e2",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "04bc52fd-67a6-4101-a805-45f9b2c2ab39",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "d3b9900d-2717-46a4-a0c7-89e6b0e9ef3b",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "2a2e4377-4dba-4def-abeb-8d28fa866c81",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "28fa5e75-8d61-46f0-a807-e575cac673e5",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "38c8ee26-d019-43c1-a25e-45543b95971a",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "02be5ad2-ef71-489d-ac06-b7df46a5ab75",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "5c1fc5e9-da32-4497-a627-da6251309a77",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "df81a879-5659-4b70-a2c3-c9da18c29d9d",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "c6035fe4-a67f-4149-afb2-645089d1c0e5",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "715c4f16-95f3-450c-a6c7-5e49d1fefb8d",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "27d0a950-fc25-446f-ab41-a4a0682c43c2",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "dc5cf6e1-7a52-421e-a6a3-6d784c724df9",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "accf8cfa-f09e-4ff0-a060-5c32d38b171e",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "48c9788e-2031-483c-af34-104a81828954",
+    "windowId": "6f2e50bf-bfb5-4834-ae7c-a764bd1976a8",
+    "userId": "21ce8175-dc29-48ce-a588-ea0343d95d7e",
+    "restaurantId": "rest-2",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-09T15:40:00+05:30"
+  },
+  {
+    "id": "9f1f32bd-b49d-4f40-a4bb-341300d44b1d",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "27d0a950-fc25-446f-ab41-a4a0682c43c2",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "d5722ed7-bddc-48cc-a133-4425e612718c",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "accf8cfa-f09e-4ff0-a060-5c32d38b171e",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "e332fe65-8726-4790-a489-2705c8eec191",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "21ce8175-dc29-48ce-a588-ea0343d95d7e",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "4eb78ea4-d65f-459a-a0a5-c84d4e130101",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "267ebd89-e231-4e72-accc-d76334c6c6bc",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "7c998a3b-97a9-4ac3-aaa3-91655d181c34",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "a74ae780-51b5-480d-aedf-aa6685b96d58",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "a2149158-65e7-4f4b-a7d3-9341b733ddc3",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "6d06b49d-3a97-42a2-aaea-857d704082c8",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "4a29e3f2-5cb6-403f-a323-cc3daeeb0e79",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "3d2182ab-9999-4ae1-a46a-08eb2bfedd9a",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "c175da53-18fb-4f70-ad23-89695ec8e873",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "686016c9-3991-4540-a434-2e905ad60d0e",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "1a7f82cb-8930-42ef-a7e6-74bfb5656285",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "a3d5d076-7ebd-4a2c-a278-40993ba27a33",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "20a0a8a1-cffb-4d25-a523-8c64948a1d21",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "4a33f42a-c9b5-4d93-a322-d3f7cd9cd49c",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "d86179cf-c061-431d-adab-24c18a8764f6",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "aae7aeac-3f28-41bf-a544-1fd62fe56140",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "ea88c685-37f2-4aa7-a062-2a1bd314540a",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "7bd96a1b-490a-4989-a6e2-0efadcc8e20f",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "58049879-7641-4f43-a27b-3bcb2b221047",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "3082e9f7-deb5-4ef2-afc1-c99256b07486",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "62a5ab4c-0535-40d7-aa0d-3cf08a0d3af7",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "cd6d76ce-81b1-47a9-a3d9-c32e7a491c7d",
+    "restaurantId": "rest-2",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "401b5c7a-3aeb-4e6b-a95e-3cea8e78cafb",
+    "windowId": "23220c4a-f916-4135-a868-72896234d5eb",
+    "userId": "6e8d0378-a537-4fbb-a364-67444387576d",
+    "restaurantId": "rest-3",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T11:40:00+05:30"
+  },
+  {
+    "id": "05bf51f3-5b4d-4494-a779-da03ed3e74b4",
+    "windowId": "a47d993b-8c42-492b-a212-163e9594c25c",
+    "userId": "7bd96a1b-490a-4989-a6e2-0efadcc8e20f",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T15:40:00+05:30"
+  },
+  {
+    "id": "8dc8c922-5f47-44d7-a91a-e22d3de3762b",
+    "windowId": "a47d993b-8c42-492b-a212-163e9594c25c",
+    "userId": "3082e9f7-deb5-4ef2-afc1-c99256b07486",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T15:40:00+05:30"
+  },
+  {
+    "id": "3e71b592-b518-4f8a-a48d-1c68f8bfc63a",
+    "windowId": "a47d993b-8c42-492b-a212-163e9594c25c",
+    "userId": "cd6d76ce-81b1-47a9-a3d9-c32e7a491c7d",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T15:40:00+05:30"
+  },
+  {
+    "id": "e2bff9a4-b364-41d2-a435-fac7bccae064",
+    "windowId": "a47d993b-8c42-492b-a212-163e9594c25c",
+    "userId": "6e8d0378-a537-4fbb-a364-67444387576d",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T15:40:00+05:30"
+  },
+  {
+    "id": "0ba18d28-c24d-4f5b-a4dd-78b734a09bd1",
+    "windowId": "a47d993b-8c42-492b-a212-163e9594c25c",
+    "userId": "332460b2-da94-4599-abbb-cf3828b05ea7",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T15:40:00+05:30"
+  },
+  {
+    "id": "3b14e13b-c1b1-46cb-ad42-700aae373c5c",
+    "windowId": "a47d993b-8c42-492b-a212-163e9594c25c",
+    "userId": "8f5eb07b-4b8e-4cf4-ae59-652c97d91c88",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T15:40:00+05:30"
+  },
+  {
+    "id": "c67df0fc-eb52-49a8-a8df-c74df61c509d",
+    "windowId": "a47d993b-8c42-492b-a212-163e9594c25c",
+    "userId": "869d51d7-057a-4479-a846-213320f8eff5",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T15:40:00+05:30"
+  },
+  {
+    "id": "ec664066-5937-4fe9-a938-9ffee5807196",
+    "windowId": "a47d993b-8c42-492b-a212-163e9594c25c",
+    "userId": "ab393cb1-bfbe-42cf-a003-fac7d134ae02",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T15:40:00+05:30"
+  },
+  {
+    "id": "e89ac5b7-5456-45d2-afba-a8d30c6572cb",
+    "windowId": "a47d993b-8c42-492b-a212-163e9594c25c",
+    "userId": "a8297f02-ef15-4a01-af50-2469c54dbecf",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-08T15:40:00+05:30"
+  },
+  {
+    "id": "f3bacfb9-2a48-4a33-af6a-1f69c7f2e4a6",
+    "windowId": "764a504e-b80f-40fd-a114-abb5b716e7d7",
+    "userId": "d8b53d8e-152a-4ab8-a539-d5ddf4b16ee4",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T11:40:00+05:30"
+  },
+  {
+    "id": "f20ae394-eb41-4f7a-a439-03142a704af3",
+    "windowId": "764a504e-b80f-40fd-a114-abb5b716e7d7",
+    "userId": "7470333b-d7f0-4ada-aceb-d2118b0c8471",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T11:40:00+05:30"
+  },
+  {
+    "id": "0b8aefad-64a5-4dd6-a2b1-7925ebef770a",
+    "windowId": "764a504e-b80f-40fd-a114-abb5b716e7d7",
+    "userId": "9969a1be-08b6-49ca-a41e-5b145587850b",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T11:40:00+05:30"
+  },
+  {
+    "id": "59e706c1-c732-47a4-acc5-889ddf668fa5",
+    "windowId": "764a504e-b80f-40fd-a114-abb5b716e7d7",
+    "userId": "74692147-1f09-4acb-a935-1cb2d420ea72",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T11:40:00+05:30"
+  },
+  {
+    "id": "9617a48e-105b-4171-ad83-cb5365d54dd4",
+    "windowId": "764a504e-b80f-40fd-a114-abb5b716e7d7",
+    "userId": "1f8f002b-327f-4a36-a757-bd6794eac0a3",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T11:40:00+05:30"
+  },
+  {
+    "id": "1da597b6-7008-47ee-a6b5-6036eba56818",
+    "windowId": "764a504e-b80f-40fd-a114-abb5b716e7d7",
+    "userId": "7ab43b7b-b348-4fd4-acfd-45f9d59d294d",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T11:40:00+05:30"
+  },
+  {
+    "id": "e09ff4d1-bcae-411d-a442-61d9b5e54224",
+    "windowId": "764a504e-b80f-40fd-a114-abb5b716e7d7",
+    "userId": "e657e24f-e500-42a5-a2b4-96d60b30904e",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T11:40:00+05:30"
+  },
+  {
+    "id": "1d466347-ed3d-4485-a08b-5be24ddfdd95",
+    "windowId": "764a504e-b80f-40fd-a114-abb5b716e7d7",
+    "userId": "10c620a1-96f0-4602-abb4-8915129784ff",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T11:40:00+05:30"
+  },
+  {
+    "id": "7b351b0e-5c73-4224-a485-1da00a05fbd7",
+    "windowId": "764a504e-b80f-40fd-a114-abb5b716e7d7",
+    "userId": "442b2243-1c09-49e9-a6f1-ecc614dd6fe9",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T11:40:00+05:30"
+  },
+  {
+    "id": "e22c4bcc-c3f9-4693-a161-5326628316c3",
+    "windowId": "764a504e-b80f-40fd-a114-abb5b716e7d7",
+    "userId": "e83c2f48-5b5a-451f-aa24-c424968ebda4",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T11:40:00+05:30"
+  },
+  {
+    "id": "0bc1d26f-07fc-437e-a3fa-3b6019756725",
+    "windowId": "d7db70c8-b766-4c1c-a00a-df1d005f8184",
+    "userId": "a6597d3e-3f9f-4e61-a3b0-5eac2b638433",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T15:40:00+05:30"
+  },
+  {
+    "id": "61f1bc78-d8be-4d72-a152-c23c279dea67",
+    "windowId": "d7db70c8-b766-4c1c-a00a-df1d005f8184",
+    "userId": "3bd94593-5540-4081-a6b7-6e80df8836a1",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T15:40:00+05:30"
+  },
+  {
+    "id": "14276fdc-ccb0-48ab-ac9d-88cb677aab4e",
+    "windowId": "d7db70c8-b766-4c1c-a00a-df1d005f8184",
+    "userId": "607403fa-e6b1-405c-ab86-db061dad7b82",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T15:40:00+05:30"
+  },
+  {
+    "id": "bfab5537-e9ae-4d1b-af5d-3fc86985d06e",
+    "windowId": "d7db70c8-b766-4c1c-a00a-df1d005f8184",
+    "userId": "33f588c0-56e9-428a-a31c-6b8af8a67c8a",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T15:40:00+05:30"
+  },
+  {
+    "id": "3e2156eb-a5a7-4070-a77b-6967fc8d6d38",
+    "windowId": "d7db70c8-b766-4c1c-a00a-df1d005f8184",
+    "userId": "a7c7291a-0bb1-4941-a5c8-0c36dd0217b9",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T15:40:00+05:30"
+  },
+  {
+    "id": "0ff00e1a-de67-4b1f-a57f-df0e54763309",
+    "windowId": "d7db70c8-b766-4c1c-a00a-df1d005f8184",
+    "userId": "0d2e4bc5-e9de-43f4-af60-f048add9884c",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T15:40:00+05:30"
+  },
+  {
+    "id": "edf66277-e898-47a0-a56f-33a13bd16a61",
+    "windowId": "d7db70c8-b766-4c1c-a00a-df1d005f8184",
+    "userId": "20c26475-7e0a-4f91-aa05-ca34ece27e41",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T15:40:00+05:30"
+  },
+  {
+    "id": "2abdaade-b291-4be6-a31e-7e4f31b4101a",
+    "windowId": "d7db70c8-b766-4c1c-a00a-df1d005f8184",
+    "userId": "a95ce4c5-abdf-404d-a7a2-f8498cac1d67",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T15:40:00+05:30"
+  },
+  {
+    "id": "0a98473e-2237-48d6-adcb-1e484984a187",
+    "windowId": "d7db70c8-b766-4c1c-a00a-df1d005f8184",
+    "userId": "6ae4b223-8712-487b-a3c2-076b34056310",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T15:40:00+05:30"
+  },
+  {
+    "id": "6a861019-1fdb-4ce1-ae3c-9f147498150c",
+    "windowId": "d7db70c8-b766-4c1c-a00a-df1d005f8184",
+    "userId": "73640858-ae96-4864-ad6d-67478a8c6f42",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T15:40:00+05:30"
+  },
+  {
+    "id": "c8f4a042-b04e-4a0a-a8f8-8fb2c58092e9",
+    "windowId": "d7db70c8-b766-4c1c-a00a-df1d005f8184",
+    "userId": "3bc6e353-aa9e-48dd-a069-6ca3aa0d5af2",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-07T15:40:00+05:30"
+  },
+  {
+    "id": "ad56b54b-034c-44a4-a493-93f55f90e70a",
+    "windowId": "fd1abc0a-0321-4824-a79a-3c11bf3f75c7",
+    "userId": "bd316f28-e609-4e6e-a6ae-1a1176f087e9",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T11:40:00+05:30"
+  },
+  {
+    "id": "b53c6ebf-78ff-43f7-a6d7-30d2b4bc58cc",
+    "windowId": "fd1abc0a-0321-4824-a79a-3c11bf3f75c7",
+    "userId": "ee0e017a-e0ad-46f7-acc5-d4eeb0b6cfc9",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T11:40:00+05:30"
+  },
+  {
+    "id": "d8773c25-12f0-48cb-a5cc-3c41b0bb4058",
+    "windowId": "fd1abc0a-0321-4824-a79a-3c11bf3f75c7",
+    "userId": "a5a7da55-7115-44e1-a4d5-9365bfe9797d",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T11:40:00+05:30"
+  },
+  {
+    "id": "e50c4815-a967-4fab-acb6-85c3130b42f3",
+    "windowId": "fd1abc0a-0321-4824-a79a-3c11bf3f75c7",
+    "userId": "906bd09a-5c76-40e0-af54-f43abcdf174a",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T11:40:00+05:30"
+  },
+  {
+    "id": "71aba1d9-bc2a-41d9-aacd-88a4efc0a3f7",
+    "windowId": "fd1abc0a-0321-4824-a79a-3c11bf3f75c7",
+    "userId": "5d398bf6-4068-49f8-a6c7-b54f95ab122b",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T11:40:00+05:30"
+  },
+  {
+    "id": "19a7ae51-8dc0-421e-afe5-9eb0075e9984",
+    "windowId": "fd1abc0a-0321-4824-a79a-3c11bf3f75c7",
+    "userId": "a651c54f-5b70-4e55-a052-82e6b7cd5d0c",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T11:40:00+05:30"
+  },
+  {
+    "id": "85f9fea3-e6c6-4ec3-aff4-be3aeeccee42",
+    "windowId": "fd1abc0a-0321-4824-a79a-3c11bf3f75c7",
+    "userId": "82a04900-b140-4499-a71a-60e576bfbb51",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T11:40:00+05:30"
+  },
+  {
+    "id": "b4b866be-ce90-49a4-ad16-a160cb1443b1",
+    "windowId": "fd1abc0a-0321-4824-a79a-3c11bf3f75c7",
+    "userId": "ed6e62e6-e79e-4746-a6ca-8403e7f82593",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T11:40:00+05:30"
+  },
+  {
+    "id": "5e9a011e-a6d2-43a1-a849-5c7451c31b04",
+    "windowId": "fd1abc0a-0321-4824-a79a-3c11bf3f75c7",
+    "userId": "34183d1a-738b-4ad2-a661-33208cd4eeae",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T11:40:00+05:30"
+  },
+  {
+    "id": "75857536-cc89-44d5-a314-eadc27674033",
+    "windowId": "fd1abc0a-0321-4824-a79a-3c11bf3f75c7",
+    "userId": "4aaf8174-1134-4b3c-a934-e189a65205bf",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T11:40:00+05:30"
+  },
+  {
+    "id": "a9661255-77c1-41fc-a4a6-dc2fda7ba324",
+    "windowId": "fd1abc0a-0321-4824-a79a-3c11bf3f75c7",
+    "userId": "544a00e9-3252-4918-a50e-4726e638be36",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T11:40:00+05:30"
+  },
+  {
+    "id": "59ffe06e-6531-4d4f-a7e1-711d94e3f915",
+    "windowId": "fd1abc0a-0321-4824-a79a-3c11bf3f75c7",
+    "userId": "da3736bf-08df-437f-a643-003789df7110",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T11:40:00+05:30"
+  },
+  {
+    "id": "d33c6080-61e2-42ba-a44b-501f5b8c2707",
+    "windowId": "e3b5b3a9-58e0-4f5b-a860-48d0ca3000d9",
+    "userId": "da3736bf-08df-437f-a643-003789df7110",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T15:40:00+05:30"
+  },
+  {
+    "id": "6cb9f009-a340-4fbf-ab5c-d4b3daae18e3",
+    "windowId": "e3b5b3a9-58e0-4f5b-a860-48d0ca3000d9",
+    "userId": "e607a3fd-b3e4-4cd9-a9c9-5585fab7eacf",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T15:40:00+05:30"
+  },
+  {
+    "id": "62a6bd60-623d-4b1f-a047-9aad3121784e",
+    "windowId": "e3b5b3a9-58e0-4f5b-a860-48d0ca3000d9",
+    "userId": "3843f0dd-54f3-420c-a119-18b0debe4d3d",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T15:40:00+05:30"
+  },
+  {
+    "id": "de4d8c03-80d1-430f-ac50-42c4e9f21f7b",
+    "windowId": "e3b5b3a9-58e0-4f5b-a860-48d0ca3000d9",
+    "userId": "ae55cc58-e228-404f-a1d3-2db7c37040e0",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T15:40:00+05:30"
+  },
+  {
+    "id": "b7e4de28-eae6-48f1-a704-850499c36a8b",
+    "windowId": "e3b5b3a9-58e0-4f5b-a860-48d0ca3000d9",
+    "userId": "79b4fdc8-a4d2-4078-ad01-02383c9d8ef4",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T15:40:00+05:30"
+  },
+  {
+    "id": "803c817e-9efd-46bc-a6ef-c343a3dcd667",
+    "windowId": "e3b5b3a9-58e0-4f5b-a860-48d0ca3000d9",
+    "userId": "2534f7a2-a14f-45c7-a105-c9b41d2eca98",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T15:40:00+05:30"
+  },
+  {
+    "id": "ab5764a3-e69a-4a36-a344-e2bb2d70b3ff",
+    "windowId": "e3b5b3a9-58e0-4f5b-a860-48d0ca3000d9",
+    "userId": "cbe2fb65-6225-49da-a89b-8ea8b50d1435",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T15:40:00+05:30"
+  },
+  {
+    "id": "c3da0959-8ddb-4957-a101-66e2b7fe561a",
+    "windowId": "e3b5b3a9-58e0-4f5b-a860-48d0ca3000d9",
+    "userId": "ea005248-7e39-4929-a16c-0defab491c42",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T15:40:00+05:30"
+  },
+  {
+    "id": "76d019c8-3885-4d64-a80e-9d7d65c78d11",
+    "windowId": "e3b5b3a9-58e0-4f5b-a860-48d0ca3000d9",
+    "userId": "b7b14661-e47e-4646-accc-9b0c4227bcea",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T15:40:00+05:30"
+  },
+  {
+    "id": "563be476-ebe9-4f36-a346-a7536ac6404a",
+    "windowId": "e3b5b3a9-58e0-4f5b-a860-48d0ca3000d9",
+    "userId": "929b6a41-b98e-4bce-a33b-06cb51eb8113",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T15:40:00+05:30"
+  },
+  {
+    "id": "139bcbd8-4b86-4a5f-ae85-63f18ecfdca1",
+    "windowId": "e3b5b3a9-58e0-4f5b-a860-48d0ca3000d9",
+    "userId": "41a5f456-22e1-4da3-a0f1-ecc22ae12074",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T15:40:00+05:30"
+  },
+  {
+    "id": "bb5483d2-6c0d-41a6-a6c2-a2fef70a18a9",
+    "windowId": "e3b5b3a9-58e0-4f5b-a860-48d0ca3000d9",
+    "userId": "56d374ac-f2d0-48e7-a88b-5969bc981403",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T15:40:00+05:30"
+  },
+  {
+    "id": "56ed9818-184b-4a99-aa48-ebf9cf1324c6",
+    "windowId": "e3b5b3a9-58e0-4f5b-a860-48d0ca3000d9",
+    "userId": "0c5e59e1-9dba-45ac-ac27-c8eae587c7e0",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-06T15:40:00+05:30"
+  },
+  {
+    "id": "1c533af7-0b9f-4d3d-abf2-fb6db5e1ac22",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "56d374ac-f2d0-48e7-a88b-5969bc981403",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "98d0f141-66b3-47bb-a2ca-42d55cc5e700",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "0c5e59e1-9dba-45ac-ac27-c8eae587c7e0",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "d551b35d-3237-47d9-a862-cf46ad2ac08b",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "cb2e4bef-9f05-4872-a570-1a853468a9b4",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "a2ab5da3-543b-4a1d-a028-f127b1be296f",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "bcbb52ad-e8f3-4782-a3f0-88710bfae44c",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "1e941a68-0d06-4b28-a584-a735f464804f",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "7fa6dccf-71b7-44ea-a781-bd5bc113aca7",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "a00c3ba7-caed-4399-a2e7-9af11006a4b0",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "5fbee5a9-1ae8-4d1d-a36c-96f158bf611a",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "a3a7b6ad-ca78-4a8d-a70b-3757cab10862",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "ff857cf6-2b3c-4d26-aa26-27604b0ab37f",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "23f4b848-b287-4482-ad1b-34a17b110fbd",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "214681f7-a211-4662-ad5c-8d7f20be8248",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "630e7635-1dc3-4f9e-ab4c-e8bc3e5c7e0d",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "78047ce1-78d6-4186-aa06-0eb92da309b9",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "bddbd87f-d2d7-432b-aef2-de93dc6f5c07",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "03e87ff1-0a4d-40ff-ad58-5f9a34b81a85",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "0363ae1d-48a0-4ab4-a001-df3c6ce637e6",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "395c35ae-bfdf-4ba8-af24-9faaf36d030f",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "6bb0fce0-c2a6-4c17-a4b2-43c858247752",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "65c1d058-8824-48cb-a826-1d7e5d7a97b9",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "76c3e012-dd59-4fdc-ac71-5722531961f3",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "9b181866-a3ee-4b01-ae2d-b50e47f64f7a",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "1485f3a3-ea22-42ca-aa1a-e9bde3054093",
+    "windowId": "c0889953-d782-44c1-a23d-9b0fd20a05f7",
+    "userId": "5645e287-4b91-4aa8-a5e6-1a0bfea929ed",
+    "restaurantId": "rest-2",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T11:40:00+05:30"
+  },
+  {
+    "id": "4417c2c3-681d-4d57-ab95-85d26c9f7464",
+    "windowId": "49491a6b-cff0-4e9b-af57-719875253b20",
+    "userId": "65c1d058-8824-48cb-a826-1d7e5d7a97b9",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T15:40:00+05:30"
+  },
+  {
+    "id": "f1566955-c368-4d0b-ac42-94c5b306af92",
+    "windowId": "49491a6b-cff0-4e9b-af57-719875253b20",
+    "userId": "9b181866-a3ee-4b01-ae2d-b50e47f64f7a",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T15:40:00+05:30"
+  },
+  {
+    "id": "096b80e5-a32c-45e2-a9a8-27675015d235",
+    "windowId": "49491a6b-cff0-4e9b-af57-719875253b20",
+    "userId": "5645e287-4b91-4aa8-a5e6-1a0bfea929ed",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T15:40:00+05:30"
+  },
+  {
+    "id": "40540c48-3664-4f8f-a386-5c20d90dd56e",
+    "windowId": "49491a6b-cff0-4e9b-af57-719875253b20",
+    "userId": "5cac58fe-b781-4571-aa37-7bb6d05b4b0f",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T15:40:00+05:30"
+  },
+  {
+    "id": "e86f4a96-5556-4234-a324-d1be3d9f86e9",
+    "windowId": "49491a6b-cff0-4e9b-af57-719875253b20",
+    "userId": "4729ef0f-b57e-4e7c-ae8d-5035cbd33ba6",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-12-05T15:40:00+05:30"
+  },
+  {
+    "id": "b09c1f40-b38d-4f66-a872-8ec9426be3f1",
+    "windowId": "f00b1b0b-1e84-47eb-a494-c4d55802905d",
+    "userId": "c648f184-0bb7-4714-a5e2-9b742ca0bfde",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T11:40:00+05:30"
+  },
+  {
+    "id": "1964f0ca-8075-4bd7-a201-a12f1d2c93d7",
+    "windowId": "f00b1b0b-1e84-47eb-a494-c4d55802905d",
+    "userId": "e8342f18-cb0e-4c50-a1c2-16689deaa6d8",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T11:40:00+05:30"
+  },
+  {
+    "id": "2e846587-6342-492b-a99b-fbf05ee2fac1",
+    "windowId": "f00b1b0b-1e84-47eb-a494-c4d55802905d",
+    "userId": "00c3e8b1-d99c-4b76-a43c-73d9ab923955",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T11:40:00+05:30"
+  },
+  {
+    "id": "14729550-dc1e-4cb4-ad23-07f64fc7661e",
+    "windowId": "f00b1b0b-1e84-47eb-a494-c4d55802905d",
+    "userId": "faa4934a-a439-4758-ac65-b7708d702058",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T11:40:00+05:30"
+  },
+  {
+    "id": "b02b12dd-fe9e-42cd-a53e-3799795729e6",
+    "windowId": "f00b1b0b-1e84-47eb-a494-c4d55802905d",
+    "userId": "7600a0b2-94da-4d52-a749-df771da87297",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T11:40:00+05:30"
+  },
+  {
+    "id": "ecb0a2c2-739a-4fbf-a371-45487ce5c650",
+    "windowId": "f00b1b0b-1e84-47eb-a494-c4d55802905d",
+    "userId": "b5461f01-3e5c-41b6-a536-5a4230e4702b",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T11:40:00+05:30"
+  },
+  {
+    "id": "c66f61fe-8e7c-4051-a2ee-216ccddc2917",
+    "windowId": "f00b1b0b-1e84-47eb-a494-c4d55802905d",
+    "userId": "376706e4-ffdf-4972-a6dc-681745c1ed03",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T11:40:00+05:30"
+  },
+  {
+    "id": "bc9c4c4b-f71b-4454-a8c4-563c29a4b9aa",
+    "windowId": "f00b1b0b-1e84-47eb-a494-c4d55802905d",
+    "userId": "91e6febe-8dfc-4702-a3f3-4651693e640b",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T11:40:00+05:30"
+  },
+  {
+    "id": "45b94a9b-965d-4edb-af4a-29a8b1cece21",
+    "windowId": "f00b1b0b-1e84-47eb-a494-c4d55802905d",
+    "userId": "fd3b750d-301d-420e-a4a6-45589ef24e04",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T11:40:00+05:30"
+  },
+  {
+    "id": "95c78974-6998-4a7b-adaf-604096a28123",
+    "windowId": "df29f788-41ac-4b2f-afcc-3e44f229c2cd",
+    "userId": "84a71909-c49e-4ded-a2ee-37ad9c74d5f7",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T15:40:00+05:30"
+  },
+  {
+    "id": "aa1acf03-fee9-4ac1-ad23-4dbeac435562",
+    "windowId": "df29f788-41ac-4b2f-afcc-3e44f229c2cd",
+    "userId": "1cce5721-7f73-4c26-a36e-9c06ff8b0ac2",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T15:40:00+05:30"
+  },
+  {
+    "id": "caf817d3-0ba1-4a28-aa11-1f1f756245b2",
+    "windowId": "df29f788-41ac-4b2f-afcc-3e44f229c2cd",
+    "userId": "a6251b2f-2f39-4c42-a4a1-f3c956c1f1f9",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T15:40:00+05:30"
+  },
+  {
+    "id": "badc503c-f1d1-4317-ad20-68f2716f1dfb",
+    "windowId": "df29f788-41ac-4b2f-afcc-3e44f229c2cd",
+    "userId": "fd2d0e2c-7b0a-43d5-aafd-1e6b7bf35d40",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T15:40:00+05:30"
+  },
+  {
+    "id": "23cb5582-d177-4f5b-ab29-ba1b323b56c1",
+    "windowId": "df29f788-41ac-4b2f-afcc-3e44f229c2cd",
+    "userId": "e89d319d-0bc4-4789-a649-105ff6d3d3c0",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T15:40:00+05:30"
+  },
+  {
+    "id": "9c8f5d3c-5693-4b34-a208-ca28e67acfad",
+    "windowId": "df29f788-41ac-4b2f-afcc-3e44f229c2cd",
+    "userId": "7a04e099-3fe4-4ba7-a253-3bbc17308ae1",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T15:40:00+05:30"
+  },
+  {
+    "id": "d3b2daae-15f3-4096-ac1e-0db6df46a712",
+    "windowId": "df29f788-41ac-4b2f-afcc-3e44f229c2cd",
+    "userId": "53c6d1e9-bc1f-4888-ad64-1d7199b92155",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T15:40:00+05:30"
+  },
+  {
+    "id": "3a04e0d9-c616-4563-a0b7-61bd211c2667",
+    "windowId": "df29f788-41ac-4b2f-afcc-3e44f229c2cd",
+    "userId": "84d5a9e1-3837-4630-aaad-80fb40487316",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T15:40:00+05:30"
+  },
+  {
+    "id": "bd0a26c4-81cf-4ad6-a12d-dc4bd4885a5f",
+    "windowId": "df29f788-41ac-4b2f-afcc-3e44f229c2cd",
+    "userId": "6e45ec90-4434-4c82-a8b4-194984d72c45",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T15:40:00+05:30"
+  },
+  {
+    "id": "e6b9d949-ae05-440b-ac04-609bfc9a3375",
+    "windowId": "df29f788-41ac-4b2f-afcc-3e44f229c2cd",
+    "userId": "a9944886-9536-41ed-a42e-eee90fc55f31",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-04T15:40:00+05:30"
+  },
+  {
+    "id": "765e52ba-9bbf-4b2d-abc9-512f43f613dc",
+    "windowId": "0005978c-ea24-4cc0-ae2a-09ac0aff6d79",
+    "userId": "9b00908d-3efc-42c4-af33-0233496fde19",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T11:40:00+05:30"
+  },
+  {
+    "id": "f5b6a0f0-3349-4c4c-a0bf-6241a296cbd3",
+    "windowId": "0005978c-ea24-4cc0-ae2a-09ac0aff6d79",
+    "userId": "2b760e0f-2b35-46ad-af33-bf64ba330934",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T11:40:00+05:30"
+  },
+  {
+    "id": "2b051057-5443-48cd-aad0-cd866db1aec5",
+    "windowId": "0005978c-ea24-4cc0-ae2a-09ac0aff6d79",
+    "userId": "048c0ede-729a-47e0-abaf-aea84969ab36",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T11:40:00+05:30"
+  },
+  {
+    "id": "4d96d838-2ec1-480f-acb3-9ec0a6098a67",
+    "windowId": "0005978c-ea24-4cc0-ae2a-09ac0aff6d79",
+    "userId": "2b2d23da-97b1-409b-a8d8-c83675871d52",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T11:40:00+05:30"
+  },
+  {
+    "id": "e85a9046-995f-4f88-ad53-4f1bed445e83",
+    "windowId": "0005978c-ea24-4cc0-ae2a-09ac0aff6d79",
+    "userId": "bcd5e20d-d266-496b-a54d-05d5530002c2",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T11:40:00+05:30"
+  },
+  {
+    "id": "bca96d52-565e-4b9c-a665-0972db6e7fce",
+    "windowId": "0005978c-ea24-4cc0-ae2a-09ac0aff6d79",
+    "userId": "f6bb8380-0f12-4c9d-a18b-0a3c449015bc",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T11:40:00+05:30"
+  },
+  {
+    "id": "911f9fb2-7d34-43fa-a071-75483f91de8d",
+    "windowId": "0005978c-ea24-4cc0-ae2a-09ac0aff6d79",
+    "userId": "37bc54f9-fa69-4fc4-a218-0907cef46d2d",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T11:40:00+05:30"
+  },
+  {
+    "id": "93282b9c-1985-4f78-ac55-03cc0544fa3a",
+    "windowId": "0005978c-ea24-4cc0-ae2a-09ac0aff6d79",
+    "userId": "c8439c53-ec94-465d-ab5b-7e6ee022ba8b",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T11:40:00+05:30"
+  },
+  {
+    "id": "9055a4c5-acda-4e57-a409-c20384bd70ce",
+    "windowId": "0005978c-ea24-4cc0-ae2a-09ac0aff6d79",
+    "userId": "0f35fb33-3685-4c65-a751-e47f556ea6fe",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T11:40:00+05:30"
+  },
+  {
+    "id": "1b28c793-c13f-4254-add0-2ad0a55b5c60",
+    "windowId": "0005978c-ea24-4cc0-ae2a-09ac0aff6d79",
+    "userId": "d5b0f449-77e8-46d3-a7da-a56d16252b0a",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T11:40:00+05:30"
+  },
+  {
+    "id": "fab64c91-fd64-4d57-a4b8-de5b426b716e",
+    "windowId": "0005978c-ea24-4cc0-ae2a-09ac0aff6d79",
+    "userId": "9c07e544-a61c-46b8-a3cd-738dd71914d5",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T11:40:00+05:30"
+  },
+  {
+    "id": "b3cefa01-8b33-462d-abbd-5a9164cc2cc8",
+    "windowId": "104e6d9f-6869-4bb2-a934-7476da4c5e79",
+    "userId": "ed2bef84-b8fd-4d0c-ae2b-9a05915c97de",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T15:40:00+05:30"
+  },
+  {
+    "id": "93268a61-6baf-45e4-afe1-563f98b9d0c4",
+    "windowId": "104e6d9f-6869-4bb2-a934-7476da4c5e79",
+    "userId": "639ea64f-c831-4e75-a609-957cf919196c",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T15:40:00+05:30"
+  },
+  {
+    "id": "0fa62e62-8c45-429c-a24e-5c46fbbb0079",
+    "windowId": "104e6d9f-6869-4bb2-a934-7476da4c5e79",
+    "userId": "83a3a3e1-6070-45e3-a20d-abe4d92a6543",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T15:40:00+05:30"
+  },
+  {
+    "id": "4ce94933-9162-4352-a992-9112f213cb12",
+    "windowId": "104e6d9f-6869-4bb2-a934-7476da4c5e79",
+    "userId": "f1eb209e-a7bc-438b-adda-34b0f2e769fb",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T15:40:00+05:30"
+  },
+  {
+    "id": "e8895744-ed74-4108-a271-60f6b0b7ff84",
+    "windowId": "104e6d9f-6869-4bb2-a934-7476da4c5e79",
+    "userId": "72201768-4ef3-4e55-af13-9c518f41de16",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T15:40:00+05:30"
+  },
+  {
+    "id": "6872e47a-ed67-43ca-ad37-f6277ae4f5c6",
+    "windowId": "104e6d9f-6869-4bb2-a934-7476da4c5e79",
+    "userId": "306730e0-62ef-43fa-af02-282fb8bc764e",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T15:40:00+05:30"
+  },
+  {
+    "id": "e8683500-843e-4018-a30a-52a7203168b9",
+    "windowId": "104e6d9f-6869-4bb2-a934-7476da4c5e79",
+    "userId": "55674d88-fb93-47a0-a301-7a60a17c23a7",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T15:40:00+05:30"
+  },
+  {
+    "id": "238c1940-49a6-417f-aa06-52e0d18d9f97",
+    "windowId": "104e6d9f-6869-4bb2-a934-7476da4c5e79",
+    "userId": "37ae3bca-a751-45d8-a7fc-99f89ce90ddb",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T15:40:00+05:30"
+  },
+  {
+    "id": "1d6cf831-d37c-4d02-a133-70ffd0ce39ba",
+    "windowId": "104e6d9f-6869-4bb2-a934-7476da4c5e79",
+    "userId": "55023501-3ab1-426a-ab12-60f4c0c9546a",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T15:40:00+05:30"
+  },
+  {
+    "id": "068a7421-fe96-4ae0-abb3-afb85784fe89",
+    "windowId": "104e6d9f-6869-4bb2-a934-7476da4c5e79",
+    "userId": "c667c17b-80ed-4a8e-ab26-c8cda0a1776c",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T15:40:00+05:30"
+  },
+  {
+    "id": "5c981f9e-160b-40a7-ad18-b51a178b7205",
+    "windowId": "104e6d9f-6869-4bb2-a934-7476da4c5e79",
+    "userId": "652144ae-087d-49db-a091-a45b6740d4e7",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T15:40:00+05:30"
+  },
+  {
+    "id": "fdd27864-5bb1-425b-a6c7-95b352adc54b",
+    "windowId": "104e6d9f-6869-4bb2-a934-7476da4c5e79",
+    "userId": "daf8a38b-8091-4157-aafe-a35e59ecf5df",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-03T15:40:00+05:30"
+  },
+  {
+    "id": "7e64c910-334f-4bc1-afab-a17889acd014",
+    "windowId": "cc6759cb-317e-4428-aefa-7493c358c0bd",
+    "userId": "daf8a38b-8091-4157-aafe-a35e59ecf5df",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T11:40:00+05:30"
+  },
+  {
+    "id": "27817c54-b912-4b54-a27b-fa26a74cdfbc",
+    "windowId": "cc6759cb-317e-4428-aefa-7493c358c0bd",
+    "userId": "f31efc6d-8874-4bbf-a6c9-1dee56a3446e",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T11:40:00+05:30"
+  },
+  {
+    "id": "a5ca15a1-1961-4dc3-af11-80d090a97ff3",
+    "windowId": "cc6759cb-317e-4428-aefa-7493c358c0bd",
+    "userId": "195d652c-a5c5-4a25-afc6-76696f539233",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T11:40:00+05:30"
+  },
+  {
+    "id": "35654b4a-3022-4c13-a2dd-45ab189a1542",
+    "windowId": "cc6759cb-317e-4428-aefa-7493c358c0bd",
+    "userId": "ae215436-fc42-419d-aac2-7f41ab784c92",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T11:40:00+05:30"
+  },
+  {
+    "id": "d290d44a-217b-4c4e-af97-622583c843f3",
+    "windowId": "cc6759cb-317e-4428-aefa-7493c358c0bd",
+    "userId": "e8cb2588-4ef0-49a7-a95c-0dda40e15b76",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T11:40:00+05:30"
+  },
+  {
+    "id": "03f1b104-b9ff-4e10-adda-d02b2bbdefe2",
+    "windowId": "cc6759cb-317e-4428-aefa-7493c358c0bd",
+    "userId": "ffedd389-331b-4f94-a2f9-4157fdbffb55",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T11:40:00+05:30"
+  },
+  {
+    "id": "6df2463b-d6ee-4bce-ac14-56ff570edfc7",
+    "windowId": "cc6759cb-317e-4428-aefa-7493c358c0bd",
+    "userId": "7088e8d3-41f3-4b22-ae01-4134fc22f348",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T11:40:00+05:30"
+  },
+  {
+    "id": "347ec7c3-4f4e-43c0-a9c2-df31b3e5b665",
+    "windowId": "cc6759cb-317e-4428-aefa-7493c358c0bd",
+    "userId": "1e6b1a7b-5283-4945-ae80-58d11028b8e4",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T11:40:00+05:30"
+  },
+  {
+    "id": "340dbd19-a169-4b59-ad0d-ca6598a64f82",
+    "windowId": "cc6759cb-317e-4428-aefa-7493c358c0bd",
+    "userId": "ef5725cd-9124-4197-ac89-0fb7e49dae7e",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T11:40:00+05:30"
+  },
+  {
+    "id": "6bb32a65-45af-4258-a4f3-8260cdc595eb",
+    "windowId": "cc6759cb-317e-4428-aefa-7493c358c0bd",
+    "userId": "2088daee-bef8-42dc-ad63-65f85268ba28",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T11:40:00+05:30"
+  },
+  {
+    "id": "8728f913-12e8-4100-ae74-6fd72091472e",
+    "windowId": "cc6759cb-317e-4428-aefa-7493c358c0bd",
+    "userId": "851abfb9-bd12-4729-aec6-b4e8b6b61a80",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T11:40:00+05:30"
+  },
+  {
+    "id": "f75c768e-f92d-4542-a131-ed8cfc03acf7",
+    "windowId": "cc6759cb-317e-4428-aefa-7493c358c0bd",
+    "userId": "91bc3fd3-a244-437c-a0d6-e1d1e40c21b5",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T11:40:00+05:30"
+  },
+  {
+    "id": "872bc9aa-bdfc-4db7-ae63-f3ac983ba5fa",
+    "windowId": "cc6759cb-317e-4428-aefa-7493c358c0bd",
+    "userId": "87429990-d1c9-48e9-ac42-293358cc43f5",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T11:40:00+05:30"
+  },
+  {
+    "id": "0cb577d7-cdc5-443c-aadf-4f993074011a",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "91bc3fd3-a244-437c-a0d6-e1d1e40c21b5",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "4046f3ac-407d-41d2-a50e-ba15a4810898",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "87429990-d1c9-48e9-ac42-293358cc43f5",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "70ad4311-b8e8-4e25-ae5b-4f1d4c10c6aa",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "1154417a-adaf-4b12-a8c1-262388ff67af",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "4d517fd5-0df5-4175-a6a1-0fe934bedfdc",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "2c02ffab-c57f-47ec-ad7d-e578a9f1dc0e",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "63203613-0c0a-49ac-aa5c-6fad91f91fa0",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "de9731bb-e8f3-438e-ae27-33ef2a5ef3e3",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "31dc0646-17ff-4a5a-af8d-ca2d4f2edba0",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "cdbc6378-6617-4bc9-a3f4-19891dfcaeae",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "ac778306-2034-4144-ab4b-977800e2e14b",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "9163f8bf-0cd1-4a52-a416-75216cb767a1",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "3bfc9e62-8aac-45bd-a6d6-b940857feb52",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "20f10372-03ff-4a20-a4b8-1a5ff2ed2f4f",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "d175f1ff-9ab2-4187-afad-15144a348542",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "24ad895d-21c8-413e-a51f-cda4ee8ab28e",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "c6295551-d146-456c-a6de-c95023f57193",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "1be489f3-7674-447b-ab49-24a323047149",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "02195eff-3089-4afd-a03c-cf344e7f3216",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "54692a10-0afe-4f6b-a4cf-f33d39e316df",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "9622f54c-0578-479b-aa19-595277ffe9f8",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "04c2f6c7-5022-44a0-ac86-afbf164176fb",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "4d009e79-00e2-4b06-a8a4-68e23543d736",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "77855e2f-0567-4fda-a381-7a7b1a6dd4e3",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "228bfa9b-fe04-4ea1-a542-5ff12cfd2ded",
+    "windowId": "9cac5321-d88a-440a-a38e-57c2339da932",
+    "userId": "ba9caaea-0e13-47d8-a8e4-25d4a5e073c2",
+    "restaurantId": "rest-2",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-02T15:40:00+05:30"
+  },
+  {
+    "id": "e26a9eff-3751-43d2-ab41-3e88f4ee999b",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "04c2f6c7-5022-44a0-ac86-afbf164176fb",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "d5e856a9-917d-4b0f-a266-0192b1d8dc36",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "77855e2f-0567-4fda-a381-7a7b1a6dd4e3",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "7d175e41-f3cc-443d-a8ec-2cd63416ff5f",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "ba9caaea-0e13-47d8-a8e4-25d4a5e073c2",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "7890e94c-6c10-4ade-a8c3-1a19b67d59de",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "f6f9a8e7-c660-4e23-aa74-8ee649c2d323",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "e4cfa49d-6f4b-4041-a68d-389f6e3bcda6",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "520ead22-5ce4-490e-ac1e-071818812e09",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "5a33b301-526d-480c-a0e6-2ed4708ea182",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "c67e098b-ecaa-478c-a155-7de8318f3151",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "0323fa25-deaf-4bfa-a58a-2361f6c75f84",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "1aa6271d-d2c5-4bd9-a7c8-2290be85ad67",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "163703e6-f7f3-47b9-a479-0fff4a6ea39d",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "8fc4df94-fac0-48da-a8b8-91fc02e3d583",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "b5b995b3-40b5-48f1-a0ff-286fcb0874c6",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "45b3d731-6859-4012-a65f-4cc64900bcab",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "9f7fbe2c-87fd-48b4-a199-973995a7c6b8",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "806d7ca7-4967-4a07-ad4c-6ec4fcf5fa12",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "bfa98303-38f5-496c-ab6b-3833e5c91690",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "38c0935f-b5a8-41f5-adc4-57d3b072efd2",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "ff651f01-e96c-42fb-a89f-5ca7d1c885ec",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "f3f0632c-391f-4987-af20-3c0cfa411452",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "e5fdb070-2f3f-4e85-aee1-947cc632b923",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "d4f68802-bf0e-40e6-a9d7-24d4d00d5fe2",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "1619e29a-05a9-481b-a00f-224cc879ee45",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "88785df7-b9ef-46cb-aa4d-14331452edce",
+    "restaurantId": "rest-2",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "4fb53057-7ba8-4211-aa96-55691d7791e5",
+    "windowId": "2b78109d-b9f5-458c-af4d-840cbf039724",
+    "userId": "b85206c2-2659-473e-afed-78584c1d7382",
+    "restaurantId": "rest-3",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T11:40:00+05:30"
+  },
+  {
+    "id": "992532da-a6f5-44fe-ad1e-6b96776870ba",
+    "windowId": "2022b0cb-336a-4503-ac24-15dc90e3ccac",
+    "userId": "f3f0632c-391f-4987-af20-3c0cfa411452",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T15:40:00+05:30"
+  },
+  {
+    "id": "eff01c41-5d21-4eb0-a8ba-3d27fdd65b11",
+    "windowId": "2022b0cb-336a-4503-ac24-15dc90e3ccac",
+    "userId": "d4f68802-bf0e-40e6-a9d7-24d4d00d5fe2",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T15:40:00+05:30"
+  },
+  {
+    "id": "16ebe306-f7af-4969-a658-ffc01f7f8495",
+    "windowId": "2022b0cb-336a-4503-ac24-15dc90e3ccac",
+    "userId": "88785df7-b9ef-46cb-aa4d-14331452edce",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T15:40:00+05:30"
+  },
+  {
+    "id": "6e3ee526-8672-4656-a1fb-617b0434d0be",
+    "windowId": "2022b0cb-336a-4503-ac24-15dc90e3ccac",
+    "userId": "b85206c2-2659-473e-afed-78584c1d7382",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T15:40:00+05:30"
+  },
+  {
+    "id": "83e6e850-652d-4df4-a34b-b4898a627067",
+    "windowId": "2022b0cb-336a-4503-ac24-15dc90e3ccac",
+    "userId": "ab695d9f-4ad5-4067-a919-afeecdd3563c",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T15:40:00+05:30"
+  },
+  {
+    "id": "38d99540-9538-4167-ace2-a21782442321",
+    "windowId": "2022b0cb-336a-4503-ac24-15dc90e3ccac",
+    "userId": "c035a0a4-a98e-4eb0-aac4-c33981b7848f",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T15:40:00+05:30"
+  },
+  {
+    "id": "29c3855f-0b3e-4db9-a4b0-d0d7137d243b",
+    "windowId": "2022b0cb-336a-4503-ac24-15dc90e3ccac",
+    "userId": "71a21201-5e04-4435-a9a9-1eaf69f295cb",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T15:40:00+05:30"
+  },
+  {
+    "id": "998db203-924a-48be-a894-ec6f79e8b4e5",
+    "windowId": "2022b0cb-336a-4503-ac24-15dc90e3ccac",
+    "userId": "5233c7da-f45d-4225-ae92-2f438b7ffc08",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T15:40:00+05:30"
+  },
+  {
+    "id": "4018059a-06fc-4b04-ad99-0a0f7eea8d57",
+    "windowId": "2022b0cb-336a-4503-ac24-15dc90e3ccac",
+    "userId": "e23bc812-00ce-468a-ab07-5c75a3f2c2f0",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-12-01T15:40:00+05:30"
+  },
+  {
+    "id": "07315686-5bbd-4df9-af2a-de7be17dffa6",
+    "windowId": "04c85624-1806-46d7-a6b9-7cf33b7130de",
+    "userId": "4c8cd22d-2b12-4fbd-a8ea-f4f897b21c2d",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T11:40:00+05:30"
+  },
+  {
+    "id": "32ac57b8-d8ec-4717-acec-5af2c4076568",
+    "windowId": "04c85624-1806-46d7-a6b9-7cf33b7130de",
+    "userId": "b40c8150-823c-453d-aaa1-a5c9e2ffb14b",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T11:40:00+05:30"
+  },
+  {
+    "id": "d16f7813-460f-48c2-a019-ffce6b833c21",
+    "windowId": "04c85624-1806-46d7-a6b9-7cf33b7130de",
+    "userId": "6092dab3-9b44-4446-aa48-fffa0b7a7ec8",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T11:40:00+05:30"
+  },
+  {
+    "id": "d3841df9-7104-429a-a250-a83e0840dcae",
+    "windowId": "04c85624-1806-46d7-a6b9-7cf33b7130de",
+    "userId": "3ba92e7e-039a-4ff9-af8d-0744dbc5df05",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T11:40:00+05:30"
+  },
+  {
+    "id": "2db3e52b-b401-419b-a335-c6c29ff99b50",
+    "windowId": "04c85624-1806-46d7-a6b9-7cf33b7130de",
+    "userId": "0f7e0f99-07db-4833-ad2b-3b679d2fcb5b",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "converted_normal",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T11:40:00+05:30"
+  },
+  {
+    "id": "4c43ff4f-720d-46d0-a432-5837c7d3fdda",
+    "windowId": "5bc5c69d-99f5-4124-a881-22182ffec1d0",
+    "userId": "58cc3c55-14a3-460c-a8e9-1da11ac1e05d",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T15:40:00+05:30"
+  },
+  {
+    "id": "e87c99e8-7984-4e3a-af7a-a0d69c915c04",
+    "windowId": "5bc5c69d-99f5-4124-a881-22182ffec1d0",
+    "userId": "785e7f8f-cd8c-40f7-aade-e6ff2dc5db99",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T15:40:00+05:30"
+  },
+  {
+    "id": "3d79101c-3c62-4ba8-a36a-6d14ff29fa7f",
+    "windowId": "5bc5c69d-99f5-4124-a881-22182ffec1d0",
+    "userId": "0da5fb26-03c6-4f1c-aa0a-44808853b710",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T15:40:00+05:30"
+  },
+  {
+    "id": "feebfc8a-224e-4238-a99a-d152d0899d66",
+    "windowId": "5bc5c69d-99f5-4124-a881-22182ffec1d0",
+    "userId": "b1a3ccef-2962-481a-a517-ec0dbd322451",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T15:40:00+05:30"
+  },
+  {
+    "id": "4e768fec-f169-419e-a1a6-0959df7facff",
+    "windowId": "5bc5c69d-99f5-4124-a881-22182ffec1d0",
+    "userId": "05e8e55a-4fdf-4b07-a241-7d4cb6eeb2f4",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T15:40:00+05:30"
+  },
+  {
+    "id": "72c3523f-5198-4f26-a5e4-491565794c14",
+    "windowId": "5bc5c69d-99f5-4124-a881-22182ffec1d0",
+    "userId": "321cbe5e-8925-446b-aa83-d4a32b2203d4",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T15:40:00+05:30"
+  },
+  {
+    "id": "97c19fa9-8d08-4d40-a721-3024fcad9599",
+    "windowId": "5bc5c69d-99f5-4124-a881-22182ffec1d0",
+    "userId": "8e812982-ab92-49fb-a822-f3318ad38cca",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T15:40:00+05:30"
+  },
+  {
+    "id": "2e5938ae-67f6-46d5-ae78-64786ef16f3b",
+    "windowId": "5bc5c69d-99f5-4124-a881-22182ffec1d0",
+    "userId": "740ca70c-b689-47b5-aa30-eb666c3f52ae",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T15:40:00+05:30"
+  },
+  {
+    "id": "b20faf6c-516e-4bad-a621-fc781f75319b",
+    "windowId": "5bc5c69d-99f5-4124-a881-22182ffec1d0",
+    "userId": "416bddca-6422-44d4-a76b-e1fc1cae7951",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T15:40:00+05:30"
+  },
+  {
+    "id": "1176dcb9-7010-4577-a2b2-75c08d9f5fc1",
+    "windowId": "5bc5c69d-99f5-4124-a881-22182ffec1d0",
+    "userId": "adcc9c6d-aef5-45fc-a031-2262798edcf4",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T15:40:00+05:30"
+  },
+  {
+    "id": "09bba188-1eb9-4201-a72e-9c50986cee78",
+    "windowId": "5bc5c69d-99f5-4124-a881-22182ffec1d0",
+    "userId": "d319739d-35b3-4cc2-a01c-67f6af132954",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-30T15:40:00+05:30"
+  },
+  {
+    "id": "9ad270f5-c40f-4692-a193-c7e355976f69",
+    "windowId": "2f624927-f16d-42a0-a3b3-2fe6d309da1e",
+    "userId": "87be9ca1-d309-4fa4-aa7b-10494cc87240",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T11:40:00+05:30"
+  },
+  {
+    "id": "3119b5ed-5266-4f95-abd3-531151640c91",
+    "windowId": "2f624927-f16d-42a0-a3b3-2fe6d309da1e",
+    "userId": "1a98fd4b-a84e-421e-a697-353c0e314ec4",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T11:40:00+05:30"
+  },
+  {
+    "id": "3acf9b72-aa94-4f53-a614-4488a7eae61e",
+    "windowId": "2f624927-f16d-42a0-a3b3-2fe6d309da1e",
+    "userId": "1b87e833-5255-4130-a19c-fcd070f77c00",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T11:40:00+05:30"
+  },
+  {
+    "id": "0a4c748c-0ac8-4c69-a239-ff09aa875e13",
+    "windowId": "2f624927-f16d-42a0-a3b3-2fe6d309da1e",
+    "userId": "c28e2d13-1b71-4087-a844-f7aa44344206",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T11:40:00+05:30"
+  },
+  {
+    "id": "523de67d-07d6-4079-a5c4-6737e90d6a6e",
+    "windowId": "2f624927-f16d-42a0-a3b3-2fe6d309da1e",
+    "userId": "378eb47d-a172-4501-a146-84eee5b3fe5f",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T11:40:00+05:30"
+  },
+  {
+    "id": "09ba6d2e-fcdc-4206-aa54-9533515cb5c9",
+    "windowId": "2f624927-f16d-42a0-a3b3-2fe6d309da1e",
+    "userId": "4da22350-8a69-4da2-a2d7-339c9380e702",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T11:40:00+05:30"
+  },
+  {
+    "id": "b6fdf9be-0d72-4ab5-aadf-72824c232481",
+    "windowId": "2f624927-f16d-42a0-a3b3-2fe6d309da1e",
+    "userId": "1a23a14c-ec11-4ddc-ab61-20c2fb97ab6c",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T11:40:00+05:30"
+  },
+  {
+    "id": "ddb3a64b-89c4-4e82-a1d7-2bbb7500497d",
+    "windowId": "2f624927-f16d-42a0-a3b3-2fe6d309da1e",
+    "userId": "1fac22b7-32bb-4434-a682-58532bc71247",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T11:40:00+05:30"
+  },
+  {
+    "id": "d68c5237-afc9-41d2-aad9-db6aab8b8742",
+    "windowId": "2f624927-f16d-42a0-a3b3-2fe6d309da1e",
+    "userId": "bb88b494-07fc-4e3e-acd5-e21bf5068fb5",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T11:40:00+05:30"
+  },
+  {
+    "id": "f6d9dced-f37d-4586-afeb-3d181bd55ae3",
+    "windowId": "2f624927-f16d-42a0-a3b3-2fe6d309da1e",
+    "userId": "79702159-a8b0-4952-a08a-30ea92f9aa71",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T11:40:00+05:30"
+  },
+  {
+    "id": "ce658a1d-adf8-4981-ad8b-b0df1f7aeccd",
+    "windowId": "2f624927-f16d-42a0-a3b3-2fe6d309da1e",
+    "userId": "c552ccc6-9f02-4633-a21b-397e3835cb9f",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T11:40:00+05:30"
+  },
+  {
+    "id": "52375a54-222d-49f8-a9bc-90625620608b",
+    "windowId": "2f624927-f16d-42a0-a3b3-2fe6d309da1e",
+    "userId": "f15661db-b995-4934-ac16-6e01772c9d66",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T11:40:00+05:30"
+  },
+  {
+    "id": "653fbbab-aabe-4e09-a1d2-84bb572b2e54",
+    "windowId": "90ed2aba-b957-4c01-ad74-4cec1fe9bcef",
+    "userId": "f15661db-b995-4934-ac16-6e01772c9d66",
+    "restaurantId": "rest-1",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T15:40:00+05:30"
+  },
+  {
+    "id": "cacd4cf5-854a-4da4-afd3-d6693397d30b",
+    "windowId": "90ed2aba-b957-4c01-ad74-4cec1fe9bcef",
+    "userId": "c408cae1-ca43-401f-adb7-8a4102381775",
+    "restaurantId": "rest-2",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T15:40:00+05:30"
+  },
+  {
+    "id": "7fff243b-a8ae-456e-a93a-482a95740a6a",
+    "windowId": "90ed2aba-b957-4c01-ad74-4cec1fe9bcef",
+    "userId": "c2e6a9cc-4b86-42c6-ac1f-a24df7f8d69e",
+    "restaurantId": "rest-3",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T15:40:00+05:30"
+  },
+  {
+    "id": "f10a3809-5864-45e1-adbb-8709e868d5cb",
+    "windowId": "90ed2aba-b957-4c01-ad74-4cec1fe9bcef",
+    "userId": "19f31edf-23b6-4492-aed9-a850bbde882d",
+    "restaurantId": "rest-4",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T15:40:00+05:30"
+  },
+  {
+    "id": "fd6c369f-2e78-47e7-a5e8-89d4493521a6",
+    "windowId": "90ed2aba-b957-4c01-ad74-4cec1fe9bcef",
+    "userId": "c172f529-f154-4fbb-a193-94c95325f00e",
+    "restaurantId": "rest-5",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T15:40:00+05:30"
+  },
+  {
+    "id": "8e52352c-7f56-4852-a619-f23d3c4dc25e",
+    "windowId": "90ed2aba-b957-4c01-ad74-4cec1fe9bcef",
+    "userId": "6cfaf5cc-4293-4142-af74-a497a780354e",
+    "restaurantId": "rest-6",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T15:40:00+05:30"
+  },
+  {
+    "id": "c0ec0489-ee40-41e4-aa5e-955485493bd9",
+    "windowId": "90ed2aba-b957-4c01-ad74-4cec1fe9bcef",
+    "userId": "fd632419-447b-427d-a453-4f82c469ead1",
+    "restaurantId": "rest-1",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T15:40:00+05:30"
+  },
+  {
+    "id": "8d263b8b-43df-4b17-acb5-94bd59a5e3f1",
+    "windowId": "90ed2aba-b957-4c01-ad74-4cec1fe9bcef",
+    "userId": "706302ae-4586-4e3b-a82a-ec8f6ec91c6a",
+    "restaurantId": "rest-2",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T15:40:00+05:30"
+  },
+  {
+    "id": "f7187fbb-d0e1-4127-a497-39382745b301",
+    "windowId": "90ed2aba-b957-4c01-ad74-4cec1fe9bcef",
+    "userId": "976b7fcf-ecd6-4734-add7-801a0646b2a4",
+    "restaurantId": "rest-3",
+    "amountPaise": 13500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T15:40:00+05:30"
+  },
+  {
+    "id": "b2b7b363-2d20-4fab-a2ca-08e60c6ec117",
+    "windowId": "90ed2aba-b957-4c01-ad74-4cec1fe9bcef",
+    "userId": "c4d11c67-23f4-4d12-a5c9-80e476a37d5e",
+    "restaurantId": "rest-4",
+    "amountPaise": 15000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T15:40:00+05:30"
+  },
+  {
+    "id": "eb26102d-28e5-49ec-a616-4cbbcfb785eb",
+    "windowId": "90ed2aba-b957-4c01-ad74-4cec1fe9bcef",
+    "userId": "6d793748-b000-4f2a-a2f6-4847d7bcc468",
+    "restaurantId": "rest-5",
+    "amountPaise": 9000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T15:40:00+05:30"
+  },
+  {
+    "id": "2b4dd77c-6d66-444c-ab88-e05cefc15fcd",
+    "windowId": "90ed2aba-b957-4c01-ad74-4cec1fe9bcef",
+    "userId": "c6a4943f-bdda-4b09-a727-93248e919ce9",
+    "restaurantId": "rest-6",
+    "amountPaise": 10500,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T15:40:00+05:30"
+  },
+  {
+    "id": "8abf6912-0d03-4a45-a280-7fd77c3616cf",
+    "windowId": "90ed2aba-b957-4c01-ad74-4cec1fe9bcef",
+    "userId": "90de4fe9-1c5a-48eb-a8b0-8f96a695de3d",
+    "restaurantId": "rest-1",
+    "amountPaise": 12000,
+    "status": "batched",
+    "isSynthetic": true,
+    "createdAt": "2026-11-29T15:40:00+05:30"
+  }
+]
