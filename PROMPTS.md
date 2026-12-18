@@ -440,6 +440,7 @@ GIT RULE (strict, no exceptions): you are an assistant, not an author. Never run
 ```
 
 ### P1.7 · Food Wrapped, milestones and polish pass
+- Status: points 1, 3 and 4 (the `/wrapped` page) built by Pruthvi on 18 Dec (D-041). Still open for Aayush: milestones on `/me` and the polish pass
 - Branch: `feat/aayush-ui`
 - Depends on: P1.2
 - On hold until: Arpita's `/api/wrapped` and `/api/milestones` (Wednesday) — mock until then

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { resetMemoryDb } from "@/lib/db";
+import { getDb, resetMemoryDb } from "@/lib/db";
+import { subscribePersona } from "@/lib/engine/plans/service";
 import { computeGramsPer10Rupees, getRankedDishes } from "@/lib/engine/ranking/service";
 import { getMilestonesForPersona, getWrappedForPersona } from "@/lib/engine/wrapped/service";
 
@@ -61,6 +62,17 @@ describe("protein ranking, wrapped & milestones (P4.4)", () => {
     expect(opsFallback.campusFallback).toBe(true);
     expect(opsFallback.passMeals).toBeGreaterThan(0);
     expect(opsFallback.topDish).not.toBeNull();
+  });
+
+  it("Wrapped counts Pass meals only once their slot has started, and never borrows another month", async () => {
+    const plan = (await getDb().listPlans()).find((p) => p.slots === "lunch_dinner")!;
+    const friday = new Date("2026-12-18T10:00:00+05:30");
+    await subscribePersona("riya", plan.id, friday);
+    expect((await getWrappedForPersona("riya", "2026-12", friday)).passMeals).toBe(0);
+    const monday = new Date("2026-12-21T14:00:00+05:30");
+    expect((await getWrappedForPersona("riya", "2026-12", monday)).passMeals).toBe(3);
+
+    expect(await getWrappedForPersona("ops", "2025-01")).toMatchObject({ campusFallback: true, passMeals: 0, topDish: null });
   });
 
   it("enforces ₹149 minimum order floor for biryani milestone", async () => {
