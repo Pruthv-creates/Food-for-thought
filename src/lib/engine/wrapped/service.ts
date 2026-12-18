@@ -40,7 +40,9 @@ export async function getWrappedForPersona(
     (m) =>
       m.userId === user.id &&
       m.date.startsWith(month) &&
-      (m.status === "delivered" || m.status === "planned"),
+      // Nothing marks a meal delivered in the demo, so a planned meal counts once its slot has started
+      (m.status === "delivered" ||
+        (m.status === "planned" && new Date(m.slotStartsAt).getTime() <= now.getTime())),
   );
   const userMonthOrders = windowOrders.filter(
     (o) => o.userId === user.id && o.createdAt.startsWith(month),
@@ -56,11 +58,7 @@ export async function getWrappedForPersona(
   const monthDeliveredMeals = allMeals.filter(
     (m) => m.date.startsWith(month) && m.status === "delivered",
   );
-  const targetMeals = campusFallback
-    ? monthDeliveredMeals.length > 0
-      ? monthDeliveredMeals
-      : allMeals.filter((m) => m.status === "delivered")
-    : userMonthMeals;
+  const targetMeals = campusFallback ? monthDeliveredMeals : userMonthMeals;
 
   const targetWallet = campusFallback
     ? allWallet.filter((w) => w.createdAt.startsWith(month))
@@ -92,20 +90,6 @@ export async function getWrappedForPersona(
     if (cnt > topCount) {
       topCount = cnt;
       topDish = name;
-    }
-  }
-
-  if (campusFallback && !topDish) {
-    const fallbackAll = allMeals.filter((m) => m.status === "delivered");
-    const counts = new Map<string, number>();
-    for (const m of fallbackAll) {
-      if (m.dishName) counts.set(m.dishName, (counts.get(m.dishName) ?? 0) + 1);
-    }
-    for (const [name, cnt] of counts.entries()) {
-      if (cnt > topCount) {
-        topCount = cnt;
-        topDish = name;
-      }
     }
   }
 

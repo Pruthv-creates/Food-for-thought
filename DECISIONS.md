@@ -457,3 +457,14 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: Before this, a 44-meal plan could schedule 41 meals. A pause put two lunches on one day. Switching tier left both plans' meals on the calendar with no refund. A skipped meal could be picked again while its credit stayed. A canteen order placed in the evening expired at once. Headings were black on black in dark mode.
 - Affects: src/lib/engine/{plans,wallet,canteen,ops,economics}/*, src/components/engine/*, src/app/api/{canteen/orders,plans,demo/personas}/*, the fallbacks in the new pages, tests/unit/engine/*
 - Approved by: pending (Arpita, Pruthvi)
+
+### D-041 · Food Wrapped page: built by D3, and where it differs from the P1.7 prompt
+- Date: 2026-12-18
+- Status: Accepted
+- Area: D1-UI, D4-Engine
+- Changed by: Claude, on behalf of Pruthvi
+- Decision: Pruthvi builds `/wrapped`, because `/me` linked to a page that did not exist. (1) A slide appears only if it has something good to say: no zeros, and a campus rank only in the top half. (2) The share picture hides protein and money (savings and credit) until they are switched on. The prompt says "spend and calories", but the API has neither. (3) Protein and savings are marked as estimates. (4) A slide stays 3 seconds. With reduced motion nothing moves until a tap. (5) In `GET /api/wrapped`, a planned meal counts only once its slot has started, and an empty month stays empty. Before, a new Pass showed 19 future meals as eaten with about ₹1,056 saved, and an empty month showed numbers from other months. (6) Milestones on `/me` and the polish pass stay with Aayush.
+- Alternatives considered: remove the link; add spend and calories to the API on release day.
+- Why: It is the closing scene of the video (F5), and no screen may claim something that did not happen.
+- Affects: src/app/(student)/wrapped, src/components/wrapped/**, src/lib/engine/wrapped/service.ts, tests/unit/wrapped.test.tsx, tests/unit/engine/ranking-wrapped.test.ts, tests/e2e/wrapped.spec.ts
+- Approved by: pending (Pruthvi)
