@@ -1,8 +1,7 @@
-import { connection } from "next/server";
 import { z } from "zod";
 import { getPersona } from "@/lib/api/persona";
 import { ok, parseBody, withErrors } from "@/lib/api/respond";
-import { listCanteenTicketsOrdered, placeCanteenOrder } from "@/lib/engine/canteen/service";
+import { canSeeCanteenOrder, listCanteenTicketsOrdered, placeCanteenOrder } from "@/lib/engine/canteen/service";
 
 const PlaceOrderBody = z.object({
   slotId: z.string().min(1),
@@ -10,9 +9,9 @@ const PlaceOrderBody = z.object({
   simulateSoldOut: z.boolean().optional(),
 });
 
-export const GET = withErrors(async () => {
-  await connection();
-  return ok(listCanteenTicketsOrdered());
+export const GET = withErrors(async (req: Request) => {
+  const persona = getPersona(req);
+  return ok(listCanteenTicketsOrdered().filter((order) => canSeeCanteenOrder(order, persona)));
 });
 
 export const POST = withErrors(async (req: Request) => {

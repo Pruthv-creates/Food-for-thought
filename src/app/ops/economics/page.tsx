@@ -3,7 +3,7 @@ import { EconomicsClient } from "@/components/engine/EconomicsClient";
 
 export default function OpsEconomicsPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FFF8F5]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-canvas" />}>
       <EconomicsClient />
     </Suspense>
   );

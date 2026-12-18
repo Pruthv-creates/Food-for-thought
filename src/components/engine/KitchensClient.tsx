@@ -11,11 +11,11 @@ import { engineFetch } from "./clientFetch";
 type KitchenStatusType = z.infer<typeof KitchenStatus>;
 
 const STATUS_BADGE: Record<KitchenStatusType, string> = {
-  applied: "bg-[#E5E7EB] text-[#1C1C1C]",
-  audit: "bg-[#FFF1EA] text-[#984800]",
-  trial: "bg-[#00ADF3]/15 text-[#003D59]",
-  live: "bg-[#1BA672]/15 text-[#006C48]",
-  paused: "bg-[#FFDAD6] text-[#93000A]",
+  applied: "bg-border text-ink",
+  audit: "bg-brand-soft text-brand-text",
+  trial: "bg-[#00ADF3]/15 text-ink",
+  live: "bg-fresh-soft text-fresh-text",
+  paused: "bg-danger-soft text-danger",
 };
 
 const NEXT_STEP: Partial<Record<KitchenStatusType, KitchenStatusType>> = {
@@ -117,19 +117,19 @@ export function KitchensClient() {
   }));
 
   return (
-    <div className="min-h-screen bg-[#FFF8F5] text-[#1C1C1C] pb-16">
+    <div className="min-h-screen bg-canvas text-ink pb-16">
       <div className="mx-auto max-w-6xl px-6 pt-6 flex flex-col gap-6">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DEC1B0]/60 pb-4">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
           <div className="flex items-center gap-3">
             <Link
               href="/ops"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DEC1B0] bg-white"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-border-strong bg-surface"
               aria-label="Back to Ops"
             >
               <ArrowLeft className="h-5 w-5" />
             </Link>
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#FC8019]">
+              <span className="text-xs font-bold uppercase tracking-wider text-brand">
                 Kitchen Supply Pipeline
               </span>
               <h1 className="text-2xl font-extrabold tracking-tight">Campus Kitchens &amp; FSSAI Gate</h1>
@@ -140,8 +140,8 @@ export function KitchensClient() {
         {/* Pipeline counts */}
         <section className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {counts.map((c) => (
-            <div key={c.status} className="rounded-2xl bg-white border border-[#DEC1B0]/60 p-4 shadow-xs">
-              <p className="text-xs font-bold uppercase text-[#686B78]">{c.status}</p>
+            <div key={c.status} className="rounded-2xl bg-surface border border-border p-4 shadow-xs">
+              <p className="text-xs font-bold uppercase text-muted">{c.status}</p>
               <p className="text-2xl font-extrabold mt-1 tnum">{c.count}</p>
             </div>
           ))}
@@ -150,7 +150,7 @@ export function KitchensClient() {
         {error && (
           <div
             role="alert"
-            className="rounded-2xl bg-[#FFDAD6] border border-[#BA1A1A]/40 px-4 py-3 text-sm font-semibold text-[#93000A]"
+            className="rounded-2xl bg-danger-soft border border-danger/40 px-4 py-3 text-sm font-semibold text-danger"
           >
             {error}
           </div>
@@ -159,7 +159,7 @@ export function KitchensClient() {
         {/* Quick onboard form */}
         <form
           onSubmit={handleCreate}
-          className="rounded-2xl bg-white border border-[#DEC1B0]/60 p-4 shadow-xs flex flex-wrap items-end gap-3"
+          className="rounded-2xl bg-surface border border-border p-4 shadow-xs flex flex-wrap items-end gap-3"
         >
           <label htmlFor="kitchen-name" className="flex-1 min-w-[200px] flex flex-col gap-1 text-xs font-bold">
             <span>Kitchen Name</span>
@@ -170,7 +170,7 @@ export function KitchensClient() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Bandra Millet Kitchen"
-              className="min-h-[44px] rounded-xl border border-[#DEC1B0] px-3 text-sm font-medium"
+              className="min-h-[44px] rounded-xl border border-border-strong px-3 text-sm font-medium"
             />
           </label>
           <label htmlFor="kitchen-fssai" className="w-48 flex flex-col gap-1 text-xs font-bold">
@@ -182,7 +182,7 @@ export function KitchensClient() {
               value={fssai}
               onChange={(e) => setFssai(e.target.value)}
               placeholder="11524001000999"
-              className="min-h-[44px] rounded-xl border border-[#DEC1B0] px-3 text-sm font-medium tnum"
+              className="min-h-[44px] rounded-xl border border-border-strong px-3 text-sm font-medium tnum"
             />
           </label>
           <label htmlFor="kitchen-tier" className="w-32 flex flex-col gap-1 text-xs font-bold">
@@ -192,7 +192,7 @@ export function KitchensClient() {
               name="licenceTier"
               value={tier}
               onChange={(e) => setTier(e.target.value as "basic" | "state")}
-              className="min-h-[44px] rounded-xl border border-[#DEC1B0] px-3 text-sm font-medium bg-white"
+              className="min-h-[44px] rounded-xl border border-border-strong px-3 text-sm font-medium bg-surface"
             >
               <option value="basic">Basic</option>
               <option value="state">State</option>
@@ -201,7 +201,7 @@ export function KitchensClient() {
           <button
             type="submit"
             disabled={busyId === "create" || !name.trim()}
-            className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-[#FC8019] px-4 text-xs font-bold text-white disabled:opacity-50"
+            className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 text-xs font-bold text-white disabled:opacity-50"
           >
             <Plus className="h-4 w-4" />
             Add Kitchen
@@ -210,12 +210,12 @@ export function KitchensClient() {
 
         {/* Kitchen table */}
         {loading ? (
-          <div className="h-56 rounded-2xl bg-[#FAE4D8] animate-pulse" />
+          <div className="h-56 rounded-2xl bg-brand-soft animate-pulse" />
         ) : (
-          <section className="rounded-2xl bg-white border border-[#DEC1B0]/60 p-5 shadow-xs overflow-x-auto">
+          <section className="rounded-2xl bg-surface border border-border p-5 shadow-xs overflow-x-auto">
             <table className="w-full text-left text-sm tnum">
               <thead>
-                <tr className="border-b border-[#DEC1B0]/60 text-xs text-[#686B78] uppercase">
+                <tr className="border-b border-border text-xs text-muted uppercase">
                   <th className="py-2 pr-4">Kitchen</th>
                   <th className="py-2 pr-4">FSSAI / Tier</th>
                   <th className="py-2 pr-4">Daily Cap</th>
@@ -224,23 +224,23 @@ export function KitchensClient() {
                   <th className="py-2">Pipeline Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DEC1B0]/40">
+              <tbody className="divide-y divide-border">
                 {kitchens.map((k) => {
                   const next = NEXT_STEP[k.status];
                   return (
                     <tr key={k.id}>
                       <td className="py-3 pr-4 font-bold flex items-center gap-2">
-                        <ChefHat className="h-4 w-4 text-[#FC8019]" />
+                        <ChefHat className="h-4 w-4 text-brand" />
                         {k.name}
                       </td>
                       <td className="py-3 pr-4 text-xs">
                         {k.fssaiNumber ? (
                           <span className="inline-flex items-center gap-1 font-mono">
-                            <ShieldCheck className="h-3.5 w-3.5 text-[#1BA672]" />
+                            <ShieldCheck className="h-3.5 w-3.5 text-fresh-text" />
                             {k.fssaiNumber} ({k.licenceTier})
                           </span>
                         ) : (
-                          <span className="text-[#BA1A1A] font-semibold">Missing FSSAI</span>
+                          <span className="text-danger font-semibold">Missing FSSAI</span>
                         )}
                       </td>
                       <td className="py-3 pr-4">{k.dailyCap} meals/day</td>
@@ -258,7 +258,7 @@ export function KitchensClient() {
                             type="button"
                             disabled={busyId === k.id}
                             onClick={() => void handleTransition(k, next)}
-                            className="min-h-[38px] rounded-xl border border-[#DEC1B0] bg-[#FFF8F5] px-3 text-xs font-bold hover:bg-[#FFEADF]"
+                            className="min-h-[38px] rounded-xl border border-border-strong bg-canvas px-3 text-xs font-bold hover:bg-brand-soft"
                           >
                             Move to {next}
                           </button>

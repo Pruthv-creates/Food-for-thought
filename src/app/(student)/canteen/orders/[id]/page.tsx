@@ -8,7 +8,7 @@ export default async function CanteenOrderPage({
 }) {
   const { id } = await params;
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FFF8F5]" />}>
+    <Suspense fallback={null}>
       <CanteenOrderClient orderId={id} />
     </Suspense>
   );

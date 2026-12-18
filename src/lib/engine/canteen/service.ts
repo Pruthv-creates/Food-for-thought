@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import type { Diet, Persona } from "@/contracts/common";
 import { ApiError } from "@/lib/api/respond";
 import { getDb, getUserForPersona } from "@/lib/db";
-import { dishMatchesDiet, toIstDateString } from "@/lib/engine/plans/service";
+import { addDays, dishMatchesDiet, toIstDateString } from "@/lib/engine/plans/service";
 import { personaIds } from "@/lib/logistics/demo";
 import { collect as collectShelfBag, placeBag as placeShelfBag } from "@/lib/logistics/shelf/shelf";
 
@@ -54,6 +54,8 @@ export interface CanteenOrder {
   whatsappPreview: string;
   createdAt: string;
   collectedAt: string | null;
+  /** The order that replaced this one after a sold-out swap. One swap per order. */
+  swappedToId?: string;
 }
 
 export interface CanteenState {
@@ -110,6 +112,17 @@ export function getCanteenState(now = new Date()): CanteenState {
   return globalCanteen.__swiggyCampusCanteen;
 }
 
+/** A slot that has started opens again, empty, for the next day. Otherwise evening orders expire at once. */
+function rollPastSlots(slots: CanteenSlot[], now: Date): void {
+  for (const slot of slots) {
+    while (new Date(slot.slotStartsAt).getTime() <= now.getTime()) {
+      slot.slotStartsAt = `${addDays(slot.slotStartsAt.slice(0, 10), 1)}${slot.slotStartsAt.slice(10)}`;
+      slot.booked = 0;
+    }
+  }
+  slots.sort((a, b) => a.slotStartsAt.localeCompare(b.slotStartsAt));
+}
+
 export function resetCanteenState(now = new Date()): CanteenState {
   globalCanteen.__swiggyCampusCanteen = {
     id: "canteen-tsec-main",
@@ -140,6 +153,7 @@ export async function listCanteenMenu(): Promise<CanteenMenuItem[]> {
 
 export async function getCanteenOverview(now = new Date()) {
   const state = getCanteenState(now);
+  rollPastSlots(state.slots, now);
   const menu = await listCanteenMenu();
   return {
     id: state.id,
@@ -186,6 +200,7 @@ export async function placeCanteenOrder(
   now = new Date(),
 ): Promise<CanteenOrder> {
   const state = getCanteenState(now);
+  rollPastSlots(state.slots, now);
   const user = await getUserForPersona(persona);
   const slot = state.slots.find((s) => s.id === input.slotId);
   if (!slot) throw new ApiError("NOT_FOUND", `Pickup slot not found: ${input.slotId}`, 404);
@@ -378,13 +393,15 @@ export async function updateCanteenOrder(
   const state = getCanteenState(now);
   const order = getCanteenOrderById(id, now);
 
-  if (action.action === "mark_preparing") {
-    order.status = "preparing";
-    return order;
-  }
-
-  if (action.action === "mark_ready") {
-    order.status = "ready_on_shelf";
+  if (action.action === "mark_preparing" || action.action === "mark_ready") {
+    const [from, to] =
+      action.action === "mark_preparing"
+        ? (["confirmed", "preparing"] as const)
+        : (["preparing", "ready_on_shelf"] as const);
+    if (order.status !== from) {
+      throw new ApiError("CONFLICT", `Order is ${order.status.replace(/_/g, " ")}`, 409);
+    }
+    order.status = to;
     return order;
   }
 
@@ -392,12 +409,16 @@ export async function updateCanteenOrder(
     if (order.status !== "sold_out_refund") {
       throw new ApiError("CONFLICT", "Swap is only available for sold-out orders", 409);
     }
+    if (order.swappedToId) throw new ApiError("CONFLICT", "You already swapped this order", 409);
     if (!action.swapDishId) throw new ApiError("BAD_REQUEST", "swapDishId required", 400);
-    return placeCanteenOrder(
+    const swapped = await placeCanteenOrder(
       order.persona,
       { slotId: order.slotId, items: [{ dishId: action.swapDishId, quantity: 1 }] },
       now,
     );
+    order.swappedToId = swapped.id;
+    order.swapOffers = [];
+    return swapped;
   }
 
   // collect with OTP + 15-min late pickup hold check
@@ -419,4 +440,9 @@ export async function updateCanteenOrder(
   order.status = "collected";
   order.collectedAt = now.toISOString();
   return order;
+}
+
+/** Students see their own orders. The canteen counter (ops) sees all of them, with the pickup codes. */
+export function canSeeCanteenOrder(order: CanteenOrder, persona: Persona): boolean {
+  return persona === "ops" || order.persona === persona;
 }

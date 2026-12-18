@@ -152,6 +152,9 @@ export interface MonthlyPilotInput {
   passMealPricePaise?: number;
   windowOrderPricePaise?: number;
   poolOrderPricePaise?: number;
+  passBatchSize?: number;
+  commissionRateOverride?: number;
+  singleDeliveryPaiseOverride?: number;
 }
 
 export interface MonthlyPilotPnl {
@@ -173,14 +176,25 @@ export function monthly(input: MonthlyPilotInput): MonthlyPilotPnl {
   const windowOrderPricePaise = input.windowOrderPricePaise ?? 9000;
   const poolOrderPricePaise = input.poolOrderPricePaise ?? 15000;
 
-  const passUnit = perOrder({ scenario: "pass", foodPaise: passMealPricePaise });
+  // The same overrides as the per-order cards, so both halves of the screen agree
+  const rates = {
+    commissionRateOverride: input.commissionRateOverride,
+    singleDeliveryPaiseOverride: input.singleDeliveryPaiseOverride,
+  };
+  const passUnit = perOrder({
+    scenario: "pass",
+    foodPaise: passMealPricePaise,
+    batchSize: input.passBatchSize,
+    ...rates,
+  });
   const windowUnit = perOrder({
     scenario: "window",
     foodPaise: windowOrderPricePaise,
     batchSize: input.ordersPerWindow,
+    ...rates,
   });
-  const poolUnit = perOrder({ scenario: "pool", foodPaise: poolOrderPricePaise });
-  const soloUnit = perOrder({ scenario: "solo", foodPaise: passMealPricePaise });
+  const poolUnit = perOrder({ scenario: "pool", foodPaise: poolOrderPricePaise, ...rates });
+  const soloUnit = perOrder({ scenario: "solo", foodPaise: passMealPricePaise, ...rates });
 
   const passMealsPerMonth = Math.round(input.subscribers * input.mealsPerSubscriber * campuses);
   const windowOrdersPerMonth = Math.round(input.windowsPerDay * input.ordersPerWindow * 30 * campuses);

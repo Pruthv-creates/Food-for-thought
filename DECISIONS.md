@@ -446,3 +446,14 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: satisfies P4.4–P4.6 integration dependencies now that Pruthvi and Shreyas are merged on `test`.
 - Affects: src/lib/engine/{economics/constants,ranking/service,wrapped/service,ops/service}.ts, src/app/api/dishes/ranked/route.ts
 - Approved by: Arpita (pending PR review)
+
+### D-040 · Fixes while merging the Hostel Pass engine (PR #9)
+- Date: 2026-12-18
+- Status: Accepted
+- Area: D4-Engine
+- Changed by: Claude, on behalf of Pruthvi (merging PR #9)
+- Decision: (1) A plan schedules exactly the meals it sells. The end date moves if needed. (2) A pause moves each meal to the next free weekday in its slot, and the later meals move along. (3) Switching tier refunds the old plan's remaining meals as credit, the same as a cancel. Buying the plan you already have is refused. (4) A pick can only change the dish of an upcoming planned meal. (5) Canteen slots that have started reopen for the next day and say "tomorrow". A sold-out order can be swapped once. Only a live order moves along the counter. Students see only their own canteen orders; ops sees all. (6) `/ops` shows today's batches or the next day that has any. The 10-campus totals on `/ops/economics` follow all the sliders. (7) The engine screens use the theme colours, so they can be read in dark mode. (8) `/api/plans` and `/api/demo/personas` run on each request instead of being fixed at build time.
+- Alternatives considered: send PR #9 back for changes (release is today).
+- Why: Before this, a 44-meal plan could schedule 41 meals. A pause put two lunches on one day. Switching tier left both plans' meals on the calendar with no refund. A skipped meal could be picked again while its credit stayed. A canteen order placed in the evening expired at once. Headings were black on black in dark mode.
+- Affects: src/lib/engine/{plans,wallet,canteen,ops,economics}/*, src/components/engine/*, src/app/api/{canteen/orders,plans,demo/personas}/*, the fallbacks in the new pages, tests/unit/engine/*
+- Approved by: pending (Arpita, Pruthvi)

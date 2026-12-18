@@ -7,6 +7,7 @@ import {
   getOpsDashboardData,
   patchKitchenWithRules,
 } from "@/lib/engine/ops/service";
+import { subscribePersona } from "@/lib/engine/plans/service";
 import { tiers as logisticsPoolTiers } from "@/lib/logistics/pools";
 import { schedule as scheduleWindows } from "@/lib/logistics/windows";
 
@@ -123,5 +124,26 @@ describe("unit economics, ops & admin (P4.5 & P4.6)", () => {
     expect(serialized).not.toContain("Riya Sharma");
     expect(serialized).not.toContain("Kabir Mehta");
     expect(serialized).not.toContain("Meera Shah");
+  });
+
+  it("the 10-campus totals use the same sliders as the cards above them", () => {
+    const base = { subscribers: 250, mealsPerSubscriber: 32, windowsPerDay: 2, ordersPerWindow: 15, poolsPerDay: 6 };
+    const pilot = monthly({ ...base, passBatchSize: 6, commissionRateOverride: 0.15, singleDeliveryPaiseOverride: 5000 });
+    const card = perOrder({
+      scenario: "pass",
+      foodPaise: 11000,
+      batchSize: 6,
+      commissionRateOverride: 0.15,
+      singleDeliveryPaiseOverride: 5000,
+    });
+    expect(pilot.passContributionPaise).toBe(250 * 32 * card.contributionPaise);
+  });
+
+  it("ops shows the next batches, even after someone buys a month of meals", async () => {
+    const now = new Date("2026-12-18T10:00:00+05:30");
+    const plan = (await getDb().listPlans())[0];
+    await subscribePersona("riya", plan.id, now);
+    const dashboard = await getOpsDashboardData(now);
+    expect(new Set(dashboard.batches.map((b) => b.date))).toEqual(new Set(["2026-12-18"]));
   });
 });

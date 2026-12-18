@@ -3,7 +3,7 @@ import { CanteenClient } from "@/components/engine/CanteenClient";
 
 export default function CanteenPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FFF8F5]" />}>
+    <Suspense fallback={null}>
       <CanteenClient />
     </Suspense>
   );

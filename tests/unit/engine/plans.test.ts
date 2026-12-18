@@ -7,7 +7,7 @@ import {
   subscribePersona,
   updateSubscriptionForPersona,
 } from "@/lib/engine/plans/service";
-import { evaluateFifoLedger } from "@/lib/engine/wallet/service";
+import { evaluateFifoLedger, skipMealForPersona } from "@/lib/engine/wallet/service";
 
 describe("plans, subscriptions & weekly picks (P4.2)", () => {
   beforeEach(() => {
@@ -125,5 +125,75 @@ describe("plans, subscriptions & weekly picks (P4.2)", () => {
     for (const b of week.batches) {
       expect(b.belowMinimum).toBe(b.booked < 8);
     }
+  });
+
+  describe("fixes from the PR #9 merge (D-040)", () => {
+    const now = new Date("2026-12-14T10:00:00+05:30");
+    const planOf = async (tier: "basic" | "protein", slots = "lunch_dinner") =>
+      (await getDb().listPlans()).find((p) => p.tier === tier && p.slots === slots)!;
+    const mealsOf = (subscriptionId: string) => getDb().listPlanMeals({ subscriptionId });
+
+    it("a pause moves every meal to its own free weekday and loses none", async () => {
+      const { subscription } = await subscribePersona("riya", (await planOf("protein")).id, now);
+      const before = await mealsOf(subscription.id);
+      const paused = await updateSubscriptionForPersona("riya", { action: "pause", until: "2026-12-19" }, now);
+      const after = await mealsOf(subscription.id);
+
+      expect(after).toHaveLength(before.length);
+      expect(new Set(after.map((m) => `${m.date}:${m.slot}`)).size).toBe(after.length);
+      for (const m of after) {
+        expect(m.date >= "2026-12-19").toBe(true);
+        expect([0, 6]).not.toContain(new Date(`${m.date}T00:00:00Z`).getUTCDay());
+        expect(m.slotStartsAt.startsWith(m.date)).toBe(true);
+        expect(m.date <= paused.subscription.endsOn).toBe(true);
+      }
+    });
+
+    it("switching tier refunds the old plan and shows one meal per slot", async () => {
+      const first = await subscribePersona("riya", (await planOf("protein")).id, now);
+      const user = (await getDb().getUserByPersona("riya"))!;
+      const before = evaluateFifoLedger(await getDb().listWalletEntries(user.id), now).balancePaise;
+      await subscribePersona("riya", (await planOf("basic")).id, now);
+      const after = evaluateFifoLedger(await getDb().listWalletEntries(user.id), now).balancePaise;
+      expect(after - before).toBe(first.mealsCreated * first.plan.pricePerMealPaise);
+
+      const week = await getPlanWeekForPersona("riya", "2026-W52", now);
+      expect(week.meals).toHaveLength(10);
+      expect(week.meals.every((m) => m.status === "planned")).toBe(true);
+
+      // The refunded meals do not count as the student's own skips
+      const skip = await skipMealForPersona("riya", week.meals[0].id, now);
+      expect(skip.suggestSmallerPlan).toBe(false);
+    });
+
+    it("schedules exactly the meals the plan sells", async () => {
+      for (const plan of await getDb().listPlans()) {
+        resetMemoryDb();
+        const { mealsCreated, subscription } = await subscribePersona("riya", plan.id, now);
+        expect(mealsCreated).toBe(plan.mealsPerMonth);
+        const meals = await mealsOf(subscription.id);
+        expect(meals.every((m) => m.date <= subscription.endsOn)).toBe(true);
+      }
+    });
+
+    it("refuses the plan you already have", async () => {
+      const plan = await planOf("basic");
+      await subscribePersona("riya", plan.id, now);
+      await expect(subscribePersona("riya", plan.id, now)).rejects.toMatchObject({ status: 409 });
+    });
+
+    it("a skipped meal cannot be picked again, and picks cannot add meals", async () => {
+      await subscribePersona("riya", (await planOf("basic", "dinner_only")).id, now);
+      const week = await getPlanWeekForPersona("riya", "2026-W52", now);
+      const meal = week.meals[0];
+      await skipMealForPersona("riya", meal.id, now);
+      const pick = (date: string, slot: "lunch" | "dinner") =>
+        savePlanWeekPicks("riya", { picks: [{ date, slot, dishId: meal.dishId! }], signals: [] }, now);
+
+      await expect(pick(meal.date, "dinner")).rejects.toMatchObject({ status: 409 });
+      await expect(pick("2026-12-22", "lunch")).rejects.toMatchObject({ status: 409 });
+      await expect(pick("2026-12-26", "dinner")).rejects.toMatchObject({ status: 409 });
+      expect((await pick("2026-12-22", "dinner")).updatedCount).toBe(1);
+    });
   });
 });

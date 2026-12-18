@@ -4,13 +4,14 @@ import type { Kitchen, OpsDashboard } from "@/contracts/engine";
 import { ApiError } from "@/lib/api/respond";
 import { getDb, toKitchenContract, type DbKitchen } from "@/lib/db";
 import { perOrder } from "@/lib/engine/economics/compute";
+import { toIstDateString } from "@/lib/engine/plans/service";
 import { pools as livePools } from "@/lib/logistics/pools";
 import { runs as liveRuns } from "@/lib/logistics/riders";
 import { windows as liveWindows } from "@/lib/logistics/windows";
 
 type KitchenStatusType = z.infer<typeof KitchenStatus>;
 
-export async function getOpsDashboardData(): Promise<OpsDashboard> {
+export async function getOpsDashboardData(now = new Date()): Promise<OpsDashboard> {
   const db = getDb();
   const [subs, meals, wallet, riderRuns, pools, windows, kitchens] = await Promise.all([
     db.listSubscriptions(),
@@ -64,9 +65,10 @@ export async function getOpsDashboardData(): Promise<OpsDashboard> {
 
   const contributionPerMealPaise = perOrder({ scenario: "pass", foodPaise: 11000 }).contributionPaise;
 
-  // Find latest date with planned meals for today's batch view
+  // Today's batches, or the next day that has any (there are none at weekends)
+  const today = toIstDateString(now);
   const allDates = Array.from(new Set(meals.map((m) => m.date))).sort();
-  const focusDate = allDates[allDates.length - 4] ?? allDates[0] ?? "2026-12-18";
+  const focusDate = allDates.find((d) => d >= today) ?? allDates[allDates.length - 1] ?? today;
 
   const batchMap = new Map<
     string,

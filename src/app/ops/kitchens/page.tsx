@@ -3,7 +3,7 @@ import { KitchensClient } from "@/components/engine/KitchensClient";
 
 export default function OpsKitchensPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FFF8F5]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-canvas" />}>
       <KitchensClient />
     </Suspense>
   );

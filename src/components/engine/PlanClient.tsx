@@ -217,16 +217,16 @@ export function PlanClient() {
   const isSubscribed = Boolean(activeSub && activeSub.status !== "cancelled");
 
   return (
-    <div className="flex flex-col gap-4 pb-6 text-[#1C1C1C]">
+    <div className="flex flex-col gap-4 pb-6 text-ink">
       {/* Page Subheader */}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-extrabold tracking-tight">Hostel Pass</h1>
-          <p className="text-xs text-[#686B78]">Monthly meal plan · Swiggy Campus</p>
+          <p className="text-xs text-muted">Monthly meal plan · Swiggy Campus</p>
         </div>
         <Link
           href="/wallet"
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#1BA672]/10 px-3 text-xs font-bold text-[#1BA672]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-fresh-soft px-3 text-xs font-bold text-fresh-text"
         >
           View Wallet
         </Link>
@@ -236,14 +236,14 @@ export function PlanClient() {
           {banner && (
             <div
               role="status"
-              className="rounded-xl border border-[#1BA672]/40 bg-[#1BA672]/10 px-4 py-3 text-sm font-semibold text-[#006C48] flex items-start justify-between gap-2"
+              className="rounded-xl border border-fresh/40 bg-fresh-soft px-4 py-3 text-sm font-semibold text-fresh-text flex items-start justify-between gap-2"
             >
               <span>{banner}</span>
               <button
                 type="button"
                 aria-label="Dismiss message"
                 onClick={() => setBanner(null)}
-                className="shrink-0 p-1 text-[#006C48]"
+                className="shrink-0 p-1 text-fresh-text"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -253,13 +253,13 @@ export function PlanClient() {
           {error && (
             <div
               role="alert"
-              className="rounded-xl border border-[#BA1A1A]/40 bg-[#FFDAD6] px-4 py-3 text-sm font-medium text-[#93000A] flex items-center justify-between gap-2"
+              className="rounded-xl border border-danger/40 bg-danger-soft px-4 py-3 text-sm font-medium text-danger flex items-center justify-between gap-2"
             >
               <span>{error}</span>
               <button
                 type="button"
                 onClick={() => void loadAll()}
-                className="rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#93000A]"
+                className="rounded-lg bg-surface px-3 py-1.5 text-xs font-bold text-danger"
               >
                 Retry
               </button>
@@ -268,16 +268,16 @@ export function PlanClient() {
 
           {loading ? (
             <div className="space-y-3" aria-busy="true">
-              <div className="h-36 rounded-2xl bg-[#FAE4D8] animate-pulse" />
-              <div className="h-28 rounded-2xl bg-[#FAE4D8] animate-pulse" />
-              <div className="h-28 rounded-2xl bg-[#FAE4D8] animate-pulse" />
+              <div className="h-36 rounded-2xl bg-brand-soft animate-pulse" />
+              <div className="h-28 rounded-2xl bg-brand-soft animate-pulse" />
+              <div className="h-28 rounded-2xl bg-brand-soft animate-pulse" />
             </div>
           ) : (
             <>
               {/* Hero Card */}
               <section className="rounded-2xl bg-[#3B2E26] text-[#FFEDE4] p-5 shadow-sm flex flex-col gap-2">
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#FC8019] uppercase">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-brand uppercase">
                     <Sparkles className="h-4 w-4" />
                     {isSubscribed ? "Active Campus Pass" : "Hostel Pass"}
                   </span>
@@ -303,7 +303,7 @@ export function PlanClient() {
                           setPickingMeal(firstPlanned);
                           setPickerOpen(true);
                         }}
-                        className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#FC8019] px-4 text-sm font-bold text-white"
+                        className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-brand px-4 text-sm font-bold text-white"
                       >
                         Pick &amp; swap meals
                       </button>
@@ -322,7 +322,7 @@ export function PlanClient() {
                           type="button"
                           disabled={busyId !== null}
                           onClick={() => void handleSubAction("resume")}
-                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-[#1BA672] px-3 text-xs font-bold text-white"
+                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-fresh px-3 text-xs font-bold text-white"
                         >
                           <PlayCircle className="h-4 w-4" />
                           Resume
@@ -357,14 +357,14 @@ export function PlanClient() {
                   <h2 className="text-base font-extrabold">
                     {isSubscribed ? "Switch Plan Tier" : "Pick Your Monthly Plan"}
                   </h2>
-                  <div className="inline-flex rounded-xl bg-[#FFEADF] p-1">
+                  <div className="inline-flex rounded-xl bg-brand-soft p-1">
                     <button
                       type="button"
                       onClick={() => setSlotsFilter("lunch_dinner")}
                       className={`min-h-[36px] rounded-lg px-2.5 text-xs font-bold transition ${
                         slotsFilter === "lunch_dinner"
-                          ? "bg-white text-[#1C1C1C] shadow-xs"
-                          : "text-[#686B78]"
+                          ? "bg-surface text-ink shadow-xs"
+                          : "text-muted"
                       }`}
                     >
                       Lunch + Dinner
@@ -374,8 +374,8 @@ export function PlanClient() {
                       onClick={() => setSlotsFilter("dinner_only")}
                       className={`min-h-[36px] rounded-lg px-2.5 text-xs font-bold transition ${
                         slotsFilter === "dinner_only"
-                          ? "bg-white text-[#1C1C1C] shadow-xs"
-                          : "text-[#686B78]"
+                          ? "bg-surface text-ink shadow-xs"
+                          : "text-muted"
                       }`}
                     >
                       Dinner Only
@@ -393,8 +393,8 @@ export function PlanClient() {
                       <article
                         key={plan.id}
                         data-testid={`plan-card-${plan.tier}`}
-                        className={`rounded-2xl bg-white p-4 border shadow-xs flex flex-col gap-3 ${
-                          isProtein ? "border-[#FC8019]" : "border-[#DEC1B0]/70"
+                        className={`rounded-2xl bg-surface p-4 border shadow-xs flex flex-col gap-3 ${
+                          isProtein ? "border-brand" : "border-border"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
@@ -402,37 +402,37 @@ export function PlanClient() {
                             <div className="flex items-center gap-2">
                               <h3 className="text-base font-extrabold">{plan.name}</h3>
                               {isProtein && (
-                                <span className="rounded-full bg-[#FC8019]/15 px-2 py-0.5 text-[11px] font-bold text-[#984800]">
+                                <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-bold text-brand-text">
                                   HIGH PROTEIN
                                 </span>
                               )}
                             </div>
-                            <p className="text-xs text-[#686B78] mt-0.5">
+                            <p className="text-xs text-muted mt-0.5">
                               {plan.mealsPerMonth} meals/month · Pass fee {formatINR(plan.passFeePaise)}
                             </p>
                           </div>
                           <div className="text-right">
-                            <span className="text-xl font-extrabold text-[#1BA672] tnum">
+                            <span className="text-xl font-extrabold text-fresh-text tnum">
                               {formatINR(plan.pricePerMealPaise)}
                             </span>
-                            <span className="block text-[11px] text-[#686B78]">per meal</span>
+                            <span className="block text-[11px] text-muted">per meal</span>
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap gap-2 text-xs text-[#574236]">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF1EA] px-2.5 py-1 font-semibold">
-                            <ShieldCheck className="h-3.5 w-3.5 text-[#1BA672]" />
+                        <div className="flex flex-wrap gap-2 text-xs text-muted">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 font-semibold">
+                            <ShieldCheck className="h-3.5 w-3.5 text-fresh-text" />
                             No platform fee on Pass meals
                           </span>
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[#1BA672]/10 px-2.5 py-1 font-semibold text-[#006C48]">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-fresh-soft px-2.5 py-1 font-semibold text-fresh-text">
                             Skip anytime — credit back
                           </span>
                         </div>
 
-                        <div className="flex items-center justify-between pt-1 border-t border-[#DEC1B0]/40">
-                          <div className="text-xs text-[#686B78] tnum">
+                        <div className="flex items-center justify-between pt-1 border-t border-border">
+                          <div className="text-xs text-muted tnum">
                             Monthly total:{" "}
-                            <strong className="text-sm text-[#1C1C1C]">{formatINR(monthlyTotal)}</strong>
+                            <strong className="text-sm text-ink">{formatINR(monthlyTotal)}</strong>
                           </div>
                           <button
                             type="button"
@@ -440,8 +440,8 @@ export function PlanClient() {
                             onClick={() => setConfirmPlan(plan)}
                             className={`min-h-[44px] rounded-xl px-4 text-sm font-bold transition ${
                               isCurrent
-                                ? "bg-[#E5E7EB] text-[#686B78] cursor-default"
-                                : "bg-[#FC8019] text-white hover:bg-[#e56e0d]"
+                                ? "bg-border text-muted cursor-default"
+                                : "bg-brand text-white hover:bg-brand-hover"
                             }`}
                           >
                             {isCurrent ? "Current Plan" : "Subscribe"}
@@ -457,7 +457,7 @@ export function PlanClient() {
               <section aria-label="This week's meal plan" className="flex flex-col gap-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5">
-                    <Calendar className="h-4 w-4 text-[#FC8019]" />
+                    <Calendar className="h-4 w-4 text-brand" />
                     <h2 className="text-base font-extrabold">
                       Weekly Meals {weekData ? `(${weekData.week})` : ""}
                     </h2>
@@ -468,7 +468,7 @@ export function PlanClient() {
                       aria-label="Previous week"
                       disabled={weekOffset <= 0}
                       onClick={() => setWeekOffset((w) => Math.max(0, w - 1))}
-                      className="min-h-[36px] min-w-[36px] rounded-lg border border-[#DEC1B0] bg-white px-2 text-xs font-bold disabled:opacity-40"
+                      className="min-h-[36px] min-w-[36px] rounded-lg border border-border-strong bg-surface px-2 text-xs font-bold disabled:opacity-40"
                     >
                       ‹
                     </button>
@@ -477,14 +477,14 @@ export function PlanClient() {
                       aria-label="Next week"
                       disabled={weekOffset >= 4}
                       onClick={() => setWeekOffset((w) => Math.min(4, w + 1))}
-                      className="min-h-[36px] min-w-[36px] rounded-lg border border-[#DEC1B0] bg-white px-2 text-xs font-bold disabled:opacity-40"
+                      className="min-h-[36px] min-w-[36px] rounded-lg border border-border-strong bg-surface px-2 text-xs font-bold disabled:opacity-40"
                     >
                       ›
                     </button>
                   </div>
                 </div>
                 {weekData && (
-                  <p className="text-xs font-semibold text-[#686B78]">
+                  <p className="text-xs font-semibold text-muted">
                     {weekData.picksOpen
                       ? "Picks open till Wed 8 PM IST — tap Swap on any meal"
                       : "Picks locked for this week (Wed 8 PM cutoff passed) — tap › for open weeks"}
@@ -500,11 +500,11 @@ export function PlanClient() {
                   return (
                     <div
                       data-testid="plan-batch-preview"
-                      className="rounded-2xl bg-white border border-[#DEC1B0]/60 p-3.5 space-y-2 shadow-xs"
+                      className="rounded-2xl bg-surface border border-border p-3.5 space-y-2 shadow-xs"
                     >
                       <div className="flex items-center justify-between text-xs font-bold">
-                        <span className="text-[#1C1C1C]">Your Drop-Point Batch Fill</span>
-                        <span className="text-[#686B78]">Min 8 meals / run</span>
+                        <span className="text-ink">Your Drop-Point Batch Fill</span>
+                        <span className="text-muted">Min 8 meals / run</span>
                       </div>
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {preview.map((b) => {
@@ -512,19 +512,19 @@ export function PlanClient() {
                           return (
                             <div
                               key={`${b.dropPointId}-${b.date}-${b.slot}`}
-                              className="rounded-xl bg-[#FFF8F5] px-3 py-2 border border-[#DEC1B0]/40"
+                              className="rounded-xl bg-canvas px-3 py-2 border border-border"
                             >
                               <div className="flex items-center justify-between text-[11px] font-bold tnum">
-                                <span className="uppercase text-[#FC8019]">
+                                <span className="uppercase text-brand">
                                   {b.date.slice(5)} · {b.slot}
                                 </span>
-                                <span className={b.belowMinimum ? "text-[#984800]" : "text-[#006C48]"}>
+                                <span className={b.belowMinimum ? "text-brand-text" : "text-fresh-text"}>
                                   {b.booked}/8 {b.belowMinimum ? "· Merging" : "· Ready"}
                                 </span>
                               </div>
-                              <div className="mt-1.5 h-1.5 w-full rounded-full bg-[#FFEADF] overflow-hidden">
+                              <div className="mt-1.5 h-1.5 w-full rounded-full bg-brand-soft overflow-hidden">
                                 <div
-                                  className={`h-full rounded-full ${b.belowMinimum ? "bg-[#FC8019]" : "bg-[#1BA672]"}`}
+                                  className={`h-full rounded-full ${b.belowMinimum ? "bg-brand" : "bg-fresh"}`}
                                   style={{ width: `${Math.max(8, pct)}%` }}
                                 />
                               </div>
@@ -539,29 +539,29 @@ export function PlanClient() {
                 {/* Skip-the-Line Canteen quick link (P4.7) */}
                 <Link
                   href="/canteen"
-                  className="rounded-2xl bg-white border border-[#DEC1B0]/60 px-4 py-3 shadow-xs flex items-center justify-between gap-3 hover:border-[#FC8019]"
+                  className="rounded-2xl bg-surface border border-border px-4 py-3 shadow-xs flex items-center justify-between gap-3 hover:border-brand"
                 >
                   <div className="min-w-0">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#FC8019]">
+                    <p className="text-xs font-bold uppercase tracking-wider text-brand">
                       Commuting today?
                     </p>
-                    <p className="text-sm font-extrabold text-[#1C1C1C]">
+                    <p className="text-sm font-extrabold text-ink">
                       Skip-the-Line Canteen Pre-Order
                     </p>
-                    <p className="text-xs text-[#686B78]">
+                    <p className="text-xs text-muted">
                       10-min pickup slots · OTP shelf collection
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-xl bg-[#FFF1EA] px-3 py-1.5 text-xs font-bold text-[#984800]">
+                  <span className="shrink-0 rounded-xl bg-brand-soft px-3 py-1.5 text-xs font-bold text-brand-text">
                     Open →
                   </span>
                 </Link>
 
                 {!weekData || weekData.meals.length === 0 ? (
-                  <div className="rounded-2xl bg-white border border-[#DEC1B0]/60 p-5 text-center">
-                    <Utensils className="h-8 w-8 text-[#FC8019] mx-auto mb-2" />
+                  <div className="rounded-2xl bg-surface border border-border p-5 text-center">
+                    <Utensils className="h-8 w-8 text-brand mx-auto mb-2" />
                     <p className="text-sm font-bold">No meals scheduled this week yet</p>
-                    <p className="text-xs text-[#686B78] mt-1">
+                    <p className="text-xs text-muted mt-1">
                       Subscribe to Basic or Protein Pass above to auto-fill weekday lunch & dinner slots.
                     </p>
                   </div>
@@ -575,20 +575,20 @@ export function PlanClient() {
                         <div
                           key={meal.id}
                           data-testid={`plan-meal-${meal.id}`}
-                          className="rounded-2xl bg-white border border-[#DEC1B0]/60 p-3.5 shadow-xs flex items-center justify-between gap-3"
+                          className="rounded-2xl bg-surface border border-border p-3.5 shadow-xs flex items-center justify-between gap-3"
                         >
                           <div className="min-w-0">
-                            <div className="flex items-center gap-2 text-xs text-[#686B78]">
-                              <span className="font-bold text-[#1C1C1C]">{meal.date}</span>
+                            <div className="flex items-center gap-2 text-xs text-muted">
+                              <span className="font-bold text-ink">{meal.date}</span>
                               <span>·</span>
-                              <span className="uppercase font-bold text-[#FC8019]">{meal.slot}</span>
+                              <span className="uppercase font-bold text-brand">{meal.slot}</span>
                               <span
                                 className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
                                   meal.status === "planned"
-                                    ? "bg-[#1BA672]/15 text-[#006C48]"
+                                    ? "bg-fresh-soft text-fresh-text"
                                     : meal.status === "delivered"
-                                      ? "bg-[#E5E7EB] text-[#1C1C1C]"
-                                      : "bg-[#FF5C8A]/15 text-[#93000A]"
+                                      ? "bg-border text-ink"
+                                      : "bg-blush-soft text-danger"
                                 }`}
                               >
                                 {meal.status.replace("_", " ")}
@@ -597,7 +597,7 @@ export function PlanClient() {
                             <p className="text-sm font-bold truncate mt-0.5">
                               {meal.dishName ?? "Chef Rotation Meal"}
                             </p>
-                            <p className="text-xs text-[#686B78] truncate tnum">
+                            <p className="text-xs text-muted truncate tnum">
                               {meal.kitchenName ?? "Campus Kitchen"} · {formatINR(meal.pricePaise)}
                             </p>
                           </div>
@@ -612,7 +612,7 @@ export function PlanClient() {
                                     setPickingMeal(meal);
                                     setPickerOpen(true);
                                   }}
-                                  className="min-h-[44px] rounded-xl border border-[#DEC1B0] bg-white px-2.5 text-xs font-bold text-[#1C1C1C] hover:bg-[#FFF1EA]"
+                                  className="min-h-[44px] rounded-xl border border-border-strong bg-surface px-2.5 text-xs font-bold text-ink hover:bg-brand-soft"
                                 >
                                   Swap
                                 </button>
@@ -621,18 +621,18 @@ export function PlanClient() {
                                 type="button"
                                 disabled={busyId === meal.id}
                                 onClick={() => void handleSkipMeal(meal.id)}
-                                className="min-h-[44px] rounded-xl border border-[#DEC1B0] bg-[#FFF8F5] px-3 text-xs font-bold text-[#984800] hover:bg-[#FFEADF]"
+                                className="min-h-[44px] rounded-xl border border-border-strong bg-canvas px-3 text-xs font-bold text-brand-text hover:bg-brand-soft"
                               >
                                 {busyId === meal.id ? "Skipping..." : "Skip"}
                               </button>
                             </div>
                           ) : meal.status === "skipped" || meal.status === "late_skip" ? (
-                            <span className="inline-flex items-center gap-1 text-xs font-bold text-[#1BA672] shrink-0">
+                            <span className="inline-flex items-center gap-1 text-xs font-bold text-fresh-text shrink-0">
                               <CheckCircle2 className="h-4 w-4" />
                               Credited
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-xs text-[#686B78] shrink-0">
+                            <span className="inline-flex items-center gap-1 text-xs text-muted shrink-0">
                               <Clock className="h-3.5 w-3.5" />
                               Done
                             </span>
@@ -653,7 +653,7 @@ export function PlanClient() {
             aria-label="Pick or swap meal"
             className="fixed inset-0 z-50 bg-black/45 flex items-end justify-center"
           >
-            <div className="w-full max-w-[430px] max-h-[80vh] rounded-t-3xl bg-white p-5 shadow-xl flex flex-col gap-3">
+            <div className="w-full max-w-[430px] max-h-[80vh] rounded-t-3xl bg-surface p-5 shadow-xl flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-lg font-extrabold">
@@ -661,7 +661,7 @@ export function PlanClient() {
                       ? `Swap ${pickingMeal.date} · ${pickingMeal.slot.toUpperCase()}`
                       : "Pick a Pass Meal"}
                   </h3>
-                  <p className="text-xs text-[#686B78]">
+                  <p className="text-xs text-muted">
                     Diet: {profile?.diet.toUpperCase() ?? "VEG"} · Ranked by protein per ₹10
                   </p>
                 </div>
@@ -672,14 +672,14 @@ export function PlanClient() {
                     setPickerOpen(false);
                     setPickingMeal(null);
                   }}
-                  className="h-11 w-11 inline-flex items-center justify-center rounded-full bg-[#FFF1EA]"
+                  className="h-11 w-11 inline-flex items-center justify-center rounded-full bg-brand-soft"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
               {!weekData?.picksOpen ? (
                 <div className="py-4 space-y-3">
-                  <p className="text-sm text-[#686B78]">
+                  <p className="text-sm text-muted">
                     Picks for {weekData?.week} closed on Wednesday 8:00 PM IST. Switch to an upcoming open week to customize your menu.
                   </p>
                   <button
@@ -689,13 +689,13 @@ export function PlanClient() {
                       setPickerOpen(false);
                       setPickingMeal(null);
                     }}
-                    className="min-h-[44px] w-full rounded-xl bg-[#FC8019] px-4 text-sm font-bold text-white"
+                    className="min-h-[44px] w-full rounded-xl bg-brand px-4 text-sm font-bold text-white"
                   >
                     Jump to Open Future Week
                   </button>
                 </div>
               ) : !pickingMeal ? (
-                <p className="text-sm text-[#686B78] py-4">
+                <p className="text-sm text-muted py-4">
                   No upcoming planned slot found to swap. Subscribe or check next week&apos;s slots.
                 </p>
               ) : (
@@ -709,15 +709,15 @@ export function PlanClient() {
                         type="button"
                         disabled={busyId !== null}
                         onClick={() => void handlePickDishForMeal(pickingMeal, dish)}
-                        className="w-full min-h-[56px] rounded-2xl border border-[#DEC1B0]/70 bg-[#FFF8F5] p-3 text-left flex items-center justify-between gap-3 hover:border-[#FC8019]"
+                        className="w-full min-h-[56px] rounded-2xl border border-border bg-canvas p-3 text-left flex items-center justify-between gap-3 hover:border-brand"
                       >
                         <div className="min-w-0">
                           <p className="text-sm font-bold truncate">{dish.name}</p>
-                          <p className="text-xs text-[#686B78] truncate">
+                          <p className="text-xs text-muted truncate">
                             {dish.restaurantName} · {dish.proteinG}g protein · {dish.kcal ?? "—"} kcal
                           </p>
                         </div>
-                        <span className="shrink-0 rounded-xl bg-[#1BA672]/15 px-2.5 py-1 text-xs font-extrabold text-[#006C48] tnum">
+                        <span className="shrink-0 rounded-xl bg-fresh-soft px-2.5 py-1 text-xs font-extrabold text-fresh-text tnum">
                           {dish.gramsPer10Rupees}g/₹10
                         </span>
                       </button>
@@ -734,21 +734,21 @@ export function PlanClient() {
             aria-label="Confirm Hostel Pass subscription"
             className="fixed inset-0 z-50 bg-black/45 flex items-end justify-center"
           >
-            <div className="w-full max-w-[430px] rounded-t-3xl bg-white p-5 shadow-xl flex flex-col gap-4">
+            <div className="w-full max-w-[430px] rounded-t-3xl bg-surface p-5 shadow-xl flex flex-col gap-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-lg font-extrabold">Confirm {confirmPlan.name}</h3>
                 <button
                   type="button"
                   aria-label="Close"
                   onClick={() => setConfirmPlan(null)}
-                  className="h-11 w-11 inline-flex items-center justify-center rounded-full bg-[#FFF1EA]"
+                  className="h-11 w-11 inline-flex items-center justify-center rounded-full bg-brand-soft"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
-              <div className="rounded-2xl bg-[#FFF8F5] border border-[#DEC1B0]/60 p-4 space-y-2 text-sm tnum">
+              <div className="rounded-2xl bg-canvas border border-border p-4 space-y-2 text-sm tnum">
                 <div className="flex justify-between">
-                  <span className="text-[#686B78]">
+                  <span className="text-muted">
                     {confirmPlan.mealsPerMonth} meals × {formatINR(confirmPlan.pricePerMealPaise)}
                   </span>
                   <span className="font-bold">
@@ -756,14 +756,14 @@ export function PlanClient() {
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#686B78]">Monthly Hostel Pass fee</span>
+                  <span className="text-muted">Monthly Hostel Pass fee</span>
                   <span className="font-bold">{formatINR(confirmPlan.passFeePaise)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#686B78]">Platform fee on Pass meals</span>
-                  <span className="font-bold text-[#1BA672]">₹0</span>
+                  <span className="text-muted">Platform fee on Pass meals</span>
+                  <span className="font-bold text-fresh-text">₹0</span>
                 </div>
-                <div className="border-t border-[#DEC1B0]/60 pt-2 flex justify-between text-base font-extrabold">
+                <div className="border-t border-border pt-2 flex justify-between text-base font-extrabold">
                   <span>Total (demo simulated)</span>
                   <span>
                     {formatINR(
@@ -777,7 +777,7 @@ export function PlanClient() {
                 type="button"
                 disabled={busyId === confirmPlan.id}
                 onClick={() => void handleSubscribe(confirmPlan)}
-                className="min-h-[48px] w-full rounded-2xl bg-[#FC8019] text-white font-extrabold text-base shadow-sm"
+                className="min-h-[48px] w-full rounded-2xl bg-brand text-white font-extrabold text-base shadow-sm"
               >
                 {busyId === confirmPlan.id ? "Activating Pass..." : "Activate Hostel Pass"}
               </button>

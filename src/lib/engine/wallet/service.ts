@@ -176,8 +176,9 @@ export async function skipMealForPersona(
 
   // Check if this is the 5th (or more) skip in the meal's calendar week
   const week = isoWeekFromDate(meal.date);
-  const allUserMeals = await db.listPlanMeals({ userId: user.id });
-  const skipsThisWeek = allUserMeals.filter(
+  // Only this plan's meals: switching tiers marks the old plan's meals skipped too
+  const planMeals = await db.listPlanMeals({ subscriptionId: meal.subscriptionId });
+  const skipsThisWeek = planMeals.filter(
     (m) =>
       isoWeekFromDate(m.date) === week &&
       (m.status === "skipped" || m.status === "late_skip"),

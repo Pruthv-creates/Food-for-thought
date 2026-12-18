@@ -15,6 +15,7 @@ import {
   toSubscriptionContract,
   type DbDish,
   type DbPlanMeal,
+  type DbSubscription,
   type DbUser,
 } from "@/lib/db";
 import type { z } from "zod";
@@ -116,10 +117,13 @@ export async function subscribePersona(
   const plan = await db.getPlanById(planId);
   if (!plan) throw new ApiError("NOT_FOUND", `Plan not found: ${planId}`, 404);
 
-  // Cancel any prior active/paused subscription cleanly if switching tiers
+  // Switching tiers ends the old plan first, with the same refund as a cancel (D-040)
   const existing = await db.getActiveOrLatestSubscription(user.id);
-  if (existing && (existing.status === "active" || existing.status === "paused")) {
-    await db.updateSubscription(existing.id, { status: "cancelled" });
+  if (existing && existing.status !== "cancelled") {
+    if (existing.planId === plan.id) {
+      throw new ApiError("CONFLICT", `You already have ${plan.name}`, 409);
+    }
+    await endSubscription(existing, now);
   }
 
   const startsOn = toIstDateString(now);
@@ -141,7 +145,8 @@ export async function subscribePersona(
   const generatedMeals: DbPlanMeal[] = [];
   let seq = 0;
 
-  for (let offset = 0; offset <= 30; offset++) {
+  // Exactly as many meals as the plan sells. A fixed 30 days gave 41 to 46 of the 44 paid for.
+  for (let offset = 0; generatedMeals.length < plan.mealsPerMonth; offset++) {
     const dateStr = addDays(startsOn, offset);
     const dow = new Date(`${dateStr}T00:00:00Z`).getUTCDay();
     if (dow === 0 || dow === 6) continue;
@@ -149,6 +154,7 @@ export async function subscribePersona(
     for (const slot of slots) {
       const slotStartsAt = `${dateStr}T${slot === "lunch" ? "13:00:00" : "20:00:00"}+05:30`;
       if (new Date(slotStartsAt).getTime() <= now.getTime()) continue;
+      if (generatedMeals.length >= plan.mealsPerMonth) break;
       const dish = selectRotationDish(dishes, user.diet, plan.tier, seq++);
       generatedMeals.push({
         id: "",
@@ -170,12 +176,89 @@ export async function subscribePersona(
   }
 
   const saved = await db.upsertPlanMeals(generatedMeals);
+  const lastMealOn = generatedMeals[generatedMeals.length - 1].date;
+  const finalSub = lastMealOn > endsOn ? await db.updateSubscription(sub.id, { endsOn: lastMealOn }) : sub;
 
   return {
-    subscription: toSubscriptionContract(sub),
+    subscription: toSubscriptionContract(finalSub),
     plan: toPlanContract(plan),
     mealsCreated: saved.length,
   };
+}
+
+/** Ends a plan: meals still to come become wallet credit, at the price locked when it was bought. */
+async function endSubscription(sub: DbSubscription, now: Date) {
+  const db = getDb();
+  const remaining = await upcomingMeals(sub.id, now);
+  const refundPaise = remaining.length * sub.lockedPricePerMealPaise;
+
+  for (const m of remaining) {
+    await db.updatePlanMeal(m.id, { status: "skipped", skippedAt: now.toISOString() });
+  }
+  const updated = await db.updateSubscription(sub.id, { status: "cancelled", pausedUntil: null });
+
+  if (refundPaise > 0) {
+    await db.appendWalletEntry({
+      userId: sub.userId,
+      amountPaise: refundPaise,
+      kind: "refund",
+      refId: sub.id,
+      idempotencyKey: `cancel-refund-${sub.id}`,
+      metadata: {
+        cancelledMeals: remaining.length,
+        pricePerMealPaise: sub.lockedPricePerMealPaise,
+      },
+      expiresAt: `${addDays(toIstDateString(now), 60)}T23:59:59+05:30`,
+      createdAt: now.toISOString(),
+      isSynthetic: false,
+    });
+  }
+  return { subscription: toSubscriptionContract(updated), refundPaise };
+}
+
+async function upcomingMeals(subscriptionId: string, now: Date): Promise<DbPlanMeal[]> {
+  const meals = await getDb().listPlanMeals({ subscriptionId });
+  return meals.filter(
+    (m) => m.status === "planned" && new Date(m.slotStartsAt).getTime() > now.getTime(),
+  );
+}
+
+const isWeekend = (dateStr: string) => [0, 6].includes(new Date(`${dateStr}T00:00:00Z`).getUTCDay());
+
+/**
+ * Pushes meals out of a pause. Each one moves to the next weekday that is free in its own slot, so
+ * the meals after the pause move along too and no day ends up with two lunches. Returns the last date used.
+ */
+async function moveMealsPast(sub: DbSubscription, pauseUntil: string, now: Date): Promise<string> {
+  const db = getDb();
+  const upcoming = await upcomingMeals(sub.id, now);
+  const upcomingIds = new Set(upcoming.map((m) => m.id));
+  const taken = new Set(
+    (await db.listPlanMeals({ subscriptionId: sub.id }))
+      .filter((m) => !upcomingIds.has(m.id))
+      .map((m) => `${m.date}:${m.slot}`),
+  );
+  const moves: Array<{ meal: DbPlanMeal; date: string }> = [];
+  let lastDate = sub.endsOn;
+
+  for (const slot of ["lunch", "dinner"] as const) {
+    let earliest = pauseUntil;
+    const inSlot = upcoming.filter((m) => m.slot === slot).sort((a, b) => a.date.localeCompare(b.date));
+    for (const meal of inSlot) {
+      let date = meal.date > earliest ? meal.date : earliest;
+      while (isWeekend(date) || taken.has(`${date}:${slot}`)) date = addDays(date, 1);
+      if (date !== meal.date) moves.push({ meal, date });
+      if (date > lastDate) lastDate = date;
+      earliest = addDays(date, 1);
+    }
+  }
+
+  // Latest first: the database allows one meal per plan, date and slot, so the target must be empty already.
+  for (const { meal, date } of moves.sort((a, b) => b.date.localeCompare(a.date))) {
+    const time = meal.slot === "lunch" ? "13:00:00" : "20:00:00";
+    await db.updatePlanMeal(meal.id, { date, slotStartsAt: `${date}T${time}+05:30` });
+  }
+  return lastDate;
 }
 
 export async function getSubscriptionForPersona(persona: Persona) {
@@ -214,25 +297,13 @@ export async function updateSubscriptionForPersona(
       1,
       Math.round((new Date(`${pauseUntil}T00:00:00Z`).getTime() - new Date(`${today}T00:00:00Z`).getTime()) / 86400000),
     );
-    const newEndsOn = addDays(sub.endsOn, pauseDays);
+    const lastMealOn = await moveMealsPast(sub, pauseUntil, now);
+    const extendedEnd = addDays(sub.endsOn, pauseDays);
     const updated = await db.updateSubscription(sub.id, {
       status: "paused",
       pausedUntil: pauseUntil,
-      endsOn: newEndsOn,
+      endsOn: lastMealOn > extendedEnd ? lastMealOn : extendedEnd,
     });
-
-    // Carry forward planned meals falling in the pause window by pauseDays
-    const meals = await db.listPlanMeals({ subscriptionId: sub.id });
-    for (const m of meals) {
-      if (m.status === "planned" && m.date >= today && m.date < pauseUntil) {
-        const shiftedDate = addDays(m.date, pauseDays);
-        const slotTime = m.slot === "lunch" ? "13:00:00" : "20:00:00";
-        await db.updatePlanMeal(m.id, {
-          date: shiftedDate,
-          slotStartsAt: `${shiftedDate}T${slotTime}+05:30`,
-        });
-      }
-    }
 
     return { subscription: toSubscriptionContract(updated), refundPaise: 0 };
   }
@@ -253,39 +324,7 @@ export async function updateSubscriptionForPersona(
     return { subscription: toSubscriptionContract(sub), refundPaise: 0 };
   }
 
-  const meals = await db.listPlanMeals({ subscriptionId: sub.id });
-  const remainingPlanned = meals.filter(
-    (m) => m.status === "planned" && new Date(m.slotStartsAt).getTime() > now.getTime(),
-  );
-  const refundPaise = remainingPlanned.length * sub.lockedPricePerMealPaise;
-
-  for (const m of remainingPlanned) {
-    await db.updatePlanMeal(m.id, { status: "skipped", skippedAt: now.toISOString() });
-  }
-
-  const updated = await db.updateSubscription(sub.id, {
-    status: "cancelled",
-    pausedUntil: null,
-  });
-
-  if (refundPaise > 0) {
-    await db.appendWalletEntry({
-      userId: user.id,
-      amountPaise: refundPaise,
-      kind: "refund",
-      refId: sub.id,
-      idempotencyKey: `cancel-refund-${sub.id}`,
-      metadata: {
-        cancelledMeals: remainingPlanned.length,
-        pricePerMealPaise: sub.lockedPricePerMealPaise,
-      },
-      expiresAt: `${addDays(today, 60)}T23:59:59+05:30`,
-      createdAt: now.toISOString(),
-      isSynthetic: false,
-    });
-  }
-
-  return { subscription: toSubscriptionContract(updated), refundPaise };
+  return endSubscription(sub, now);
 }
 
 function toPlanMealContract(m: DbPlanMeal, dishById: Map<string, DbDish>): PlanMeal {
@@ -324,7 +363,10 @@ export async function getPlanWeekForPersona(
   ]);
 
   const dishById = new Map(dishes.map((d) => [d.id, d]));
-  const sortedMeals = [...userMeals]
+  // After a tier switch the old plan's refunded meals share slots with the new ones. Show the new ones.
+  const planned = new Set(userMeals.filter((m) => m.status === "planned").map((m) => `${m.date}:${m.slot}`));
+  const sortedMeals = userMeals
+    .filter((m) => m.status === "planned" || !planned.has(`${m.date}:${m.slot}`))
     .sort((a, b) => (a.date === b.date ? (a.slot === "lunch" ? -1 : 1) : a.date.localeCompare(b.date)))
     .map((m) => toPlanMealContract(m, dishById));
 
@@ -404,8 +446,15 @@ export async function savePlanWeekPicks(
   const dishes = await db.listDishes();
   const dishMap = new Map(dishes.map((d) => [d.id, d]));
 
+  // A pick changes the dish of a meal that is already coming. Anything else would hand out a free
+  // meal: a weekend, a lunch on a dinner-only plan, or a skipped meal whose credit was paid (D-040).
+  const planned = new Set((await upcomingMeals(sub.id, now)).map((m) => `${m.date}:${m.slot}`));
+
   const toUpsert: DbPlanMeal[] = [];
   for (const pick of input.picks) {
+    if (!planned.has(`${pick.date}:${pick.slot}`)) {
+      throw new ApiError("CONFLICT", `You have no ${pick.slot} to change on ${pick.date}`, 409);
+    }
     const dish = dishMap.get(pick.dishId);
     if (!dish) {
       throw new ApiError("NOT_FOUND", `Dish not found: ${pick.dishId}`, 404);

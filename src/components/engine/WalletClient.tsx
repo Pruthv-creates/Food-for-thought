@@ -19,13 +19,13 @@ const KIND_META: Record<
   WalletEntry["kind"],
   { label: string; badgeClass: string; isCredit: boolean }
 > = {
-  skip_credit: { label: "Skip Credit (100%)", badgeClass: "bg-[#1BA672]/15 text-[#006C48]", isCredit: true },
-  late_skip_credit: { label: "Late Skip Credit (50%)", badgeClass: "bg-[#FC8019]/15 text-[#984800]", isCredit: true },
-  refund: { label: "Pass Refund", badgeClass: "bg-[#1BA672]/15 text-[#006C48]", isCredit: true },
-  boost: { label: "Dineout +20% Boost", badgeClass: "bg-[#FF5C8A]/15 text-[#93000A]", isCredit: true },
-  redeem_food: { label: "Used on Food Order", badgeClass: "bg-[#FFF1EA] text-[#574236]", isCredit: false },
-  redeem_dineout: { label: "Used on Dineout", badgeClass: "bg-[#FFF1EA] text-[#574236]", isCredit: false },
-  expire: { label: "Expired (60-day limit)", badgeClass: "bg-[#E5E7EB] text-[#686B78]", isCredit: false },
+  skip_credit: { label: "Skip Credit (100%)", badgeClass: "bg-fresh-soft text-fresh-text", isCredit: true },
+  late_skip_credit: { label: "Late Skip Credit (50%)", badgeClass: "bg-brand-soft text-brand-text", isCredit: true },
+  refund: { label: "Pass Refund", badgeClass: "bg-fresh-soft text-fresh-text", isCredit: true },
+  boost: { label: "Dineout +20% Boost", badgeClass: "bg-blush-soft text-danger", isCredit: true },
+  redeem_food: { label: "Used on Food Order", badgeClass: "bg-brand-soft text-muted", isCredit: false },
+  redeem_dineout: { label: "Used on Dineout", badgeClass: "bg-brand-soft text-muted", isCredit: false },
+  expire: { label: "Expired (60-day limit)", badgeClass: "bg-border text-muted", isCredit: false },
 };
 
 export function WalletClient() {
@@ -82,15 +82,15 @@ export function WalletClient() {
   const boostedValue = Math.round(balance * 1.2);
 
   return (
-    <div className="flex flex-col gap-4 pb-6 text-[#1C1C1C]">
+    <div className="flex flex-col gap-4 pb-6 text-ink">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-extrabold tracking-tight">Campus Wallet</h1>
-          <p className="text-xs text-[#686B78]">Skip credits &amp; Dineout boost</p>
+          <p className="text-xs text-muted">Skip credits &amp; Dineout boost</p>
         </div>
         <Link
           href="/plan"
-          className="inline-flex min-h-[40px] items-center rounded-full bg-[#FFF1EA] px-3 text-xs font-bold text-[#984800]"
+          className="inline-flex min-h-[40px] items-center rounded-full bg-brand-soft px-3 text-xs font-bold text-brand-text"
         >
           Hostel Pass
         </Link>
@@ -100,13 +100,13 @@ export function WalletClient() {
           {error && (
             <div
               role="alert"
-              className="rounded-xl border border-[#BA1A1A]/40 bg-[#FFDAD6] px-4 py-3 text-sm font-medium text-[#93000A] flex items-center justify-between"
+              className="rounded-xl border border-danger/40 bg-danger-soft px-4 py-3 text-sm font-medium text-danger flex items-center justify-between"
             >
               <span>{error}</span>
               <button
                 type="button"
                 onClick={() => void loadWallet()}
-                className="rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-[#93000A]"
+                className="rounded-lg bg-surface px-3 py-1.5 text-xs font-bold text-danger"
               >
                 Retry
               </button>
@@ -115,9 +115,9 @@ export function WalletClient() {
 
           {loading ? (
             <div className="space-y-3" aria-busy="true">
-              <div className="h-36 rounded-2xl bg-[#FAE4D8] animate-pulse" />
-              <div className="h-20 rounded-2xl bg-[#FAE4D8] animate-pulse" />
-              <div className="h-44 rounded-2xl bg-[#FAE4D8] animate-pulse" />
+              <div className="h-36 rounded-2xl bg-brand-soft animate-pulse" />
+              <div className="h-20 rounded-2xl bg-brand-soft animate-pulse" />
+              <div className="h-44 rounded-2xl bg-brand-soft animate-pulse" />
             </div>
           ) : (
             <>
@@ -142,9 +142,9 @@ export function WalletClient() {
 
               {/* Expiring soon banner */}
               {summary?.expiringSoon && (
-                <div className="rounded-2xl border border-[#FC8019]/50 bg-[#FFF1EA] px-4 py-3 flex items-center gap-3">
-                  <AlertTriangle className="h-5 w-5 text-[#FC8019] shrink-0" />
-                  <p className="text-xs font-semibold text-[#5E2A00] tnum">
+                <div className="rounded-2xl border border-brand/50 bg-brand-soft px-4 py-3 flex items-center gap-3">
+                  <AlertTriangle className="h-5 w-5 text-brand shrink-0" />
+                  <p className="text-xs font-semibold text-brand-text tnum">
                     <strong>{formatINR(summary.expiringSoon.amountPaise)}</strong> expiring on{" "}
                     {summary.expiringSoon.on} — redeem on your next order or Squad Table!
                   </p>
@@ -153,23 +153,23 @@ export function WalletClient() {
 
               {/* Dineout Boost Nudge when balance >= ₹300 */}
               {balance >= 30000 && (
-                <section className="rounded-2xl border border-[#FF5C8A]/40 bg-white p-4 shadow-xs flex items-center justify-between gap-3">
+                <section className="rounded-2xl border border-blush/40 bg-surface p-4 shadow-xs flex items-center justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <span className="h-10 w-10 rounded-full bg-[#FF5C8A]/15 text-[#FF5C8A] inline-flex items-center justify-center shrink-0">
+                    <span className="h-10 w-10 rounded-full bg-blush-soft text-blush-text inline-flex items-center justify-center shrink-0">
                       <Users className="h-5 w-5" />
                     </span>
                     <div>
                       <p className="text-sm font-extrabold tnum">
                         Use on Dineout with 3+ friends: worth {formatINR(boostedValue)}
                       </p>
-                      <p className="text-xs text-[#686B78] mt-0.5">
+                      <p className="text-xs text-muted mt-0.5">
                         Get +20% instant boost (50/50 Swiggy + restaurant funded) on Squad Table bills.
                       </p>
                     </div>
                   </div>
                   <Link
                     href="/squad/new"
-                    className="min-h-[44px] shrink-0 inline-flex items-center gap-1 rounded-xl bg-[#FF5C8A] px-3 text-xs font-bold text-white"
+                    className="min-h-[44px] shrink-0 inline-flex items-center gap-1 rounded-xl bg-blush px-3 text-xs font-bold text-white"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
                     Book
@@ -181,15 +181,15 @@ export function WalletClient() {
               <section aria-label="Wallet ledger" className="flex flex-col gap-2.5">
                 <h2 className="text-base font-extrabold">Credit Ledger</h2>
                 {ledger.length === 0 ? (
-                  <div className="rounded-2xl bg-white border border-[#DEC1B0]/60 p-5 text-center">
-                    <Clock className="h-7 w-7 text-[#686B78] mx-auto mb-1.5" />
+                  <div className="rounded-2xl bg-surface border border-border p-5 text-center">
+                    <Clock className="h-7 w-7 text-muted mx-auto mb-1.5" />
                     <p className="text-sm font-bold">No credit activity yet</p>
-                    <p className="text-xs text-[#686B78] mt-1">
+                    <p className="text-xs text-muted mt-1">
                       Skip a Hostel Pass meal ahead of time to earn 100% Swiggy credit.
                     </p>
                   </div>
                 ) : (
-                  <div className="rounded-2xl bg-white border border-[#DEC1B0]/60 divide-y divide-[#DEC1B0]/40 overflow-hidden">
+                  <div className="rounded-2xl bg-surface border border-border divide-y divide-border overflow-hidden">
                     {ledger.map((entry) => {
                       const meta = KIND_META[entry.kind];
                       const positive = entry.amountPaise > 0;
@@ -202,8 +202,8 @@ export function WalletClient() {
                             <span
                               className={`h-9 w-9 rounded-full inline-flex items-center justify-center shrink-0 ${
                                 positive
-                                  ? "bg-[#1BA672]/15 text-[#1BA672]"
-                                  : "bg-[#FFF1EA] text-[#984800]"
+                                  ? "bg-fresh-soft text-fresh-text"
+                                  : "bg-brand-soft text-brand-text"
                               }`}
                             >
                               {positive ? (
@@ -218,7 +218,7 @@ export function WalletClient() {
                               >
                                 {meta.label}
                               </span>
-                              <p className="text-xs text-[#686B78] mt-0.5 truncate">
+                              <p className="text-xs text-muted mt-0.5 truncate">
                                 {entry.createdAt.slice(0, 10)}
                                 {entry.expiresAt ? ` · exp ${entry.expiresAt.slice(0, 10)}` : ""}
                               </p>
@@ -226,7 +226,7 @@ export function WalletClient() {
                           </div>
                           <span
                             className={`text-sm font-extrabold tnum shrink-0 ${
-                              positive ? "text-[#1BA672]" : "text-[#1C1C1C]"
+                              positive ? "text-fresh-text" : "text-ink"
                             }`}
                           >
                             {positive ? "+" : ""}

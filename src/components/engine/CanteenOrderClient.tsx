@@ -7,6 +7,7 @@ import { ArrowLeft, CheckCircle2, Clock, Copy, MessageSquare, RefreshCw, ShieldA
 import { formatINR } from "@/lib/client/format";
 import type { CanteenOrder } from "@/lib/engine/canteen/service";
 import { engineFetch, invalidateApiCache, useActivePersona } from "./clientFetch";
+import { slotDayLabel } from "./slotDay";
 
 export function CanteenOrderClient({ orderId }: { orderId: string }) {
   const persona = useActivePersona();
@@ -83,47 +84,47 @@ export function CanteenOrderClient({ orderId }: { orderId: string }) {
   }
 
   return (
-    <div className="flex flex-col gap-4 pb-8 text-[#1C1C1C]">
+    <div className="flex flex-col gap-4 pb-8 text-ink">
       <div className="flex items-center justify-between">
         <Link
           href="/canteen"
-          className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold text-[#984800]"
+          className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-bold text-brand-text"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Canteen
         </Link>
         <Link
           href="/drop/b"
-          className="inline-flex min-h-[40px] items-center rounded-full bg-[#FFF1EA] px-3 text-xs font-bold text-[#984800]"
+          className="inline-flex min-h-[40px] items-center rounded-full bg-brand-soft px-3 text-xs font-bold text-brand-text"
         >
           Open Shelf B
         </Link>
       </div>
 
       {error && (
-        <div role="alert" className="rounded-xl bg-[#FFDAD6] px-4 py-3 text-sm font-semibold text-[#93000A]">
+        <div role="alert" className="rounded-xl bg-danger-soft px-4 py-3 text-sm font-semibold text-danger">
           {error}
         </div>
       )}
 
       {loading || !order ? (
-        <div className="h-48 rounded-2xl bg-[#FAE4D8] animate-pulse" />
+        <div className="h-48 rounded-2xl bg-brand-soft animate-pulse" />
       ) : (
         <>
           {/* Header summary */}
-          <section className="rounded-2xl bg-white border border-[#DEC1B0]/60 p-4 space-y-2 shadow-xs">
+          <section className="rounded-2xl bg-surface border border-border p-4 space-y-2 shadow-xs">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs font-bold text-[#686B78]">{order.orderRef}</span>
-              <span className="rounded-full bg-[#1BA672]/15 px-2.5 py-0.5 text-xs font-bold uppercase text-[#006C48]">
+              <span className="font-mono text-xs font-bold text-muted">{order.orderRef}</span>
+              <span className="rounded-full bg-fresh-soft px-2.5 py-0.5 text-xs font-bold uppercase text-fresh-text">
                 {order.status.replace(/_/g, " ")}
               </span>
             </div>
-            <h1 className="text-lg font-extrabold">Pickup Slot: {order.slotLabel}</h1>
-            <p className="text-xs text-[#686B78] flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5 text-[#FC8019]" />
+            <h1 className="text-lg font-extrabold">Pickup: {slotDayLabel({ label: order.slotLabel, slotStartsAt: order.slotStartsAt })}</h1>
+            <p className="text-xs text-muted flex items-center gap-1">
+              <Clock className="h-3.5 w-3.5 text-brand" />
               15-min late pickup hold until {new Date(order.holdUntil).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}
             </p>
-            <div className="border-t border-[#DEC1B0]/40 pt-2 space-y-1 text-sm tnum">
+            <div className="border-t border-border pt-2 space-y-1 text-sm tnum">
               {order.items.map((item) => (
                 <div key={item.dishId} className="flex justify-between">
                   <span>
@@ -137,15 +138,21 @@ export function CanteenOrderClient({ orderId }: { orderId: string }) {
 
           {/* Sold-out instant refund + swap offers */}
           {order.status === "sold_out_refund" && (
-            <section className="rounded-2xl border border-[#FC8019] bg-[#FFF1EA] p-4 space-y-3">
+            <section className="rounded-2xl border border-brand bg-brand-soft p-4 space-y-3">
               <div className="flex items-start gap-2.5">
-                <ShieldAlert className="h-5 w-5 text-[#984800] shrink-0 mt-0.5" />
+                <ShieldAlert className="h-5 w-5 text-brand-text shrink-0 mt-0.5" />
                 <div>
-                  <h2 className="text-sm font-extrabold text-[#5E2A00]">
+                  <h2 className="text-sm font-extrabold text-brand-text">
                     Item sold out — instant refund of {formatINR(order.refundPaise)} credited!
                   </h2>
-                  <p className="text-xs text-[#574236] mt-0.5">
-                    Pick a 1-tap swap below for your {order.slotLabel} slot:
+                  <p className="text-xs text-muted mt-0.5">
+                    {order.swappedToId ? (
+                      <Link href={`/canteen/orders/${order.swappedToId}`} className="font-bold underline">
+                        You swapped this. See the new order.
+                      </Link>
+                    ) : (
+                      <>Pick a 1-tap swap below for your {order.slotLabel} slot:</>
+                    )}
                   </p>
                 </div>
               </div>
@@ -153,17 +160,17 @@ export function CanteenOrderClient({ orderId }: { orderId: string }) {
                 {order.swapOffers.map((offer) => (
                   <div
                     key={offer.id}
-                    className="rounded-xl bg-white p-3 flex items-center justify-between gap-2 border border-[#DEC1B0]/60"
+                    className="rounded-xl bg-surface p-3 flex items-center justify-between gap-2 border border-border"
                   >
                     <div className="min-w-0">
                       <p className="text-sm font-bold truncate">{offer.name}</p>
-                      <p className="text-xs text-[#686B78] tnum">{formatINR(offer.pricePaise)}</p>
+                      <p className="text-xs text-muted tnum">{formatINR(offer.pricePaise)}</p>
                     </div>
                     <button
                       type="button"
                       disabled={busy}
                       onClick={() => void handleSwap(offer.id)}
-                      className="min-h-[40px] shrink-0 inline-flex items-center gap-1 rounded-xl bg-[#FC8019] px-3 text-xs font-bold text-white"
+                      className="min-h-[40px] shrink-0 inline-flex items-center gap-1 rounded-xl bg-brand px-3 text-xs font-bold text-white"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       Swap
@@ -176,12 +183,12 @@ export function CanteenOrderClient({ orderId }: { orderId: string }) {
 
           {/* Offline WhatsApp fallback preview */}
           {order.status === "offline_fallback" && (
-            <section className="rounded-2xl border border-[#1BA672]/50 bg-[#1BA672]/10 p-4 space-y-3">
-              <div className="flex items-center gap-2 text-sm font-extrabold text-[#006C48]">
+            <section className="rounded-2xl border border-fresh/50 bg-fresh-soft p-4 space-y-3">
+              <div className="flex items-center gap-2 text-sm font-extrabold text-fresh-text">
                 <MessageSquare className="h-4 w-4" />
                 WhatsApp Fallback Message Preview
               </div>
-              <p className="rounded-xl bg-white p-3 text-xs font-mono text-[#1C1C1C] border border-[#DEC1B0]/60">
+              <p className="rounded-xl bg-surface p-3 text-xs font-mono text-ink border border-border">
                 {order.whatsappPreview}
               </p>
               <button
@@ -191,7 +198,7 @@ export function CanteenOrderClient({ orderId }: { orderId: string }) {
                   setCopiedWa(true);
                   setTimeout(() => setCopiedWa(false), 2000);
                 }}
-                className="min-h-[44px] w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#1BA672] text-white text-xs font-bold"
+                className="min-h-[44px] w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-fresh text-white text-xs font-bold"
               >
                 <Copy className="h-4 w-4" />
                 {copiedWa ? "Copied WhatsApp Message" : "Copy WhatsApp Pre-Order"}
@@ -203,7 +210,7 @@ export function CanteenOrderClient({ orderId }: { orderId: string }) {
           {order.otp && order.status !== "collected" && order.status !== "expired" && (
             <section className="rounded-2xl bg-[#3B2E26] text-[#FFEDE4] p-5 space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#FC8019]">
+                <span className="text-xs font-bold uppercase tracking-wider text-brand">
                   Pickup Shelf B · Slot #{order.shelfSlot ?? 1}
                 </span>
                 <span className="text-xs text-[#7CF7BC] font-bold">OTP Ready</span>
@@ -220,12 +227,12 @@ export function CanteenOrderClient({ orderId }: { orderId: string }) {
                   value={otpInput}
                   onChange={(e) => setOtpInput(e.target.value)}
                   placeholder="Enter 4-digit OTP"
-                  className="flex-1 min-h-[44px] rounded-xl bg-white px-3 text-sm font-bold text-[#1C1C1C] tnum"
+                  className="flex-1 min-h-[44px] rounded-xl bg-surface px-3 text-sm font-bold text-ink tnum"
                 />
                 <button
                   type="submit"
                   disabled={busy}
-                  className="min-h-[44px] rounded-xl bg-[#1BA672] px-4 text-xs font-extrabold text-white"
+                  className="min-h-[44px] rounded-xl bg-fresh px-4 text-xs font-extrabold text-white"
                 >
                   {busy ? "Verifying..." : "Collect Order"}
                 </button>
@@ -234,7 +241,7 @@ export function CanteenOrderClient({ orderId }: { orderId: string }) {
           )}
 
           {order.status === "collected" && (
-            <div className="rounded-2xl bg-[#1BA672]/15 border border-[#1BA672]/40 p-4 flex items-center gap-3 text-sm font-extrabold text-[#006C48]">
+            <div className="rounded-2xl bg-fresh-soft border border-fresh/40 p-4 flex items-center gap-3 text-sm font-extrabold text-fresh-text">
               <CheckCircle2 className="h-5 w-5 shrink-0" />
               <span>Collected with OTP! Enjoy your meal.</span>
             </div>

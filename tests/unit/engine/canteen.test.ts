@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { resetMemoryDb } from "@/lib/db";
 import {
+  canSeeCanteenOrder,
   getCanteenOrderById,
   listCanteenMenu,
   listCanteenTicketsOrdered,
@@ -138,5 +139,43 @@ describe("skip-the-line canteen pre-order (P4.7)", () => {
     expect(offline.status).toBe("offline_fallback");
     expect(offline.whatsappPreview).toContain("1:10 PM");
     expect(offline.whatsappPreview).toContain(menu[2].name);
+  });
+
+  it("after today's slots have passed, an order is for tomorrow and stays valid", async () => {
+    const menu = await listCanteenMenu();
+    const evening = new Date("2026-12-18T21:00:00+05:30");
+    const order = await placeCanteenOrder(
+      "riya",
+      { slotId: "slot-1310", items: [{ dishId: menu[0].id, quantity: 1 }] },
+      evening,
+    );
+    expect(order.slotStartsAt).toBe("2026-12-19T13:10:00+05:30");
+    expect(getCanteenOrderById(order.id, evening).status).toBe("confirmed");
+  });
+
+  it("a sold-out order swaps once, and only a live order moves along the counter", async () => {
+    const menu = await listCanteenMenu();
+    const soldOut = await placeCanteenOrder(
+      "riya",
+      { slotId: "slot-1310", items: [{ dishId: menu[0].id, quantity: 1 }], simulateSoldOut: true },
+      baseNow,
+    );
+    const swap = { action: "swap" as const, swapDishId: soldOut.swapOffers[0].id };
+    await expect(updateCanteenOrder(soldOut.id, { action: "mark_preparing" }, "ops", baseNow)).rejects.toMatchObject({ status: 409 });
+    const swapped = await updateCanteenOrder(soldOut.id, swap, "riya", baseNow);
+    await expect(updateCanteenOrder(soldOut.id, swap, "riya", baseNow)).rejects.toMatchObject({ status: 409 });
+    expect(getCanteenOrderById(soldOut.id, baseNow).swappedToId).toBe(swapped.id);
+  });
+
+  it("other students cannot see an order or its pickup code", async () => {
+    const menu = await listCanteenMenu();
+    const order = await placeCanteenOrder(
+      "riya",
+      { slotId: "slot-1310", items: [{ dishId: menu[0].id, quantity: 1 }] },
+      baseNow,
+    );
+    expect(canSeeCanteenOrder(order, "riya")).toBe(true);
+    expect(canSeeCanteenOrder(order, "ops")).toBe(true);
+    expect(canSeeCanteenOrder(order, "kabir")).toBe(false);
   });
 });
