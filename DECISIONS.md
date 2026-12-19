@@ -490,3 +490,14 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: aligns with PRD F3/T2, D-027 Eatlist storage, and safe optimistic rollback on `PICKS_CLOSED`/409 errors.
 - Affects: `src/app/(student)/swipe/page.tsx`, `src/components/swipe/**`, `tests/unit/swipe.test.tsx`
 - Approved by: pending (Pruthvi)
+
+### D-044 · Protein-per-₹ explorer (P1.5) URL filter sync, distance toggle, and cart ID mapping
+- Date: 2026-12-19
+- Status: Accepted
+- Area: D1-UI
+- Changed by: Antigravity (AI) on behalf of Aayush
+- Decision: `/protein` (`src/components/protein/**`) syncs `diet`, `maxPrice` (₹80–₹400), `meal` (Meals >=300 kcal vs Snacks), and `dist` (`<= 3 km` vs `all`) to URL search params. Because `RankedQuery` has no distance query parameter and `getRankedDishes` relaxes distance from 3 km to 6 km when <5 results match, the `<= 3 km` toggle filters `RankedDish.distanceKm` client-side. `Add` strips the `swiggy-` prefix from `RankedDish.id` when calling `POST /api/swiggy/cart` to match gateway menu item IDs. "Report wrong label" records feedback in local UI state (no backend report endpoint in D4).
+- Alternatives considered: adding a `maxDistance` param to `RankedQuery` (shared contract change) or sending `swiggy-` prefixed IDs to `/api/swiggy/cart` (404).
+- Why: satisfies PRD F4 & T3 without altering D4 backend contracts.
+- Affects: `src/app/(student)/protein/page.tsx`, `src/components/protein/**`, `tests/unit/protein.test.tsx`
+- Approved by: pending (Pruthvi)
