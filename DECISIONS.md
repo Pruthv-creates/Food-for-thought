@@ -479,3 +479,14 @@ Every change to what `PRD.md` says (stack, contracts, endpoints, data model, fol
 - Why: all 8 backend endpoints are now live on `test`; using real contracts ensures zero drift and accurate persona-specific data.
 - Affects: `src/app/(student)/home/page.tsx`, `src/components/home/**`, `src/lib/client/mocks.ts`, `tests/unit/home.test.tsx`
 - Approved by: pending (Pruthvi)
+
+### D-043 · Swipe-to-Plan (P1.4) gesture mapping, undo reversal, and 5-restaurant limit
+- Date: 2026-12-19
+- Status: Accepted
+- Area: D1-UI
+- Changed by: Antigravity (AI) on behalf of Aayush
+- Decision: `/swipe?mode=plan|order` (`src/components/swipe/**`) maps right = add (next empty `planned` slot in `plan` mode via `POST /api/plan-week/picks`, or `POST /api/swiggy/cart` in `order` mode), left = skip (`POST /api/plan-week/picks` `{ signals: [{ dishId, signal: "skip" }] }` fire-and-forget), up = save to browser Eatlist (`eatlist:<persona>`). Dragging is disabled under `prefers-reduced-motion` (accessible buttons + arrow keys remain active), and `touchAction: "none"` is set on the top card so upward SAVE gestures work on touchscreens. Undo supports the last 3 cards: reverses `order` cart additions via `POST /api/swiggy/cart` (`quantity: 0`) and Eatlist saves locally; because `/api/plan-week/picks` has no unpick endpoint in D4, persisted `plan`-mode picks cannot be undone from `/swipe` and direct the student to `/plan` to avoid frontend/backend drift. Order mode counts pre-existing cart restaurants toward the 5-restaurant limit and routes extra picks to Eatlist.
+- Alternatives considered: allowing drag flings under reduced motion or mutating occupied plan slots.
+- Why: aligns with PRD F3/T2, D-027 Eatlist storage, and safe optimistic rollback on `PICKS_CLOSED`/409 errors.
+- Affects: `src/app/(student)/swipe/page.tsx`, `src/components/swipe/**`, `tests/unit/swipe.test.tsx`
+- Approved by: pending (Pruthvi)
